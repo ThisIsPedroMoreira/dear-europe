@@ -102,7 +102,8 @@ export async function collect(input: unknown): Promise<Reply> {
       contentType: "application/json",
       addRandomSuffix: false,
       allowOverwrite: false,
-      ttlDays: 30,
+      // Blob rounds expiry up to UTC midnight. Keep the public 30-day bound.
+      ttlDays: 29,
     });
     return { status: 202, body: { state: "pending", receipt } };
   } catch {

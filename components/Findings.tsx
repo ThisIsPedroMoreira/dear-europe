@@ -127,10 +127,7 @@ export function Reviews({ t, show }: Child) {
           onClick={() =>
             show({
               type: "mission",
-              recheck: true,
-              kind: current[0].evidence[0].mission.startsWith("eca-")
-                ? "audit"
-                : undefined,
+              id: current[0].evidence[0].mission,
             })
           }
         >
@@ -208,7 +205,9 @@ export function Leaderboard({ t }: Child) {
         {bench
           ? benchmarks.map((row) => (
               <div key={row.run}>
-                <a href={repo + "/tree/main/benchmark/runs/" + row.run}>
+                <a
+                  href={repo + "/blob/main/benchmark/runs/" + row.run + ".json"}
+                >
                   {row.model} · {row.version}
                 </a>
                 <span>{row.accuracy}%</span>
@@ -237,7 +236,7 @@ export function Sources({ t }: Child) {
       </p>
       <code>{revision}</code>
       <div className="record">
-        {Object.entries(sources).map(([k, v], i) => (
+        {Object.entries(sources).map(([k, v]) => (
           <Outside
             key={k}
             href={
@@ -247,15 +246,15 @@ export function Sources({ t }: Child) {
             }
           >
             {
-              [
-                "CORDIS · " + t.projects,
-                "CORDIS · " + t.documents,
-                "CORDIS · " + t.papers,
-                "FTS 2025",
-                "ECA 02/2026",
-                "TED · 27.11.2026",
-                "Kohesio · 2014–2020",
-              ][i]
+              {
+                projects: "CORDIS · " + t.projects,
+                deliverables: "CORDIS · " + t.documents,
+                publications: "CORDIS · " + t.papers,
+                ftsdata: "FTS 2025",
+                eca: "ECA 02/2026",
+                ted: "TED · 27.11.2026",
+                kohesio: "Kohesio · 2014–2020",
+              }[k as keyof typeof sources]
             }{" "}
             · {v.retrieved}
           </Outside>

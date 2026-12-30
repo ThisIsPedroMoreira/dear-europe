@@ -1,4 +1,5 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { locales } from "./locales";
 import { z } from "zod";
 import {
   codes,
@@ -66,10 +67,7 @@ export function makeServer() {
         country: z.enum(codes as [Country, ...Country[]]).optional(),
         mission: id.optional(),
         recheck: z.boolean().optional(),
-        language: z
-          .string()
-          .regex(/^[a-z]{2}$/)
-          .optional(),
+        language: z.enum(locales).optional(),
       },
     },
     async (args) => {
@@ -77,7 +75,7 @@ export function makeServer() {
         ? lookup(args.mission)?.mission
         : choose(args.kind || "grant", args.country, args.recheck);
       return m
-        ? reply({ ...m, instructions: prompt(m, args.language || "en") })
+        ? reply({ ...m, instructions: prompt(m, args.language || "en", "mcp") })
         : reply({ error: "No matching assignment" }, true);
     },
   );
@@ -125,7 +123,7 @@ export function makeServer() {
         version: "1.0",
         documentation: repo + "/blob/main/docs/methodology.md",
         retention:
-          "Private submission inbox. 30 day expiry. Only reviewed evidence can be published. Model name is self-declared.",
+          "Private submission inbox. Expiry scheduled within 30 days. Only reviewed evidence can be published. Model name is self-declared.",
       }),
   );
   server.registerTool(

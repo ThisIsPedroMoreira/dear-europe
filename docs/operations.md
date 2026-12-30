@@ -10,13 +10,13 @@
 
 ## Capacity
 
-There is no participant database. Deployed data and reviews are immutable for each release. The site has no dependency on live source APIs except when following a primary link. Project search unpacks the snapshot in a serverless instance. MCP requests are stateless. The intake layer uses a daily UTC prefix, a server-side fixed schema and a content hash to deduplicate identical observations with the same model on the same day. One successful small write normally uses a listing, upload and 30-day expiry, about three advanced operations. A target of 15 records per day gives roughly 1,395 advanced operations in 31 days before retries and admin work.
+There is no participant database. Deployed data and reviews are immutable for each release. The site has no dependency on live source APIs except when following a primary link. Project search unpacks the snapshot in a serverless instance. MCP requests are stateless. The intake layer uses a daily UTC prefix, a server-side fixed schema and a content hash to deduplicate identical observations with the same model on the same day. Use `ttlDays: 29` because [Vercel rounds expiry to UTC midnight](https://vercel.com/docs/vercel-blob/using-blob-sdk). This schedules expiration within 30 days of upload. Inspect `head(path).expiresAt` when verifying retention. A successful small write normally uses a listing, upload and expiry, about three advanced operations. A target of 15 records per day gives roughly 1,395 advanced operations in 31 days before retries and admin work.
 
 The daily cutoff is best effort. Concurrent instances can race. Duplicate attempts, retries, listings, other projects and abuse can exhaust shared limits. In-process per-minute counters are instance-local. They are not a distributed firewall. Review the Vercel usage dashboard and incoming errors. Pause intake before approaching quota. Other site functions and checked-in evidence remain independent of Blob availability, subject to general hosting limits. There is no cost, availability or EU-only processing guarantee. Do not upgrade or enable metered services without reviewing funding and privacy.
 
 ## Review queue
 
-Use a trusted local checkout and an owner-controlled Vercel CLI session. Check the intended project via `vercel project inspect --non-interactive`. Never list private records in a public CI log. Limit access and do not persist a local token.
+Use a trusted local checkout and an owner-controlled Vercel CLI session. Check the intended project via `vercel project inspect --non-interactive`. Never list private records in a public CI log. Limit access and do not persist a local token. The commands below use shell syntax. In PowerShell, invoke `vercel.cmd env run -e production '--' npm run review '--' list` and quote both separators in the other commands.
 
 ```sh
 vercel env run -e production -- npm run review -- list
