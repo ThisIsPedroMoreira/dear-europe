@@ -1533,6 +1533,22 @@ dialog.cinema {
   text-underline-offset: 3px;
   white-space: normal;
 }
+.campaigns .window-count {
+  font-weight: 450;
+  font-size: 0.83em;
+  font-variant-numeric: tabular-nums;
+  color: #e5eaff;
+}
+.record-pager {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.record-pager span {
+  min-width: 5ch;
+  text-align: center;
+}
 .campaigns small.timestamp {
   font-size: 12px;
   line-height: 1.35;

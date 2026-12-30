@@ -246,9 +246,17 @@ export function fixedIds(
   }
   return ids;
 }
-export function choose(kind: Kind, country?: Country, recheck = false) {
+export function choose(
+  kind: Kind,
+  country?: Country,
+  recheck = false,
+  exclude?: string,
+) {
   const ids = fixedIds(kind, country, recheck);
-  return ids.length ? lookup(ids[randomInt(ids.length)])?.mission : undefined;
+  if (!ids.length) return;
+  const skip = exclude && ids.length > 1 ? ids.indexOf(exclude) : -1;
+  const index = randomInt(ids.length - (skip >= 0 ? 1 : 0));
+  return lookup(ids[skip >= 0 && index >= skip ? index + 1 : index])?.mission;
 }
 export function select(q: URLSearchParams) {
   const id = q.get("id"),
@@ -261,6 +269,7 @@ export function select(q: URLSearchParams) {
     kind as Kind,
     (cc || undefined) as Country | undefined,
     q.get("recheck") === "true",
+    q.get("exclude") || undefined,
   );
 }
 export function inspect(value: unknown, reference?: Reference) {
@@ -276,7 +285,8 @@ export function inspect(value: unknown, reference?: Reference) {
     if (nums.some((x) => x !== null)) return { error: "format" } as const;
     return { value: v, status: "unresolved" } as const;
   }
-  if (v.first === null || v.first < 0) return { error: "format" } as const;
+  if (v.first === null || v.first < 0 || (v.second !== null && v.second < 0))
+    return { error: "format" } as const;
   if (!t.key) {
     if (
       v.first < 1 ||
@@ -305,7 +315,6 @@ export function inspect(value: unknown, reference?: Reference) {
   } else if (kind === "fund") {
     if (
       v.second === null ||
-      v.second < 0 ||
       v.first < v.second ||
       v.answer !== v.first - v.second
     )

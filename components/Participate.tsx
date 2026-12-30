@@ -1,6 +1,12 @@
 "use client";
-import { useEffect, useState } from "react";
-import { ArrowRight, RefreshCw, Download } from "lucide-react";
+import { useEffect, useState, useRef } from "react";
+import {
+  ArrowRight,
+  RefreshCw,
+  Download,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
 import {
   origin,
   repo,
@@ -132,7 +138,9 @@ type Input = Child & {
   kind?: Kind;
   cc?: Country;
   recheck?: boolean;
-  featured?: string;
+  records?: string[];
+  resume?: string;
+  onSetup: (record: string) => void;
 };
 export function MissionPanel({
   t,
@@ -141,20 +149,24 @@ export function MissionPanel({
   kind = "grant",
   cc,
   recheck,
-  featured,
-  show,
+  records,
+  resume,
+  onSetup,
 }: Input) {
   const [m, setMission] = useState<Mission>(),
     [error, setError] = useState(false),
-    [reload, setReload] = useState(0);
+    [reload, setReload] = useState(0),
+    [position, setPosition] = useState(() =>
+      records && resume ? Math.max(0, records.indexOf(resume)) : 0,
+    );
+  const last = useRef<string | undefined>(undefined);
+  const selected =
+    id ?? records?.[position] ?? (reload === 0 ? resume : undefined);
   useEffect(() => {
     const q = new URLSearchParams({ lang, kind });
     if (cc) q.set("country", cc);
-    if (id) q.set("id", id);
-    if (featured) {
-      q.set("latest", "true");
-      if (reload === 0) q.set("id", featured);
-    }
+    if (selected) q.set("id", selected);
+    else if (last.current) q.set("exclude", last.current);
     if (recheck) q.set("recheck", "true");
     const controller = new AbortController();
     setMission(undefined);
@@ -165,21 +177,66 @@ export function MissionPanel({
         return r.json();
       })
       .then((v) => {
-        if (!controller.signal.aborted) setMission(v);
+        if (!controller.signal.aborted) {
+          last.current = v.id;
+          setMission(v);
+        }
       })
       .catch(() => {
         if (!controller.signal.aborted) setError(true);
       });
     return () => controller.abort();
-  }, [id, kind, cc, lang, reload, recheck, featured]);
-  if (!m)
-    return error ? (
-      <button className="choice" onClick={() => setReload(reload + 1)}>
-        {t.error} {t.retry}
-        <RefreshCw />
-      </button>
-    ) : (
-      <p role="status">{t.loading}</p>
+  }, [selected, kind, cc, lang, reload, recheck]);
+  const controls = (
+    <div className="mission-head">
+      <small>{m && (m.country ? region(m.country, lang) : "EU")}</small>
+      {records && records.length > 1 ? (
+        <div className="record-pager">
+          <button
+            className="circle"
+            aria-label={t.prev}
+            disabled={position === 0}
+            onClick={() => setPosition(position - 1)}
+          >
+            <ChevronLeft />
+          </button>
+          <span aria-live="polite">
+            {position + 1} / {records.length}
+          </span>
+          <button
+            className="circle"
+            aria-label={t.next}
+            disabled={position === records.length - 1}
+            onClick={() => setPosition(position + 1)}
+          >
+            <ChevronRight />
+          </button>
+        </div>
+      ) : (
+        !id &&
+        !records &&
+        m && (
+          <button className="textbtn" onClick={() => setReload(reload + 1)}>
+            <RefreshCw size={15} />
+            {t.another}
+          </button>
+        )
+      )}
+    </div>
+  );
+  if (!m || (selected && selected !== m.id))
+    return (
+      <>
+        {controls}
+        {error ? (
+          <button className="choice" onClick={() => setReload(reload + 1)}>
+            {t.error} {t.retry}
+            <RefreshCw />
+          </button>
+        ) : (
+          <p role="status">{t.loading}</p>
+        )}
+      </>
     );
   const task = {
     grant: t.qGrant,
@@ -191,16 +248,8 @@ export function MissionPanel({
   }[m.kind];
   return (
     <>
-      <div className="mission-head">
-        <small>{m.country ? region(m.country, lang) : "EU"}</small>
-        {!id && (
-          <button className="textbtn" onClick={() => setReload(reload + 1)}>
-            <RefreshCw size={15} />
-            {t.another}
-          </button>
-        )}
-      </div>
-      <h3>{m.name}</h3>
+      {controls}
+      <h3 aria-live="polite">{m.name}</h3>
       <p className="hint">{m.title}</p>
       <p>{task}</p>
       {m.kind === "commitment" && (
@@ -216,7 +265,7 @@ export function MissionPanel({
           </Outside>
         ))}
       </div>
-      <button className="primary" onClick={() => show({ type: "connect" })}>
+      <button className="primary" onClick={() => onSetup(m.id)}>
         {t.connect}
         <ArrowRight />
       </button>

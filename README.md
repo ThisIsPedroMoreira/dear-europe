@@ -52,7 +52,7 @@ npm run start
 npm run smoke -- http://localhost:3000
 ```
 
-For browser checks install a Playwright-compatible browser, set `SITE` to the URL of the running local production site, and use `npm run ui` and `npm run board`. The default Edge channel can be changed with `BROWSER_CHANNEL`. Browser tests check 16 desktop, portrait and landscape layouts across 24 translations, open dialogs and exercise the visible board timer. They never submit evidence.
+For browser checks install a Playwright-compatible browser, set `SITE` to the URL of the running local production site, and use `npm run ui` and `npm run board`. The default Edge channel can be changed with `BROWSER_CHANNEL`. Browser tests check 16 desktop, portrait and landscape layouts across 24 translations, open dialogs and exercise the visible board timer. The board test checks for same-origin reads, cookies and browser storage in an isolated browser. These checks do not cover host-side logs. They never submit evidence.
 
 ## Reproduce the dataset
 

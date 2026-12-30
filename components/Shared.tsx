@@ -23,7 +23,8 @@ export type Panel =
       cc?: Country;
       id?: string;
       recheck?: boolean;
-      featured?: string;
+      records?: string[];
+      resume?: string;
     }
   | { type: "country"; cc: Country }
   | { type: "project"; p: Project };

@@ -97,8 +97,10 @@ function Campaigns({ t, show, lang }: Child) {
             const Icon = icons[i];
             const active = latest && kind !== "audit";
             const feed = data[kind];
-            const first =
-              feed?.items.find((v) => !v.reviewed) ?? feed?.items[0];
+            const records = feed?.items
+              .slice()
+              .sort((a, b) => Number(a.reviewed) - Number(b.reviewed));
+            const first = records?.[0];
             const ready = !!first && feed?.status === "ok";
             const label = {
               grant: "CORDIS",
@@ -117,13 +119,20 @@ function Campaigns({ t, show, lang }: Child) {
                   show({
                     type: "mission",
                     kind,
-                    featured: active ? first?.id : undefined,
+                    records: active
+                      ? records?.map((item) => item.id)
+                      : undefined,
                   })
                 }
               >
                 <Icon strokeWidth={1.6} />
                 <span>
-                  <b>{t[kind]}</b>
+                  <b>
+                    {t[kind]}
+                    {active && ready && (
+                      <span className="window-count"> · {records?.length}</span>
+                    )}
+                  </b>
                   {active ? (
                     <>
                       <small>
@@ -417,7 +426,17 @@ export default function Site({ lang, t }: Base) {
           ) : panel.type === "connect" ? (
             <Connect {...child} />
           ) : panel.type === "mission" ? (
-            <MissionPanel {...child} {...panel} />
+            <MissionPanel
+              {...child}
+              {...panel}
+              onSetup={(resume) =>
+                setStack((prev) => [
+                  ...prev.slice(0, -1),
+                  { ...panel, resume },
+                  { type: "connect" },
+                ])
+              }
+            />
           ) : panel.type === "reviews" ? (
             <Reviews {...child} />
           ) : (

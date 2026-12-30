@@ -25,7 +25,11 @@ try {
   );
   await page.clock.install();
   const requests = [];
+  const origins = new Set(),
+    methods = new Set();
   page.on("request", (r) => {
+    origins.add(new URL(r.url()).origin);
+    methods.add(r.method());
     const url = new URL(r.url());
     if (url.pathname === "/api/updates")
       requests.push(url.searchParams.get("kind"));
@@ -108,8 +112,22 @@ try {
     await page.locator("dialog").getByRole("button", { name: /copy/i }).count(),
     0,
   );
-  await page.getByRole("button", { name: "Another record" }).click();
-  await page.locator(".assignment").waitFor();
+  if (await page.locator(".record-pager").count()) {
+    await page
+      .locator(".record-pager")
+      .getByRole("button", { name: "Next" })
+      .click();
+    const second = await value.innerText();
+    assert.notEqual(second, id);
+    await page.getByRole("button", { name: "Connect an assistant" }).click();
+    await page.getByRole("button", { name: /Back/ }).click();
+    assert.equal(await value.innerText(), second);
+    await page
+      .locator(".record-pager")
+      .getByRole("button", { name: "Previous" })
+      .click();
+    assert.equal(await value.innerText(), id);
+  }
   await page.keyboard.press("Escape");
   await page.getByRole("button", { name: "Fixed release" }).click();
   await page.locator(".timestamp").first().waitFor({ state: "detached" });
@@ -117,7 +135,17 @@ try {
   await page.clock.fastForward(660000);
   assert.equal(requests.length, archive);
   await rows.nth(3).click();
-  assert.match(await value.innerText(), /^eca-[0-9]$/);
+  const firstAudit = await value.innerText();
+  assert.match(firstAudit, /^eca-[0-9]$/);
+  await page.getByRole("button", { name: "Another record" }).click();
+  await page.waitForFunction((old) => {
+    const el = document.querySelector(".assignment strong");
+    return el && el.innerText !== old;
+  }, firstAudit);
+  const nextAudit = await value.innerText();
+  await page.getByRole("button", { name: "Connect an assistant" }).click();
+  await page.getByRole("button", { name: /Back/ }).click();
+  assert.equal(await value.innerText(), nextAudit);
   await page.keyboard.press("Escape");
   await page.goto(site + "/?mission=" + id);
   assert.equal(await value.innerText(), id);
@@ -166,8 +194,20 @@ try {
     );
     await page.screenshot({ path: path + "film-" + lang + ".png" });
   }
+  assert.deepEqual([...origins], [new URL(site).origin]);
+  assert.deepEqual([...methods], ["GET"]);
+  assert.equal((await page.context().cookies()).length, 0);
+  assert.deepEqual(
+    await page.evaluate(async () => [
+      localStorage.length,
+      sessionStorage.length,
+      (await indexedDB.databases()).length,
+      (await navigator.serviceWorker.getRegistrations()).length,
+    ]),
+    [0, 0, 0, 0],
+  );
   console.log(
-    "Rolling board, timer, archive, mission links, setup and captions verified.",
+    "Rolling board, timer, archive, mission links, setup, captions and read-only browser traffic verified.",
   );
 } finally {
   await browser.close();

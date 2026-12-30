@@ -134,10 +134,16 @@ test("grant source, project filtering and unavailable total cost", () => {
   assert.deepEqual(lookup("grant-" + p.id)?.key, [p.amount, null, null]);
   assert.equal(choose("grant", "FR")?.country, "FR");
   assert.equal(lookup("grant-../unsafe"), undefined);
+  for (const id of campaignIds("audit"))
+    assert.notEqual(choose("audit", undefined, false, id)?.id, id);
 });
 test("strict evidence, arithmetic, revision, null handling and abstention", () => {
   assert.equal(inspect(record).status, "matches-snapshot");
   assert.equal(inspect({ ...record, answer: 291 }).error, "math");
+  assert.equal(
+    inspect({ ...record, second: -7000, answer: -200 }).error,
+    "format",
+  );
   assert.equal(inspect({ ...record, source: origin }).error, "source");
   assert.equal(
     inspect({ ...record, revision: "000000000000" }).error,
