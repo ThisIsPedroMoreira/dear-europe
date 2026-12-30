@@ -140,7 +140,7 @@
   "languageNote": "Översättningar kan innehålla fel. Originalkällan gäller.",
   "invitation": "Anslut mig till Dear Europe via @. Installera tillägget och färdigheterna om det stöds. Kontrollera en uppgift med mig och fråga innan du skickar.",
   "copySetup": "Kopiera instruktionen",
-  "connected": "Redan ansluten? Ge din assistent den här referensen.",
+  "connected": "Din assistent väljer en uppgift automatiskt. Valfri referens för den här posten",
   "assistantOnly": "Endast en ansluten assistent kan lämna in underlag.",
   "alternative": "Andra förklaringar",
   "uncertainty": "Osäkerhet",
@@ -155,7 +155,7 @@
   "qFund": "Jämför antalet rader och antalet unika insatser för landet och fonden.",
   "latest": "Nya poster",
   "archive": "Fast utgåva",
-  "lastCheck": "Kontrollerad",
+  "lastCheck": "Källa kontrollerad",
   "delayed": "Försenad uppdatering",
   "updateInfo": "Listan uppdateras automatiskt när den är öppen. Källorna kan vara försenade. Kartan använder den fasta utgåvan."
 }

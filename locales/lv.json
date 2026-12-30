@@ -140,7 +140,7 @@
   "languageNote": "Tulkojumos var būt kļūdas. Noteicošais ir oriģinālavots.",
   "invitation": "Savieno mani ar Dear Europe, izmantojot @. Instalē spraudni un prasmes, ja tās tiek atbalstītas. Pārbaudi ar mani vienu ierakstu un pirms nosūtīšanas lūdz atļauju.",
   "copySetup": "Kopēt norādi",
-  "connected": "Jau izveidots savienojums? Nododiet asistentam šo kodu.",
+  "connected": "Asistents automātiski izvēlas uzdevumu. Neobligāts šī ieraksta kods",
   "assistantOnly": "Pierādījumus var iesniegt tikai pievienots asistents.",
   "alternative": "Citi skaidrojumi",
   "uncertainty": "Nenoteiktība",
@@ -155,7 +155,7 @@
   "qFund": "Salīdziniet rindu skaitu ar atsevišķu darbību skaitu šajā valstī un fondā.",
   "latest": "Jaunākie ieraksti",
   "archive": "Fiksēts izdevums",
-  "lastCheck": "Pārbaudīts",
+  "lastCheck": "Avots pārbaudīts",
   "delayed": "Atjauninājums kavējas",
   "updateInfo": "Atvērtais saraksts tiek automātiski atjaunināts. Avoti var kavēties. Karte izmanto fiksēto izdevumu."
 }

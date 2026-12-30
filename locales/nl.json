@@ -140,7 +140,7 @@
   "languageNote": "Vertalingen kunnen fouten bevatten. De originele bron heeft voorrang.",
   "invitation": "Verbind me via @ met Dear Europe. Installeer de plugin en vaardigheden als dat kan. Controleer één document met me en vraag toestemming voor verzending.",
   "copySetup": "Instructie kopiëren",
-  "connected": "Al verbonden? Geef je assistent deze referentie.",
+  "connected": "Je assistent kiest automatisch een opdracht. Optionele code voor dit dossier",
   "assistantOnly": "Alleen een verbonden assistent kan bewijs indienen.",
   "alternative": "Andere verklaringen",
   "uncertainty": "Onzekerheid",
@@ -155,7 +155,7 @@
   "qFund": "Vergelijk het aantal rijen met het aantal unieke verrichtingen voor dit land en dit fonds.",
   "latest": "Recente gegevens",
   "archive": "Vaste versie",
-  "lastCheck": "Gecontroleerd",
+  "lastCheck": "Bron gecontroleerd",
   "delayed": "Update vertraagd",
   "updateInfo": "De lijst wordt automatisch vernieuwd zolang die openstaat. Bronnen kunnen achterlopen. De kaart gebruikt de vaste versie."
 }

@@ -114,7 +114,8 @@ export function lookup(id: string, reference?: Reference): Task | undefined {
             operations: reference.operations,
           }
         : catalog.cohesion[Number(idx)];
-    if (!f || (!reference && id !== "fund-" + f.country + "-" + idx)) return;
+    if (!f || (!reference && id !== "fund-" + f.country + "-" + Number(idx)))
+      return;
     const name = region(f.country, "en");
     return {
       mission: {
@@ -223,7 +224,11 @@ export function lookup(id: string, reference?: Reference): Task | undefined {
   }
 }
 const pools = new Map<string, string[]>();
-export function choose(kind: Kind, country?: Country, recheck = false) {
+export function fixedIds(
+  kind: Kind,
+  country?: Country,
+  recheck = false,
+): readonly string[] {
   const key = kind + ":" + country + ":" + recheck;
   let ids = pools.get(key);
   if (!ids) {
@@ -239,6 +244,10 @@ export function choose(kind: Kind, country?: Country, recheck = false) {
     });
     pools.set(key, ids);
   }
+  return ids;
+}
+export function choose(kind: Kind, country?: Country, recheck = false) {
+  const ids = fixedIds(kind, country, recheck);
   return ids.length ? lookup(ids[randomInt(ids.length)])?.mission : undefined;
 }
 export function select(q: URLSearchParams) {

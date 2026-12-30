@@ -140,7 +140,7 @@
   "languageNote": "Preklady môžu obsahovať chyby. Rozhoduje pôvodný zdroj.",
   "invitation": "Pripoj ma k Dear Europe cez @. Ak je to možné, nainštaluj doplnok a zručnosti. Over so mnou jeden záznam a pred odoslaním si vyžiadaj súhlas.",
   "copySetup": "Kopírovať pokyn",
-  "connected": "Už ste pripojení? Poskytnite asistentovi tento kód.",
+  "connected": "Asistent vyberie úlohu automaticky. Voliteľný kód tohto záznamu",
   "assistantOnly": "Podklady môže odoslať iba pripojený asistent.",
   "alternative": "Iné vysvetlenia",
   "uncertainty": "Neistota",
@@ -155,7 +155,7 @@
   "qFund": "Porovnajte počet riadkov s počtom jedinečných operácií pre túto krajinu a fond.",
   "latest": "Nové záznamy",
   "archive": "Pevná verzia",
-  "lastCheck": "Skontrolované",
+  "lastCheck": "Kontrola zdroja",
   "delayed": "Oneskorená aktualizácia",
   "updateInfo": "Otvorený zoznam sa obnovuje automaticky. Zdroje môžu meškať. Mapa používa pevnú verziu."
 }

@@ -72,6 +72,12 @@ try {
     }
     await button(copy.contribute).click();
     await button(copy.copySetup).waitFor();
+    assert(
+      await button(copy.copySetup).evaluate(
+        (b) => b.getBoundingClientRect().bottom <= innerHeight,
+      ),
+      lang + " setup button below viewport",
+    );
     assert.match(
       await page.locator(".invitation p").innerText(),
       /https:\/\/dear-europe\.vercel\.app\/connect/,

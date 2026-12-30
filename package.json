@@ -21,6 +21,7 @@
     "smoke": "tsx scripts/smoke.ts",
     "live": "tsx scripts/live.ts",
     "ui": "node scripts/ui.mjs",
+    "board": "node scripts/board.mjs",
     "captions": "node video/captions.mjs",
     "verify": "npm run check && npm test && npm run review -- check && npm run benchmark -- --check && npm run build"
   },

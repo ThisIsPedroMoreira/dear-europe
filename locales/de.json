@@ -140,7 +140,7 @@
   "languageNote": "Übersetzungsfehler sind möglich. Die Originalquelle ist maßgeblich.",
   "invitation": "Verbinde mich über @ mit Dear Europe. Installiere das Plugin und die Skills, falls unterstützt. Prüfe mit mir einen Beleg und frage vor dem Senden nach.",
   "copySetup": "Anweisung kopieren",
-  "connected": "Schon verbunden? Geben Sie Ihrem Assistenten diese Referenz.",
+  "connected": "Dein Assistent wählt automatisch eine Aufgabe. Nur für diesen bestimmten Eintrag brauchst du die folgende Kennung.",
   "assistantOnly": "Nur ein verbundener Assistent kann Belege einreichen.",
   "alternative": "Alternative Erklärungen",
   "uncertainty": "Unsicherheit",
@@ -155,7 +155,7 @@
   "qFund": "Vergleichen Sie die Zeilenzahl mit der Zahl verschiedener Vorhaben für dieses Land und diesen Fonds.",
   "latest": "Neue Einträge",
   "archive": "Fester Datenstand",
-  "lastCheck": "Geprüft",
+  "lastCheck": "Quelle abgerufen",
   "delayed": "Aktualisierung verzögert",
   "updateInfo": "Die geöffnete Liste wird automatisch aktualisiert. Quellen können sich verspäten. Die Karte nutzt den festen Datenstand."
 }

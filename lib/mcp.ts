@@ -71,7 +71,7 @@ export function makeServer() {
     "get_mission",
     {
       description:
-        "Draw one independent public check. grant, output and commitment use CORDIS. audit uses ECA. notice uses TED. fund uses Kohesio. Set latest=true for rolling provider records except fixed audit cases. Recheck draws from reviewed missions.",
+        "Draw one independent public check. grant, output and commitment use CORDIS. audit uses ECA. notice uses TED. fund uses Kohesio. By default draw from the fixed release plus current provider records. Set latest=true for rolling records only, false for the fixed release only. Audit cases are fixed. Recheck draws from reviewed missions.",
       annotations: { ...read, idempotentHint: false, openWorldHint: true },
       inputSchema: {
         kind: z.enum(kinds).optional(),
@@ -88,7 +88,7 @@ export function makeServer() {
       if (args.country) q.set("country", args.country);
       if (args.latest) q.set("latest", "true");
       if (args.recheck) q.set("recheck", "true");
-      const m = await resolveMission(q);
+      const m = await resolveMission(q, args.latest === undefined);
       return m
         ? reply({ ...m, instructions: prompt(m, args.language || "en") })
         : reply({ error: "No matching assignment" }, true);
@@ -114,7 +114,7 @@ export function makeServer() {
     {
       description:
         "Get official URLs, retrieval dates and snapshot checksums. Set mission to limit the response to its references.",
-      annotations: read,
+      annotations: { ...read, openWorldHint: true },
       inputSchema: { mission: id.optional() },
     },
     async ({ mission }) => {
@@ -147,7 +147,7 @@ export function makeServer() {
       description:
         "Check the format, arithmetic and consistency of one independent observation. No storage. Never change evidence just to match the snapshot.",
       inputSchema: evidence,
-      annotations: read,
+      annotations: { ...read, openWorldHint: true },
     },
     async (input) => {
       const r = await inspectSubmission(input);

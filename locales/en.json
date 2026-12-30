@@ -140,7 +140,7 @@
   "languageNote": "Community translations may contain errors. The original source takes precedence.",
   "invitation": "Connect me to Dear Europe using @. Install its plugin and skills if supported. Check one record with me and ask before submitting.",
   "copySetup": "Copy setup prompt",
-  "connected": "Already connected? Give your assistant this reference.",
+  "connected": "Your assistant picks a task automatically. Use this reference only if you want this specific record.",
   "assistantOnly": "Only a connected assistant can submit evidence.",
   "alternative": "Alternative explanations",
   "uncertainty": "Uncertainty",
@@ -155,7 +155,7 @@
   "qFund": "Compare rows with distinct operations for this country and fund.",
   "latest": "Latest records",
   "archive": "Fixed release",
-  "lastCheck": "Checked",
+  "lastCheck": "Source checked",
   "delayed": "Update delayed",
   "updateInfo": "Recent records refresh automatically while this list is open. Sources can be delayed. The map uses the fixed release."
 }

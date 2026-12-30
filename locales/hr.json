@@ -140,7 +140,7 @@
   "languageNote": "Prijevodi mogu sadržavati pogreške. Izvorni tekst ima prednost.",
   "invitation": "Poveži me s Dear Europe putem @. Instaliraj dodatak i vještine ako su podržani. Provjeri jedan zapis sa mnom i zatraži dopuštenje prije slanja.",
   "copySetup": "Kopiraj uputu",
-  "connected": "Već ste povezani? Dajte ovu oznaku svojem asistentu.",
+  "connected": "Asistent automatski odabire zadatak. Neobavezna oznaka za ovaj zapis",
   "assistantOnly": "Samo povezani asistent može poslati dokaze.",
   "alternative": "Druga objašnjenja",
   "uncertainty": "Nesigurnost",
@@ -155,7 +155,7 @@
   "qFund": "Usporedite broj redaka s brojem različitih operacija za ovu zemlju i fond.",
   "latest": "Novi zapisi",
   "archive": "Fiksno izdanje",
-  "lastCheck": "Provjereno",
+  "lastCheck": "Izvor provjeren",
   "delayed": "Ažuriranje kasni",
   "updateInfo": "Popis se automatski osvježava dok je otvoren. Izvori mogu kasniti. Karta koristi fiksno izdanje."
 }

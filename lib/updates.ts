@@ -9,7 +9,7 @@ import {
   sources,
   type Country,
 } from "./core";
-import { inspect, lookup, select } from "./mission";
+import { fixedIds, inspect, lookup, select } from "./mission";
 import {
   official,
   parseFunds,
@@ -36,6 +36,12 @@ const intervals: Record<FeedKind, number> = {
   output: 3600,
   commitment: 3600,
 };
+// Independent UTC periods share cache entries across visitors and MCP calls.
+// The first request of a new period waits for a new check, even after an idle day.
+export function nextCheck(kind: FeedKind, now = Date.now()) {
+  const period = intervals[kind] * 1000;
+  return (Math.floor(now / period) + 1) * period;
+}
 const bytesFor: Record<FeedKind, number> = {
   grant: 6_000_000,
   notice: 3_000_000,
@@ -203,15 +209,15 @@ const loaders = Object.fromEntries(
   feeders.map((kind) => [
     kind,
     unstable_cache(
-      async () =>
+      async (_periodEndsAt: number) =>
         kind === "grant" || kind === "notice"
           ? windowFeed(kind)
           : batchFeed(kind),
-      ["dear-europe-official-v4", kind, revision],
+      ["dear-europe-official-v5", kind, revision],
       { revalidate: intervals[kind] },
     ),
   ]),
-) as Record<FeedKind, () => Promise<Feed>>;
+) as Record<FeedKind, (periodEndsAt: number) => Promise<Feed>>;
 export function isStale(feed: Feed, now = Date.now()) {
   return (
     !Number.isFinite(Date.parse(feed.checkedAt)) ||
@@ -223,11 +229,20 @@ const recent = new Map<
   { until: number; promise: Promise<Feed | undefined> }
 >();
 export function readFeed(kind: FeedKind) {
+  const now = Date.now();
   const previous = recent.get(kind);
-  if (previous && previous.until > Date.now()) return previous.promise;
-  const promise = loaders[kind]().catch(() => undefined);
-  recent.set(kind, { until: Date.now() + 60_000, promise });
-  return promise;
+  if (previous && previous.until > now) return previous.promise;
+  const until = nextCheck(kind, now);
+  const entry = {
+    until,
+    promise: loaders[kind](until).catch(() => {
+      // Share a brief failure cooldown. Do not cache failures for a whole hour.
+      entry.until = Math.min(until, Date.now() + 60_000);
+      return undefined;
+    }),
+  };
+  recent.set(kind, entry);
+  return entry.promise;
 }
 export function identify(r: Reference) {
   // Do not assign multiple IDs to the same observation in the frozen release.
@@ -272,17 +287,20 @@ function item(r: Reference) {
   };
 }
 export async function summary(kind: FeedKind) {
+  const nextCheckAt = new Date(nextCheck(kind)).toISOString();
   const feed = await readFeed(kind);
   if (!feed)
     return {
       kind,
       status: "unavailable",
+      nextCheckAt: new Date(Date.now() + 60_000).toISOString(),
       items: [],
       refreshSeconds: intervals[kind],
     };
   const { records, ...source } = feed;
   return {
     ...source,
+    nextCheckAt,
     status: isStale(feed) ? "stale" : "ok",
     refreshSeconds: intervals[kind],
     ...(kind === "notice" ? { post: tedQuery } : {}),
@@ -300,24 +318,53 @@ export async function referenceFor(id: string) {
   if (!feed || isStale(feed)) return;
   return feed.records.find((row) => identify(row) === id);
 }
-export async function resolveMission(q: URLSearchParams) {
-  const id = q.get("id");
-  if (id) return lookup(id, await referenceFor(id))?.mission;
-  if (q.get("latest") !== "true") return select(q);
-  const kind = (q.get("kind") || "grant") as FeedKind,
-    cc = q.get("country") as Country | null;
-  if (!feeders.includes(kind)) return;
-  const feed = await readFeed(kind);
-  if (!feed || isStale(feed)) return;
-  const pool = feed.records.filter(
-    (r) =>
-      (!cc || r.country === cc) &&
-      reviewed.has(identify(r)) === (q.get("recheck") === "true"),
-  );
-  if (!pool.length) return;
-  const ref = pool[randomInt(pool.length)];
+// In the default assistant pool, a mission gets one chance regardless of whether
+// it also appeared in the fixed release. An explicit latest request never falls back.
+export function drawMission(
+  fixed: readonly string[],
+  rolling: readonly Reference[],
+  pick = (n: number) => randomInt(n),
+) {
+  const extra = fixed.length
+    ? rolling.filter((r) => feedFor(identify(r)))
+    : rolling;
+  const size = fixed.length + extra.length;
+  if (!size) return;
+  const index = pick(size);
+  if (index < fixed.length) return lookup(fixed[index])?.mission;
+  const ref = extra[index - fixed.length];
   const code = identify(ref);
   return lookup(code, feedFor(code) ? ref : undefined)?.mission;
+}
+export async function resolveMission(q: URLSearchParams, mixCurrent = false) {
+  const id = q.get("id");
+  if (id) return lookup(id, await referenceFor(id))?.mission;
+  const latest = q.get("latest") === "true";
+  const kind = (q.get("kind") || "grant") as FeedKind;
+  if (!latest && (!mixCurrent || !feeders.includes(kind))) return select(q);
+  if (!feeders.includes(kind)) return;
+  const cc = q.get("country") as Country | null;
+  const recheck = q.get("recheck") === "true";
+  const fixed = latest ? [] : fixedIds(kind, cc || undefined, recheck);
+  const matches = (r: Reference) =>
+    r.kind === kind && (!cc || r.country === cc);
+  if (recheck && !latest) {
+    // A published investigation remains reproducible when its provider window rotates.
+    return drawMission(
+      fixed,
+      current.flatMap((r) =>
+        r.reference && matches(r.reference) ? [r.reference] : [],
+      ),
+    );
+  }
+  const feed = await readFeed(kind);
+  if (!feed || isStale(feed)) return drawMission(fixed, []);
+  return drawMission(
+    fixed,
+    feed.records.filter(
+      (r) => matches(r) && reviewed.has(identify(r)) === recheck,
+    ),
+  );
 }
 export async function inspectSubmission(input: unknown) {
   const parsed = evidence.safeParse(input);

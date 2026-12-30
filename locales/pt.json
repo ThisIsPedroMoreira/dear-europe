@@ -140,7 +140,7 @@
   "languageNote": "As traduções podem conter erros. Prevalece a fonte original.",
   "invitation": "Liga-me ao Dear Europe através de @. Instala o plugin e as competências se houver suporte. Verifica um registo comigo e pede autorização antes de enviar.",
   "copySetup": "Copiar instrução de ligação",
-  "connected": "Já tem ligação? Indique esta referência ao assistente.",
+  "connected": "O assistente escolhe uma missão automaticamente. Use esta referência apenas se quiser verificar este registo em particular.",
   "assistantOnly": "Só um assistente ligado pode enviar provas.",
   "alternative": "Explicações alternativas",
   "uncertainty": "Incerteza",
@@ -155,7 +155,7 @@
   "qFund": "Compare as linhas com as operações distintas para este país e este fundo.",
   "latest": "Registos recentes",
   "archive": "Edição fixa",
-  "lastCheck": "Verificado",
+  "lastCheck": "Fonte consultada",
   "delayed": "Atualização em atraso",
   "updateInfo": "Os registos recentes são atualizados automaticamente com a lista aberta. Pode haver atrasos nas fontes. O mapa usa a edição fixa."
 }

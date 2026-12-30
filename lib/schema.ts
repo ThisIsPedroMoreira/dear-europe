@@ -11,14 +11,3 @@ export const evidence = z.strictObject({
   outcome: z.enum(outcomes),
   model: z.enum(models),
 });
-export function parsePaste(text: string) {
-  const src = text
-    .trim()
-    .replace(/^```(?:json)?\s*/i, "")
-    .replace(/\s*```$/, "");
-  try {
-    return evidence.safeParse(JSON.parse(src)).data;
-  } catch {
-    return undefined;
-  }
-}

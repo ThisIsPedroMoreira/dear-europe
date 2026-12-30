@@ -140,7 +140,7 @@
   "languageNote": "Käännöksissä voi olla virheitä. Alkuperäislähde on ensisijainen.",
   "invitation": "Yhdistä minut Dear Europeen osoitteessa @. Asenna lisäosa ja taidot, jos mahdollista. Tarkista kanssani yksi tieto ja kysy lupa ennen lähettämistä.",
   "copySetup": "Kopioi ohje",
-  "connected": "Yhteys on jo käytössä? Anna tämä tunniste avustajallesi.",
+  "connected": "Avustajasi valitsee tehtävän automaattisesti. Tämän tietueen valinnainen tunniste",
   "assistantOnly": "Vain yhdistetty avustaja voi lähettää aineistoa.",
   "alternative": "Muut selitykset",
   "uncertainty": "Epävarmuus",
@@ -155,7 +155,7 @@
   "qFund": "Vertaa rivien ja erillisten toimien määrää tässä maassa ja rahastossa.",
   "latest": "Uusimmat tiedot",
   "archive": "Kiinteä versio",
-  "lastCheck": "Tarkistettu",
+  "lastCheck": "Lähde tarkistettu",
   "delayed": "Päivitys viivästynyt",
   "updateInfo": "Luettelo päivittyy automaattisesti, kun se on auki. Lähteissä voi olla viiveitä. Kartta käyttää kiinteää versiota."
 }

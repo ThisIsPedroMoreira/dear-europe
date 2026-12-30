@@ -33,12 +33,17 @@ def parse(raw, pid):
     if not sheet:
         raise ValueError("Grant ID not found in the fact sheet")
     section = plain[sheet.end():sheet.end()+2500]
-    value = r"(€\s*[0-9 ]+,\d\d|No data)"
+    value = r"(€\s*[0-9][0-9 ]*,\d\d(?!\d)|No data\b)"
     found = re.search(r"Total cost .{0,450}?"+value+r" EU contribution .{0,750}?"+value, section)
     if not found or found[2]=="No data":
         raise ValueError("Source labels, scope or amounts are unclear. Check manually.")
     def cents(text):
-        return None if text=="No data" else int(Decimal(text.replace("€","").replace(" ","").replace(",","."))*100)
+        if text == "No data":
+            return None
+        number = text.replace("€","").replace(" ","").replace(",",".")
+        if not re.fullmatch(r"[0-9]{1,13}\.\d\d",number):
+            raise ValueError("Amount exceeds the supported range")
+        return int(Decimal(number)*100)
     cost, grant = cents(found[1]) or None, cents(found[2])
     return {"first":grant,"second":cost,"answer":cost-grant if cost else None}, found[0]
 
@@ -54,7 +59,7 @@ def confirm(model, excerpt, expected):
         "messages":[{"role":"system","content":task},{"role":"user","content":excerpt}]})
     r.raise_for_status()
     reply=json.loads(r.json()["message"]["content"])
-    if reply!=expected or any(v is not None and type(v) is not int for v in reply.values()):
+    if not isinstance(reply,dict) or reply!=expected or any(v is not None and type(v) is not int for v in reply.values()):
         raise ValueError("Local model disagrees or returned an unexpected format. Review manually.")
 
 class AssistantConnection:
@@ -96,20 +101,25 @@ class AssistantConnection:
 
 
 def run(args):
+    if args.send and not args.model:
+        raise ValueError("The deterministic mode is for local reproduction only. Use --model for contributions.")
     site="http://127.0.0.1:"+str(args.local_port) if args.local_port else PUBLIC
     connection=AssistantConnection(site)
-    params={"kind":"grant"}
+    params={"kind":"grant","latest":args.latest}
     if args.country: params["country"]=args.country.upper()
     if args.id: params["mission"]="grant-"+args.id
     mission=connection.tool("get_mission",params)
-    pid=mission["id"].removeprefix("grant-")
-    if (mission["kind"]!="grant" or not re.fullmatch(r"[0-9]{6,12}",pid) or
-        mission["source"]!=BASE+pid or not re.fullmatch("[0-9a-f]{12}",mission["revision"]) or
+    matched=re.fullmatch(r"grant-([0-9]{6,12})(?:-v([0-9a-f]{12}))?",mission["id"])
+    if not matched or mission["kind"]!="grant":
+        raise ValueError("Unexpected grant mission. Stopping.")
+    pid,version=matched.groups()
+    if (mission["source"]!=BASE+pid or not re.fullmatch("[0-9a-f]{12}",mission["revision"]) or
+        (version and (not args.latest or version!=mission["revision"])) or
         (args.id and pid!=args.id) or (args.country and mission["country"]!=args.country.upper())):
         raise ValueError("Unexpected mission. Stopping.")
     values, excerpt=parse(get(BASE+pid),pid)
     if args.model: confirm(args.model,excerpt,values)
-    report=dict(mission="grant-"+pid,revision=mission["revision"],source=BASE+pid,
+    report=dict(mission=mission["id"],revision=mission["revision"],source=BASE+pid,
                 model="Other" if args.model else "Undisclosed",outcome="observed",**values)
     print(json.dumps(report),flush=True)
     print("EUR cents. Funding ceiling and total cost only. An amendment or missing cost can change the comparison. No payment inference.",file=sys.stderr)
@@ -119,8 +129,6 @@ def run(args):
             raise ValueError("Validation unavailable or snapshot differs. Keep for human review.")
         print("Snapshot matches. Human review still required.",file=sys.stderr)
     if args.send:
-        if not args.model:
-            raise ValueError("The deterministic mode is for local reproduction only. Use --model for contributions.")
         r=connection.tool("submit_investigation",{**report,"consent":"review"})
         if r.get("state")!="pending" or not re.fullmatch(r"[a-f0-9-]{36}",r.get("receipt","")):
             raise ValueError("No confirmed receipt. Do not automatically retry.")
@@ -129,7 +137,9 @@ def run(args):
 if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--country",help="two-letter coordinator country")
-    cli.add_argument("--id",help="exact CORDIS identifier")
+    selection=cli.add_mutually_exclusive_group()
+    selection.add_argument("--id",help="exact CORDIS identifier from the fixed release")
+    selection.add_argument("--latest",action="store_true",help="use the rolling CORDIS feed, without fallback")
     cli.add_argument("--model",help="installed local Ollama model, cloud features disabled")
     cli.add_argument("--validate",action="store_true",help="send evidence for a non-storing comparison")
     cli.add_argument("--send",action="store_true",help="authorize sending each matching model-confirmed result for review and possible publication")
@@ -141,5 +151,5 @@ if __name__=="__main__":
         for i in range(args.runs):
             if i: time.sleep(7*86400)
             run(args)
-    except (ValueError,KeyError,requests.RequestException) as e:
+    except (ValueError,KeyError,TypeError,IndexError,requests.RequestException) as e:
         sys.exit(f"Check stopped. No automatic retry. {e}")

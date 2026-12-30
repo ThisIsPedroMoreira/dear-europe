@@ -140,7 +140,7 @@
   "languageNote": "Vertimuose gali būti klaidų. Pirmenybė teikiama pirminiam šaltiniui.",
   "invitation": "Prijunk mane prie „Dear Europe“ per @. Jei įmanoma, įdiek papildinį ir įgūdžius. Kartu su manimi patikrink vieną įrašą ir prieš siųsdamas paprašyk leidimo.",
   "copySetup": "Kopijuoti nurodymą",
-  "connected": "Jau prisijungėte? Pateikite asistentui šį kodą.",
+  "connected": "Asistentas automatiškai parenka užduotį. Neprivalomas šio įrašo kodas",
   "assistantOnly": "Įrodymus gali pateikti tik prijungtas asistentas.",
   "alternative": "Kiti paaiškinimai",
   "uncertainty": "Neapibrėžtumas",
@@ -155,7 +155,7 @@
   "qFund": "Palyginkite šios šalies ir fondo eilučių ir atskirų veiksmų skaičius.",
   "latest": "Naujausi įrašai",
   "archive": "Fiksuota versija",
-  "lastCheck": "Patikrinta",
+  "lastCheck": "Šaltinis patikrintas",
   "delayed": "Atnaujinimas vėluoja",
   "updateInfo": "Atvertas sąrašas atnaujinamas automatiškai. Šaltiniai gali vėluoti. Žemėlapyje naudojama fiksuota versija."
 }

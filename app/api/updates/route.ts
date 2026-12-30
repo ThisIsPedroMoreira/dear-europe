@@ -7,11 +7,21 @@ export async function GET(req: Request) {
   if (!feeders.includes(kind))
     return Response.json({ error: "unsupported" }, { status: 400 });
   const data = await summary(kind);
+  const ttl =
+    data.status === "ok" && data.nextCheckAt
+      ? Math.min(
+          300,
+          Math.max(
+            0,
+            Math.floor((Date.parse(data.nextCheckAt) - Date.now()) / 1000),
+          ),
+        )
+      : 30;
   return Response.json(data, {
     headers: {
-      "Cache-Control": "public, max-age=15",
+      "Cache-Control": "public, max-age=0, must-revalidate",
       "Vercel-CDN-Cache-Control":
-        "public, s-maxage=60, stale-while-revalidate=30",
+        "public, s-maxage=" + ttl + ", must-revalidate",
     },
   });
 }

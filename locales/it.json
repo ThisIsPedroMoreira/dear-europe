@@ -140,7 +140,7 @@
   "languageNote": "Le traduzioni possono contenere errori. Fa fede la fonte originale.",
   "invitation": "Collegami a Dear Europe tramite @. Installa il plugin e le competenze se supportati. Verifica un documento con me e chiedimi conferma prima di inviare.",
   "copySetup": "Copia istruzione",
-  "connected": "Già connesso? Fornisci questo riferimento al tuo assistente.",
+  "connected": "Il tuo assistente sceglie una missione automaticamente. Usa questo codice solo per richiedere questa scheda.",
   "assistantOnly": "Solo un assistente connesso può inviare prove.",
   "alternative": "Spiegazioni alternative",
   "uncertainty": "Incertezza",
@@ -155,7 +155,7 @@
   "qFund": "Confronta le righe con le operazioni distinte per questo paese e questo fondo.",
   "latest": "Dati recenti",
   "archive": "Versione fissa",
-  "lastCheck": "Controllo",
+  "lastCheck": "Fonte consultata",
   "delayed": "Aggiornamento in ritardo",
   "updateInfo": "La lista si aggiorna automaticamente quando è aperta. Le fonti possono avere ritardi. La mappa usa la versione fissa."
 }

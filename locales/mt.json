@@ -140,7 +140,7 @@
   "languageNote": "It-traduzzjonijiet jista’ jkollhom żbalji. Jipprevali s-sors oriġinali.",
   "invitation": "Qabbadni ma’ Dear Europe permezz ta’ @. Installa l-plugin u l-ħiliet jekk appoġġjati. Iċċekkja rekord wieħed miegħi u itlob permess qabel tibgħat.",
   "copySetup": "Ikkopja l-istruzzjoni",
-  "connected": "Diġà konness? Agħti din ir-referenza lill-assistent tiegħek.",
+  "connected": "L-assistent jagħżel kompitu awtomatikament. Referenza fakultattiva għal din l-entrata",
   "assistantOnly": "Assistent konness biss jista’ jissottometti evidenza.",
   "alternative": "Spjegazzjonijiet oħra",
   "uncertainty": "Inċertezza",
@@ -155,7 +155,7 @@
   "qFund": "Qabbel ir-ringieli mal-operazzjonijiet distinti għal dan il-pajjiż u fond.",
   "latest": "Rekords riċenti",
   "archive": "Verżjoni fissa",
-  "lastCheck": "Iċċekkjat",
+  "lastCheck": "Sors iċċekkjat",
   "delayed": "Aġġornament tard",
   "updateInfo": "Il-lista tiġġedded awtomatikament waqt li tkun miftuħa. Is-sorsi jistgħu jittardjaw. Il-mappa tuża l-verżjoni fissa."
 }

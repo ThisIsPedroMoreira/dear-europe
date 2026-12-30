@@ -140,7 +140,7 @@
   "languageNote": "A fordításokban lehet hiba. Az eredeti forrás az irányadó.",
   "invitation": "Csatlakoztass a Dear Europe szolgáltatáshoz a @ címen. Ha támogatott, telepítsd a bővítményt és a készségeket. Ellenőrizzünk együtt egy adatot, és küldés előtt kérj engedélyt.",
   "copySetup": "Utasítás másolása",
-  "connected": "Már csatlakozott? Adja meg ezt a kódot az asszisztensének.",
+  "connected": "Az asszisztens automatikusan választ feladatot. A bejegyzés opcionális azonosítója",
   "assistantOnly": "Csak csatlakoztatott asszisztens küldhet be bizonyítékot.",
   "alternative": "Más magyarázatok",
   "uncertainty": "Bizonytalanság",
@@ -155,7 +155,7 @@
   "qFund": "Hasonlítsa össze a sorok és a különböző műveletek számát az adott ország és alap esetében.",
   "latest": "Friss adatok",
   "archive": "Rögzített kiadás",
-  "lastCheck": "Ellenőrizve",
+  "lastCheck": "Forrás ellenőrizve",
   "delayed": "Késő frissítés",
   "updateInfo": "A megnyitott lista automatikusan frissül. A források késhetnek. A térkép a rögzített kiadást használja."
 }

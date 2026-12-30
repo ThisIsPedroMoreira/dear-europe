@@ -140,7 +140,7 @@
   "languageNote": "Prevodi lahko vsebujejo napake. Velja izvirni vir.",
   "invitation": "Poveži me z Dear Europe prek @. Če je mogoče, namesti vtičnik in spretnosti. Z mano preveri en zapis in me pred pošiljanjem vprašaj za dovoljenje.",
   "copySetup": "Kopiraj ukaz",
-  "connected": "Ste že povezani? Pomočniku posredujte to oznako.",
+  "connected": "Pomočnik samodejno izbere nalogo. Neobvezna oznaka tega zapisa",
   "assistantOnly": "Dokaze lahko pošlje le povezan pomočnik.",
   "alternative": "Druge razlage",
   "uncertainty": "Negotovost",
@@ -155,7 +155,7 @@
   "qFund": "Primerjajte število vrstic in različnih operacij za to državo in sklad.",
   "latest": "Novi zapisi",
   "archive": "Fiksna izdaja",
-  "lastCheck": "Preverjeno",
+  "lastCheck": "Vir preverjen",
   "delayed": "Posodobitev zamuja",
   "updateInfo": "Ko je seznam odprt, se samodejno osvežuje. Viri lahko zamujajo. Zemljevid uporablja fiksno izdajo."
 }

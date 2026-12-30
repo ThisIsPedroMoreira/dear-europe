@@ -140,7 +140,7 @@
   "languageNote": "Oversættelser kan indeholde fejl. Originalkilden har forrang.",
   "invitation": "Forbind mig til Dear Europe via @. Installér plugin og færdigheder, hvis det er muligt. Tjek én oplysning med mig, og spørg, før du sender.",
   "copySetup": "Kopiér instruktion",
-  "connected": "Allerede tilsluttet? Giv din assistent denne reference.",
+  "connected": "Din assistent vælger selv en opgave. Valgfri reference til denne post",
   "assistantOnly": "Kun en tilsluttet assistent kan indsende dokumentation.",
   "alternative": "Andre forklaringer",
   "uncertainty": "Usikkerhed",
@@ -155,7 +155,7 @@
   "qFund": "Sammenlign rækker med særskilte operationer for dette land og denne fond.",
   "latest": "Seneste poster",
   "archive": "Fast udgave",
-  "lastCheck": "Tjekket",
+  "lastCheck": "Kilde tjekket",
   "delayed": "Forsinket opdatering",
   "updateInfo": "Listen opdateres automatisk, mens den er åben. Kilder kan være forsinkede. Kortet bruger den faste udgave."
 }

@@ -140,7 +140,7 @@
   "languageNote": "D’fhéadfadh earráidí a bheith sna haistriúcháin. Tá tosaíocht ag an mbunfhoinse.",
   "invitation": "Ceangail mé le Dear Europe trí @. Suiteáil an breiseán agus na scileanna má thacaítear leo. Seiceáil taifead amháin liom agus iarr cead sula seolann tú é.",
   "copySetup": "Cóipeáil an treoir",
-  "connected": "Ceangailte cheana féin? Tabhair an tagairt seo do do chúntóir.",
+  "connected": "Roghnaíonn do chúntóir tasc go huathoibríoch. Tagairt roghnach don taifead seo",
   "assistantOnly": "Ní féidir ach le cúntóir nasctha fianaise a chur isteach.",
   "alternative": "Mínithe eile",
   "uncertainty": "Éiginnteacht",
@@ -155,7 +155,7 @@
   "qFund": "Cuir líon na sraitheanna i gcomparáid le líon na n-oibríochtaí ar leith don tír agus don chiste seo.",
   "latest": "Taifid nua",
   "archive": "Eagrán seasta",
-  "lastCheck": "Seiceáilte",
+  "lastCheck": "Foinse seiceáilte",
   "delayed": "Moill ar nuashonrú",
   "updateInfo": "Athnuaitear an liosta go huathoibríoch agus é ar oscailt. D’fhéadfadh moill a bheith ar na foinsí. Úsáideann an léarscáil an t-eagrán seasta."
 }

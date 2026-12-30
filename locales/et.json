@@ -140,7 +140,7 @@
   "languageNote": "Tõlgetes võib olla vigu. Aluseks on algallikas.",
   "invitation": "Ühenda mind Dear Europe’iga aadressi @ kaudu. Võimaluse korral paigalda lisandmoodul ja oskused. Kontrolli minuga üht kirjet ja küsi enne saatmist luba.",
   "copySetup": "Kopeeri juhis",
-  "connected": "Juba ühendatud? Anna abilisele see viide.",
+  "connected": "Abiline valib ülesande automaatselt. Selle kirje valikuline viide",
   "assistantOnly": "Tõendeid saab esitada ainult ühendatud abiline.",
   "alternative": "Muud selgitused",
   "uncertainty": "Ebakindlus",
@@ -155,7 +155,7 @@
   "qFund": "Võrrelge ridade ja erinevate tegevuste arvu selles riigis ja fondis.",
   "latest": "Uued kirjed",
   "archive": "Fikseeritud versioon",
-  "lastCheck": "Kontrollitud",
+  "lastCheck": "Allikat kontrolliti",
   "delayed": "Uuendus viibib",
   "updateInfo": "Avatud loendit värskendatakse automaatselt. Allikad võivad hilineda. Kaart kasutab fikseeritud versiooni."
 }

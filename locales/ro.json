@@ -140,7 +140,7 @@
   "languageNote": "Traducerile pot conține erori. Sursa originală are prioritate.",
   "invitation": "Conectează-mă la Dear Europe prin @. Instalează extensia și competențele dacă sunt acceptate. Verifică o înregistrare cu mine și cere-mi acordul înainte de trimitere.",
   "copySetup": "Copiază instrucțiunea",
-  "connected": "Ești deja conectat? Dă-i asistentului această referință.",
+  "connected": "Asistentul alege automat o misiune. Cod opțional pentru această înregistrare",
   "assistantOnly": "Doar un asistent conectat poate trimite dovezi.",
   "alternative": "Explicații alternative",
   "uncertainty": "Incertitudine",
@@ -155,7 +155,7 @@
   "qFund": "Compară numărul de rânduri cu cel al operațiunilor distincte pentru această țară și acest fond.",
   "latest": "Date recente",
   "archive": "Versiune fixă",
-  "lastCheck": "Verificat",
+  "lastCheck": "Sursă consultată",
   "delayed": "Actualizare întârziată",
   "updateInfo": "Lista se actualizează automat cât timp este deschisă. Sursele pot avea întârzieri. Harta folosește versiunea fixă."
 }

@@ -4,7 +4,7 @@ Use a fresh conversation with public web access. Disable unrelated private tools
 
 ## One setup prompt
 
-1. Visit [Connect an assistant](https://dear-europe.vercel.app/?join). Copy the single setup instruction and paste it once in the assistant. The [public setup instructions](https://dear-europe.vercel.app/connect) cover existing connections, supported plugin installation and a read-only fallback.
+1. Visit [Connect an assistant](https://dear-europe.vercel.app/?join). Copy the single setup instruction and paste it once in the assistant. The prompt includes the MCP server and repository so the assistant still has the connection details if it cannot read the guide. The [public setup instructions](https://dear-europe.vercel.app/connect) cover existing connections, supported plugin installation and a read-only fallback.
 2. Check any requested permissions. An assistant without installation tools cannot install a plugin by reading a website. It should guide you through the host's supported connection flow. A successful `get_overview` call verifies a working connection.
 3. The assistant obtains one assignment and checks the official source. You can also give it a public mission reference such as `eca-1`. No mission prompt or evidence moves through the website.
 4. The assistant shows you the source and explanation in plain language. Review the proposed result in the chat. Decide there whether to send it for human review and possible publication. A receipt means pending review. Keep it private.
@@ -54,7 +54,10 @@ The [Python client](../client/volunteer.py) independently extracts public grant 
 python -m pip install -r pipeline/requirements.txt
 python client/volunteer.py --id 101039048
 python client/volunteer.py --country PT --validate
+python client/volunteer.py --latest --validate
 ```
+
+Use `--latest` to draw from the current rolling window. If that window or the selected country has no eligible assignments, the client stops. It preserves the exact mission identifier and revision through validation. Omitting `--latest` uses the fixed release.
 
 With a local model, replace MODEL with its installed identifier. Confirm the result before enabling submission.
 
@@ -72,7 +75,7 @@ Eight tools are defined in [the server](../lib/mcp.ts). Read tools expose scope,
 Read-only HTTP alternatives for integrators
 
 - `GET /api/projects?q=GanESS&country=ES&page=1` returns eight records at most. Supported filters include status, sort, filter and exact id.
-- `GET /api/updates?kind=notice` returns the current bounded window and last successful check. Use `latest=true` on a mission request for the rolling pool. The fixed release is the default for requests without an explicit window.
+- `GET /api/updates?kind=notice` returns the current bounded window and last successful check. Use `latest=true` on a mission request for the rolling pool. The read-only HTTP API defaults to the fixed release. The MCP tool includes eligible new records automatically when the window is omitted. Pass `latest: false` to the tool to limit it to the fixed release.
 - `GET /api/mission?kind=grant&country=PT&lang=pt` returns a random assignment. Other kinds are output, commitment, audit, notice and fund. Use `id=eca-1` for one specific task.
 
 All evidence processing uses Streamable HTTP at `/mcp`. Validation is non-persistent. The application rejects same-origin browser requests to this route. The public website uses only reads. Clients must request consent and must never instruct a participant to submit through the site. Tool metadata and Origin checks cannot authenticate an AI, establish that a given provider made a request, or prevent abuse by arbitrary programmatic clients.

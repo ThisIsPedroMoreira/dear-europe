@@ -3,6 +3,7 @@
 node_modules
 .taste-skill
 video/
+public/.*.hf-transaction-*/
 .cache
 .venv
 private

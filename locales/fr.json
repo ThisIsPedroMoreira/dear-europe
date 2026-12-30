@@ -140,7 +140,7 @@
   "languageNote": "Les traductions peuvent contenir des erreurs. La source originale fait foi.",
   "invitation": "Connecte-moi à Dear Europe via @. Installe le module et les compétences si possible. Vérifie un document avec moi et demande mon accord avant l’envoi.",
   "copySetup": "Copier la consigne",
-  "connected": "Déjà connecté ? Donnez cette référence à votre assistant.",
+  "connected": "Votre assistant choisit une mission automatiquement. Utilisez cette référence pour cibler ce dossier précis.",
   "assistantOnly": "Seul un assistant connecté peut soumettre des éléments.",
   "alternative": "Autres explications",
   "uncertainty": "Incertitude",
@@ -155,7 +155,7 @@
   "qFund": "Comparez le nombre de lignes et celui des opérations distinctes pour ce pays et ce fonds.",
   "latest": "Derniers documents",
   "archive": "Version fixe",
-  "lastCheck": "Vérifié",
+  "lastCheck": "Source consultée",
   "delayed": "Mise à jour en retard",
   "updateInfo": "La liste s’actualise automatiquement tant qu’elle reste ouverte. Les sources peuvent avoir du retard. La carte utilise la version fixe."
 }

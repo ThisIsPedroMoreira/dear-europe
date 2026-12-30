@@ -9,7 +9,7 @@ import {
   type Reference,
 } from "../lib/reference";
 import { lookup, inspect } from "../lib/mission";
-import { identify, isStale } from "../lib/updates";
+import { identify, isStale, nextCheck, drawMission } from "../lib/updates";
 import { stage } from "../lib/review";
 import { catalog, type Result } from "../lib/core";
 import { locales } from "../lib/locales";
@@ -212,6 +212,42 @@ test("file-backed feed references are bounded, reproducible and usable after rot
   );
 });
 
+test("UTC cache windows roll once at the boundary, even after a quiet period", () => {
+  const start = Date.parse("2026-12-30T12:00:00Z");
+  for (const kind of [
+    "grant",
+    "notice",
+    "fund",
+    "output",
+    "commitment",
+  ] as const) {
+    const interval = ["grant", "notice"].includes(kind) ? 300000 : 3600000;
+    assert.equal(nextCheck(kind, start - 1), start);
+    assert.equal(nextCheck(kind, start), start + interval);
+    assert.equal(nextCheck(kind, start + interval - 1), start + interval);
+    assert.equal(
+      nextCheck(kind, start + 86400000),
+      start + 86400000 + interval,
+    );
+  }
+});
+test("assistant draws include new versions and count equivalent fixed checks once", () => {
+  const fund = referenceSchema.parse(candidates.fund[0]);
+  assert(fund.kind === "fund");
+  const existing = identify(fund);
+  const changed = { ...fund, rows: fund.rows + 1 };
+  const fixed = [existing];
+  const window = [fund, changed];
+  const fresh = drawMission(fixed, window, (size) => {
+    assert.equal(size, 2);
+    return 1;
+  });
+  assert.equal(fresh?.id, recordID(changed).id);
+  assert.equal(drawMission(fixed, window, () => 0)?.id, existing);
+  assert.equal(drawMission([], window, () => 0)?.id, existing);
+  assert.equal(drawMission(fixed, [])?.id, existing);
+  assert.equal(drawMission([], []), undefined);
+});
 test("old feed data cannot be presented indefinitely as current", () => {
   const now = Date.now();
   const feed = {

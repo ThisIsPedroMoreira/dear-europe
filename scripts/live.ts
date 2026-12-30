@@ -36,6 +36,10 @@ async function check() {
         );
         assert.equal(data.status, "ok", kind);
         assert(data.items.length > 0);
+        const until = Date.parse(data.nextCheckAt);
+        assert(
+          Number.isFinite(until) && until % (data.refreshSeconds * 1000) === 0,
+        );
         const api = await call("get_updates", { kind });
         assert.equal(api.status, "ok", kind + " MCP");
         const first = data.items[0].id;

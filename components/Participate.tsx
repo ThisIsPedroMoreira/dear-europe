@@ -34,7 +34,7 @@ export function Guide({ t, lang, show }: Child) {
         />
       </video>
       <ol className="steps">
-        {[t.guide1, t.guide2, t.guide3].map((x) => (
+        {[t.copySetup + " · " + t.guide1, t.guide2, t.guide3].map((x) => (
           <li key={x}>{x}</li>
         ))}
       </ol>
@@ -50,12 +50,17 @@ export function Guide({ t, lang, show }: Child) {
 export function Connect({ t }: Child) {
   const text = t.invitation.replace("@", origin + "/connect");
   const endpoint = origin + "/mcp";
+  const addresses = "MCP " + endpoint + "\nGitHub " + repo;
+  const setup = text + "\n" + addresses;
   return (
     <>
       <p className="setup-lead">{t.guide1}</p>
       <div className="invitation">
-        <p>{text}</p>
-        <CopyText t={t} text={text} label={t.copySetup} />
+        <p>
+          {text}
+          <small className="setup-links">{"\n" + addresses}</small>
+        </p>
+        <CopyText t={t} text={setup} label={t.copySetup} />
       </div>
       <p>
         {t.guide2} {t.guide3}
@@ -211,15 +216,15 @@ export function MissionPanel({
           </Outside>
         ))}
       </div>
-      <div className="assignment">
-        <p>{t.connected}</p>
-        <strong dir="ltr">{m.id}</strong>
-      </div>
       <button className="primary" onClick={() => show({ type: "connect" })}>
         {t.connect}
         <ArrowRight />
       </button>
       <p className="hint">{t.assistantOnly}</p>
+      <div className="assignment">
+        <p>{t.connected}</p>
+        <strong dir="ltr">{m.id}</strong>
+      </div>
     </>
   );
 }

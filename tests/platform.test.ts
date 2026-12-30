@@ -18,7 +18,8 @@ import {
   type Result,
 } from "../lib/core";
 import { choose, inspect, lookup, campaignIds } from "../lib/mission";
-import { parsePaste } from "../lib/schema";
+import { evidence } from "../lib/schema";
+import { z } from "zod";
 import { permit, readJSON } from "../lib/intake";
 import { stage } from "../lib/review";
 import { score, suite } from "../lib/benchmark";
@@ -159,10 +160,12 @@ test("strict evidence, arithmetic, revision, null handling and abstention", () =
     "differs-from-snapshot",
   );
   assert.deepEqual(
-    parsePaste("```json\n" + JSON.stringify(record) + "\n```"),
-    record,
+    z.toJSONSchema(evidence),
+    JSON.parse(readFileSync("public/data/evidence.schema.json", "utf8")),
   );
-  assert.equal(parsePaste("no JSON"), undefined);
+  const first = campaignIds("fund")[0];
+  assert(!lookup(first.replace(/-0$/, "-00")));
+  assert(!lookup(first + "-extra"));
 });
 test("all languages have complete controls and usable prompt templates", () => {
   assert.equal(locales.length, 24);
@@ -173,7 +176,7 @@ test("all languages have complete controls and usable prompt templates", () => {
     assert(Object.values(text).every((v) => typeof v === "string" && v.trim()));
     const m = lookup("eca-1")!.mission;
     assert.equal(
-      parsePaste(prompt(m, lang).split("\n").at(-1)!)?.mission,
+      evidence.parse(JSON.parse(prompt(m, lang).split("\n").at(-1)!)).mission,
       m.id,
     );
   }

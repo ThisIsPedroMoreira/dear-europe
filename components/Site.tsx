@@ -64,7 +64,17 @@ function Campaigns({ t, show, lang }: Child) {
               {t.archive}
             </button>
           </div>
-          <p className="window-note">{t.updateInfo}</p>
+          <p className="window-note">
+            {t.updateInfo}{" "}
+            <a
+              href={repo + "/blob/main/docs/updates.md"}
+              className="feed-link"
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              {t.links} ↗
+            </a>
+          </p>
           <div className="target">
             <div>
               <strong>{t.target}</strong>

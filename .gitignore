@@ -17,3 +17,4 @@ private/
 video/assets/
 video/.hyperframes/
 video/renders/
+public/.*.hf-transaction-*/

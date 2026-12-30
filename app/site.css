@@ -1399,6 +1399,15 @@ textarea {
   letter-spacing: -0.03em;
   user-select: all;
 }
+.setup-links {
+  display: block;
+  white-space: pre-line;
+  font-size: 13px;
+  line-height: 1.55;
+  letter-spacing: -0.02em;
+  color: #435578;
+  margin-top: 6px;
+}
 .assignment p {
   margin: 0 0 8px;
   line-height: 1.35;
@@ -1421,7 +1430,15 @@ textarea {
   .assignment {
     padding: 18px;
   }
+  .invitation {
+    display: flex;
+    flex-direction: column;
+  }
+  .invitation p {
+    margin: 14px 0 0;
+  }
   .invitation .primary {
+    order: -1;
     width: 100%;
     padding-inline: 10px;
   }
@@ -1504,7 +1521,7 @@ dialog.cinema {
   outline: 1px solid var(--rule);
 }
 .film::cue {
-  font: 500 0.9em/1.2 sans-serif;
+  font: 500 clamp(13px, 2.4vw, 29px)/1.2 sans-serif;
 }
 .rubric {
   max-width: 620px;
@@ -1543,6 +1560,11 @@ dialog.cinema {
   font-size: 14px;
   max-width: 38ch;
   color: #e9ecff;
+}
+.feed-link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: normal;
 }
 .campaigns small.timestamp {
   font-size: 12px;

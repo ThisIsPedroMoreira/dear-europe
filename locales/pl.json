@@ -140,7 +140,7 @@
   "languageNote": "Tłumaczenia mogą zawierać błędy. Rozstrzyga oryginalne źródło.",
   "invitation": "Połącz mnie z Dear Europe przez @. Zainstaluj wtyczkę i umiejętności, jeśli to możliwe. Sprawdź ze mną jeden dokument i poproś o zgodę przed wysłaniem.",
   "copySetup": "Kopiuj instrukcję",
-  "connected": "Masz już połączenie? Podaj asystentowi ten identyfikator.",
+  "connected": "Asystent automatycznie wybiera zadanie. Opcjonalny identyfikator tego wpisu",
   "assistantOnly": "Tylko podłączony asystent może przesłać dowody.",
   "alternative": "Inne wyjaśnienia",
   "uncertainty": "Niepewność",
@@ -155,7 +155,7 @@
   "qFund": "Porównaj liczbę wierszy z liczbą odrębnych operacji dla tego kraju i funduszu.",
   "latest": "Nowe wpisy",
   "archive": "Stała wersja",
-  "lastCheck": "Sprawdzono",
+  "lastCheck": "Sprawdzono źródło",
   "delayed": "Aktualizacja opóźniona",
   "updateInfo": "Otwarta lista odświeża się automatycznie. Źródła mogą mieć opóźnienia. Mapa korzysta ze stałej wersji."
 }
