@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "dear-europe": {
+      "url": "https://dear-europe.vercel.app/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "none"
+          }
+        }
+      }
+    }
+  }
+}

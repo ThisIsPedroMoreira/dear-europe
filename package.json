@@ -1,0 +1,53 @@
+{
+  "name": "dear-europe",
+  "version": "1.0.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "check": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "review": "tsx scripts/review.ts",
+    "benchmark": "tsx scripts/benchmark.ts",
+    "bundle": "node scripts/package.mjs",
+    "data": "python pipeline/sources.py --refresh",
+    "map": "node scripts/map.mjs",
+    "smoke": "tsx scripts/smoke.ts",
+    "ui": "node scripts/ui.mjs",
+    "verify": "npm run check && npm test && npm run review -- check && npm run benchmark -- --check && npm run build"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource-variable/public-sans": "^6.0.1",
+    "@fontsource/oooh-baby": "^6.0.1",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@vercel/blob": "^3.0.1",
+    "lucide-react": "^1.96.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/cli": "^0.1.27",
+    "@types/d3-geo": "^3.1.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/topojson-client": "^3.1.5",
+    "axe-core": "^4.14.1",
+    "d3-geo": "^3.1.2",
+    "fflate": "^0.8.4",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "topojson-client": "^3.1.0",
+    "tsx": "^4.23.18",
+    "typescript": "^7.1.2",
+    "world-atlas": "^2.0.2"
+  }
+}

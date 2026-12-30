@@ -1,0 +1,16 @@
+node_modules/
+.next/
+.vercel/
+.env*
+!.env.example
+.cache/
+.taste-skill/
+.playwright-cli/
+output/
+*.tsbuildinfo
+next-env.d.ts
+__pycache__/
+.venv/
+*.log
+private/
+.DS_Store

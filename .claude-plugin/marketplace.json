@@ -1,0 +1,15 @@
+{
+  "name": "dear-europe-civic",
+  "metadata": {"description":"Independent tools to check European public funding records."},
+  "owner": {
+    "name": "Dear Europe",
+    "url": "https://dear-europe.vercel.app"
+  },
+  "plugins": [
+    {
+      "name": "dear-europe",
+      "source": "./",
+      "description": "Investigate EU grants, public contracts and transport cost estimates from primary sources with citizen review."
+    }
+  ]
+}

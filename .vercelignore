@@ -1,0 +1,13 @@
+.git
+.next
+node_modules
+.taste-skill
+.cache
+.venv
+private
+.env*
+output
+.playwright-cli
+**/__pycache__
+*.log
+*.tsbuildinfo

@@ -1,0 +1,1205 @@
+{
+  "revision": "48fb607b5167",
+  "countries": {
+    "AT": {
+      "projects": 805,
+      "amount": 221539688733,
+      "closed": 43,
+      "withOutputs": 500,
+      "linked": 130
+    },
+    "BE": {
+      "projects": 1316,
+      "amount": 514087691768,
+      "closed": 71,
+      "withOutputs": 857,
+      "linked": 196
+    },
+    "BG": {
+      "projects": 42,
+      "amount": 13806473706,
+      "closed": 6,
+      "withOutputs": 25,
+      "linked": 3
+    },
+    "HR": {
+      "projects": 61,
+      "amount": 14774229194,
+      "closed": 3,
+      "withOutputs": 33,
+      "linked": 10
+    },
+    "CY": {
+      "projects": 151,
+      "amount": 34504322192,
+      "closed": 10,
+      "withOutputs": 97,
+      "linked": 13
+    },
+    "CZ": {
+      "projects": 360,
+      "amount": 60970012172,
+      "closed": 19,
+      "withOutputs": 203,
+      "linked": 53
+    },
+    "DK": {
+      "projects": 951,
+      "amount": 176199835696,
+      "closed": 66,
+      "withOutputs": 638,
+      "linked": 188
+    },
+    "EE": {
+      "projects": 125,
+      "amount": 31942109035,
+      "closed": 11,
+      "withOutputs": 72,
+      "linked": 14
+    },
+    "FI": {
+      "projects": 612,
+      "amount": 208069686576,
+      "closed": 30,
+      "withOutputs": 384,
+      "linked": 91
+    },
+    "FR": {
+      "projects": 2401,
+      "amount": 714712673494,
+      "closed": 139,
+      "withOutputs": 1551,
+      "linked": 379
+    },
+    "DE": {
+      "projects": 3192,
+      "amount": 1016224136840,
+      "closed": 177,
+      "withOutputs": 1922,
+      "linked": 521
+    },
+    "GR": {
+      "projects": 792,
+      "amount": 342500534529,
+      "closed": 33,
+      "withOutputs": 539,
+      "linked": 72
+    },
+    "HU": {
+      "projects": 99,
+      "amount": 19149234948,
+      "closed": 7,
+      "withOutputs": 69,
+      "linked": 14
+    },
+    "IE": {
+      "projects": 608,
+      "amount": 139760944580,
+      "closed": 47,
+      "withOutputs": 393,
+      "linked": 102
+    },
+    "IT": {
+      "projects": 2424,
+      "amount": 551058878785,
+      "closed": 142,
+      "withOutputs": 1586,
+      "linked": 417
+    },
+    "LV": {
+      "projects": 50,
+      "amount": 10549575737,
+      "closed": 2,
+      "withOutputs": 26,
+      "linked": 2
+    },
+    "LT": {
+      "projects": 104,
+      "amount": 14179891350,
+      "closed": 5,
+      "withOutputs": 46,
+      "linked": 8
+    },
+    "LU": {
+      "projects": 116,
+      "amount": 39254352368,
+      "closed": 10,
+      "withOutputs": 77,
+      "linked": 24
+    },
+    "MT": {
+      "projects": 54,
+      "amount": 4588952795,
+      "closed": 2,
+      "withOutputs": 31,
+      "linked": 6
+    },
+    "NL": {
+      "projects": 1886,
+      "amount": 525020652042,
+      "closed": 107,
+      "withOutputs": 1102,
+      "linked": 304
+    },
+    "PL": {
+      "projects": 271,
+      "amount": 61687638787,
+      "closed": 12,
+      "withOutputs": 154,
+      "linked": 47
+    },
+    "PT": {
+      "projects": 638,
+      "amount": 139323433772,
+      "closed": 37,
+      "withOutputs": 409,
+      "linked": 76
+    },
+    "RO": {
+      "projects": 96,
+      "amount": 24942644266,
+      "closed": 11,
+      "withOutputs": 61,
+      "linked": 9
+    },
+    "SK": {
+      "projects": 44,
+      "amount": 9435553482,
+      "closed": 6,
+      "withOutputs": 28,
+      "linked": 2
+    },
+    "SI": {
+      "projects": 169,
+      "amount": 32163629668,
+      "closed": 16,
+      "withOutputs": 108,
+      "linked": 25
+    },
+    "ES": {
+      "projects": 2993,
+      "amount": 821023763347,
+      "closed": 204,
+      "withOutputs": 1935,
+      "linked": 492
+    },
+    "SE": {
+      "projects": 876,
+      "amount": 190937986799,
+      "closed": 66,
+      "withOutputs": 510,
+      "linked": 154
+    }
+  },
+  "sources": {
+    "projects": {
+      "url": "https://cordis.europa.eu/data/cordis-HORIZONprojects-csv.zip",
+      "sha256": "8dce863d6c3f6b1152d7f72be85eb7161ce9c6e7a3502f8912c99b1a87863f6a",
+      "retrieved": "2026-12-30",
+      "archiveDate": "2026-11-27",
+      "coordinators": 24628
+    },
+    "deliverables": {
+      "url": "https://cordis.europa.eu/data/cordis-HORIZONprojectDeliverables-csv.zip",
+      "sha256": "c2f702b49ad26f296c42b8f225ac01d0b20ece8ec71172293d388883ea9355a4",
+      "retrieved": "2026-12-30"
+    },
+    "publications": {
+      "url": "https://cordis.europa.eu/data/cordis-HORIZONprojectPublications-csv.zip",
+      "sha256": "bd8d36d9d0df38f4fb32daa11465707bc1aa216eff5b2263a1f670c96b913c15",
+      "retrieved": "2026-12-30"
+    },
+    "ftsdata": {
+      "url": "https://ec.europa.eu/budget/financial-transparency-system/download/2025_FTS_dataset_en.csv",
+      "sha256": "744489b877f16d218a57cfded3b5e0e994d4c2d16ceb6a0b5f5112abaf56ec20",
+      "retrieved": "2026-12-30",
+      "matchedReferences": 6099,
+      "matchedProjects": 3352
+    },
+    "eca": {
+      "url": "https://www.eca.europa.eu/ECAPublications/SR-2026-02/SR-2026-02_EN.pdf",
+      "sha256": "de6c971cd9f43b42595d0cd4743a7c061ea978937be8bd6e80ef24381a846374",
+      "retrieved": "2026-12-30"
+    },
+    "ted": {
+      "url": "https://api.ted.europa.eu/v3/notices/search",
+      "sha256": "906abc8e25c4e6247e10b6fcc7258f832df69735d630c52612b298ac3aacaa6e",
+      "retrieved": "2026-12-30",
+      "post": {
+        "query": "publication-date = 20261127 AND form-type = result",
+        "fields": [
+          "publication-number",
+          "notice-title",
+          "buyer-country",
+          "form-type",
+          "publication-date",
+          "total-value",
+          "total-value-cur"
+        ],
+        "limit": 100,
+        "page": 1
+      }
+    },
+    "kohesio": {
+      "url": "https://cohesiondata.ec.europa.eu/resource/557j-pmg8.json?%24query=select+country%2Cfund_code%2Ccount%28%2A%29+as+records%2Ccount%28distinct+operation_unique_identifier%29+as+operations+where+country+in+%28%27Austria%27%2C%27Belgium%27%2C%27Bulgaria%27%2C%27Croatia%27%2C%27Cyprus%27%2C%27Czechia%27%2C%27Denmark%27%2C%27Estonia%27%2C%27Finland%27%2C%27France%27%2C%27Germany%27%2C%27Greece%27%2C%27Hungary%27%2C%27Ireland%27%2C%27Italy%27%2C%27Latvia%27%2C%27Lithuania%27%2C%27Luxembourg%27%2C%27Malta%27%2C%27Netherlands%27%2C%27Poland%27%2C%27Portugal%27%2C%27Romania%27%2C%27Slovakia%27%2C%27Slovenia%27%2C%27Spain%27%2C%27Sweden%27%29+group+by+country%2Cfund_code+order+by+country%2Cfund_code+limit+500",
+      "sha256": "f0108a127a29057f000801611375c5ef5bd91b8a5ca0f390a842de142d09dd43",
+      "retrieved": "2026-12-30"
+    }
+  },
+  "audits": [
+    {
+      "id": "eca-1",
+      "name": "Rail Baltica",
+      "initial": 4648,
+      "baseline": 7000,
+      "revised": 18189,
+      "change": 160,
+      "publishedVsInitial": 291,
+      "recomputedVsInitial": 291
+    },
+    {
+      "id": "eca-2",
+      "name": "Lyon-Turin rail link",
+      "initial": 5203,
+      "baseline": 9630,
+      "revised": 11828,
+      "change": 23,
+      "publishedVsInitial": 127,
+      "recomputedVsInitial": 127
+    },
+    {
+      "id": "eca-3",
+      "name": "Brenner Base Tunnel",
+      "initial": 5972,
+      "baseline": 8492,
+      "revised": 8373,
+      "change": -1,
+      "publishedVsInitial": 40,
+      "recomputedVsInitial": 40
+    },
+    {
+      "id": "eca-4",
+      "name": "Fehmarn Belt fixed link",
+      "initial": 5016,
+      "baseline": 7711,
+      "revised": 7630,
+      "change": -1,
+      "publishedVsInitial": 52,
+      "recomputedVsInitial": 52
+    },
+    {
+      "id": "eca-5",
+      "name": "Basque Y",
+      "initial": 4675,
+      "baseline": 6500,
+      "revised": 6888,
+      "change": 6,
+      "publishedVsInitial": 47,
+      "recomputedVsInitial": 47
+    },
+    {
+      "id": "eca-6",
+      "name": "Canal Seine Nord Europe",
+      "initial": 1662,
+      "baseline": 4969,
+      "revised": 5400,
+      "change": 9,
+      "publishedVsInitial": 225,
+      "recomputedVsInitial": 225
+    },
+    {
+      "id": "eca-7",
+      "name": "A1 motorway",
+      "initial": 7244,
+      "baseline": 7324,
+      "revised": 6410,
+      "change": -12,
+      "publishedVsInitial": -11,
+      "recomputedVsInitial": -12
+    },
+    {
+      "id": "eca-8",
+      "name": "E59 railway line",
+      "initial": 2113,
+      "baseline": 2160,
+      "revised": 1737,
+      "change": -20,
+      "publishedVsInitial": -18,
+      "recomputedVsInitial": -18
+    }
+  ],
+  "procurement": [
+    {
+      "id": "824545-2026",
+      "country": "LT",
+      "category": "Administrative educational services",
+      "amount": 94200
+    },
+    {
+      "id": "824548-2026",
+      "country": "IE",
+      "category": "Industrial machinery",
+      "amount": 200000000
+    },
+    {
+      "id": "824554-2026",
+      "country": "LT",
+      "category": "Agricultural machinery",
+      "amount": 11499000
+    },
+    {
+      "id": "824562-2026",
+      "country": "IT",
+      "category": "Business and management consultancy and related services",
+      "amount": 50700000
+    },
+    {
+      "id": "824580-2026",
+      "country": "DE",
+      "category": "Agricultural, forestry, horticultural, aquacultural and apicultural services",
+      "amount": 21000000
+    },
+    {
+      "id": "824581-2026",
+      "country": "DE",
+      "category": "Electrical engineering installation works",
+      "amount": 544005280
+    },
+    {
+      "id": "824582-2026",
+      "country": "NL",
+      "category": "Trees",
+      "amount": 50000000
+    },
+    {
+      "id": "824584-2026",
+      "country": "PT",
+      "category": "Technical assistance services",
+      "amount": 25147901
+    },
+    {
+      "id": "824592-2026",
+      "country": "AT",
+      "category": "IT services: consulting, software development, Internet and support",
+      "amount": 15895704
+    },
+    {
+      "id": "824594-2026",
+      "country": "AT",
+      "category": "IT services: consulting, software development, Internet and support",
+      "amount": 92100000
+    },
+    {
+      "id": "824598-2026",
+      "country": "DE",
+      "category": "School books",
+      "amount": 165966387
+    },
+    {
+      "id": "824609-2026",
+      "country": "SI",
+      "category": "Software package utilities",
+      "amount": 3526020
+    },
+    {
+      "id": "824610-2026",
+      "country": "DE",
+      "category": "Ventilation and air-conditioning installation work",
+      "amount": 5388389
+    },
+    {
+      "id": "824619-2026",
+      "country": "FR",
+      "category": "Insurance services",
+      "amount": 68056000
+    },
+    {
+      "id": "824621-2026",
+      "country": "ES",
+      "category": "Petrol",
+      "amount": 36776860
+    },
+    {
+      "id": "824624-2026",
+      "country": "DE",
+      "category": "Engineering services",
+      "amount": 7775676
+    },
+    {
+      "id": "824635-2026",
+      "country": "LT",
+      "category": "Chemical reagents",
+      "amount": 193645
+    },
+    {
+      "id": "824641-2026",
+      "country": "BE",
+      "category": "Road-maintenance works",
+      "amount": 183032035
+    },
+    {
+      "id": "824650-2026",
+      "country": "SK",
+      "category": "Limestone, gypsum and chalk",
+      "amount": 65600000
+    },
+    {
+      "id": "824651-2026",
+      "country": "DE",
+      "category": "Software package and information systems",
+      "amount": 73704463
+    },
+    {
+      "id": "824654-2026",
+      "country": "FR",
+      "category": "Repair and maintenance services of building installations",
+      "amount": 100000000
+    },
+    {
+      "id": "824656-2026",
+      "country": "IT",
+      "category": "Multimedia equipment",
+      "amount": 79436079
+    },
+    {
+      "id": "824660-2026",
+      "country": "ES",
+      "category": "Renal support devices",
+      "amount": 660251280
+    },
+    {
+      "id": "824661-2026",
+      "country": "FR",
+      "category": "Social work services",
+      "amount": 80000000
+    },
+    {
+      "id": "824665-2026",
+      "country": "SK",
+      "category": "Laboratory, optical and precision equipments (excl. glasses)",
+      "amount": 4819900
+    },
+    {
+      "id": "824672-2026",
+      "country": "NL",
+      "category": "Exhibition equipment",
+      "amount": 40000000
+    },
+    {
+      "id": "824674-2026",
+      "country": "ES",
+      "category": "Medical practice and related services",
+      "amount": 12532500
+    },
+    {
+      "id": "824684-2026",
+      "country": "EE",
+      "category": "Tree-cutting services",
+      "amount": 1500000
+    },
+    {
+      "id": "824688-2026",
+      "country": "DE",
+      "category": "Siteworks",
+      "amount": 1677200
+    },
+    {
+      "id": "824692-2026",
+      "country": "DE",
+      "category": "Financial leasing services",
+      "amount": 100
+    },
+    {
+      "id": "824696-2026",
+      "country": "SI",
+      "category": "Computer upgrade services",
+      "amount": 1200000
+    },
+    {
+      "id": "824698-2026",
+      "country": "ES",
+      "category": "Medical consumables",
+      "amount": 15531450
+    },
+    {
+      "id": "824702-2026",
+      "country": "ES",
+      "category": "Restaurant and food-serving services",
+      "amount": 303564800
+    },
+    {
+      "id": "824708-2026",
+      "country": "ES",
+      "category": "Maintenance and repair of reprographic machinery",
+      "amount": 18532000
+    },
+    {
+      "id": "824713-2026",
+      "country": "ES",
+      "category": "Project and design preparation, estimation of costs",
+      "amount": 41095587
+    },
+    {
+      "id": "824716-2026",
+      "country": "DE",
+      "category": "Engineering design services",
+      "amount": 48877408
+    },
+    {
+      "id": "824718-2026",
+      "country": "ES",
+      "category": "Tourist information services",
+      "amount": 7240436
+    },
+    {
+      "id": "824720-2026",
+      "country": "FR",
+      "category": "Engineering services",
+      "amount": 22000000
+    },
+    {
+      "id": "824729-2026",
+      "country": "ES",
+      "category": "Computer equipment and supplies",
+      "amount": 40483410
+    },
+    {
+      "id": "824731-2026",
+      "country": "FR",
+      "category": "Accident insurance services",
+      "amount": 258500000
+    },
+    {
+      "id": "824732-2026",
+      "country": "FR",
+      "category": "Guardrails",
+      "amount": 112000000
+    },
+    {
+      "id": "824735-2026",
+      "country": "DE",
+      "category": "Refuse and waste related services",
+      "amount": 1
+    },
+    {
+      "id": "824737-2026",
+      "country": "NL",
+      "category": "Fire insurance services",
+      "amount": 300
+    },
+    {
+      "id": "824739-2026",
+      "country": "LV",
+      "category": "Cooling and ventilation equipment",
+      "amount": 4199900
+    },
+    {
+      "id": "824740-2026",
+      "country": "DE",
+      "category": "Non-metal joinery installation work",
+      "amount": 5940400
+    },
+    {
+      "id": "824741-2026",
+      "country": "HR",
+      "category": "Natural risks or hazards protection services",
+      "amount": 13456600
+    },
+    {
+      "id": "824751-2026",
+      "country": "BG",
+      "category": "IT services: consulting, software development, Internet and support",
+      "amount": 7509360
+    },
+    {
+      "id": "824759-2026",
+      "country": "FR",
+      "category": "Urban planning services",
+      "amount": 23000000
+    },
+    {
+      "id": "824768-2026",
+      "country": "BG",
+      "category": "Non-piloted aircraft",
+      "amount": 3190500
+    },
+    {
+      "id": "824790-2026",
+      "country": "NL",
+      "category": "Supply services of personnel including temporary staff",
+      "amount": 268343770
+    }
+  ],
+  "cohesion": [
+    {
+      "country": "AT",
+      "fund": "ERDF",
+      "rows": 1440,
+      "operations": 1440
+    },
+    {
+      "country": "AT",
+      "fund": "ESF",
+      "rows": 1249,
+      "operations": 1249
+    },
+    {
+      "country": "BE",
+      "fund": "ERDF",
+      "rows": 1154,
+      "operations": 1154
+    },
+    {
+      "country": "BE",
+      "fund": "ESF",
+      "rows": 2734,
+      "operations": 2734
+    },
+    {
+      "country": "BG",
+      "fund": "CF",
+      "rows": 117,
+      "operations": 117
+    },
+    {
+      "country": "BG",
+      "fund": "ERDF",
+      "rows": 36461,
+      "operations": 36461
+    },
+    {
+      "country": "BG",
+      "fund": "ESF",
+      "rows": 5307,
+      "operations": 5307
+    },
+    {
+      "country": "BG",
+      "fund": "ESF|YEI",
+      "rows": 88,
+      "operations": 88
+    },
+    {
+      "country": "BG",
+      "fund": "IPA/IPA II",
+      "rows": 1,
+      "operations": 1
+    },
+    {
+      "country": "BG",
+      "fund": "YEI",
+      "rows": 2,
+      "operations": 2
+    },
+    {
+      "country": "HR",
+      "fund": "CF",
+      "rows": 698,
+      "operations": 698
+    },
+    {
+      "country": "HR",
+      "fund": "ERDF",
+      "rows": 7654,
+      "operations": 7654
+    },
+    {
+      "country": "HR",
+      "fund": "ESF",
+      "rows": 2635,
+      "operations": 2635
+    },
+    {
+      "country": "HR",
+      "fund": "YEI",
+      "rows": 2,
+      "operations": 2
+    },
+    {
+      "country": "CY",
+      "fund": "ERDF",
+      "rows": 1039,
+      "operations": 1039
+    },
+    {
+      "country": "CY",
+      "fund": "ESF",
+      "rows": 3679,
+      "operations": 3679
+    },
+    {
+      "country": "CY",
+      "fund": "YEI",
+      "rows": 2033,
+      "operations": 2033
+    },
+    {
+      "country": "CZ",
+      "fund": "CF",
+      "rows": 8422,
+      "operations": 8422
+    },
+    {
+      "country": "CZ",
+      "fund": "ERDF",
+      "rows": 32910,
+      "operations": 32910
+    },
+    {
+      "country": "CZ",
+      "fund": "ESF",
+      "rows": 31850,
+      "operations": 31850
+    },
+    {
+      "country": "CZ",
+      "fund": "ESF|YEI",
+      "rows": 8,
+      "operations": 8
+    },
+    {
+      "country": "DK",
+      "fund": "ERDF",
+      "rows": 204,
+      "operations": 204
+    },
+    {
+      "country": "DK",
+      "fund": "ERDF|ENPI/ENI",
+      "rows": 2,
+      "operations": 2
+    },
+    {
+      "country": "DK",
+      "fund": "ESF",
+      "rows": 150,
+      "operations": 150
+    },
+    {
+      "country": "EE",
+      "fund": "CF",
+      "rows": 7522,
+      "operations": 7522
+    },
+    {
+      "country": "EE",
+      "fund": "CF|ERDF",
+      "rows": 16,
+      "operations": 16
+    },
+    {
+      "country": "EE",
+      "fund": "ERDF",
+      "rows": 5622,
+      "operations": 5622
+    },
+    {
+      "country": "EE",
+      "fund": "ESF",
+      "rows": 1417,
+      "operations": 1417
+    },
+    {
+      "country": "EE",
+      "fund": "JTF",
+      "rows": 1,
+      "operations": 1
+    },
+    {
+      "country": "FI",
+      "fund": "ERDF",
+      "rows": 8514,
+      "operations": 8514
+    },
+    {
+      "country": "FI",
+      "fund": "ERDF|ENPI/ENI",
+      "rows": 12,
+      "operations": 12
+    },
+    {
+      "country": "FI",
+      "fund": "ESF",
+      "rows": 2677,
+      "operations": 2677
+    },
+    {
+      "country": "FR",
+      "fund": "ERDF",
+      "rows": 20286,
+      "operations": 20286
+    },
+    {
+      "country": "FR",
+      "fund": "ERDF|ESF",
+      "rows": 143,
+      "operations": 143
+    },
+    {
+      "country": "FR",
+      "fund": "ESF",
+      "rows": 21002,
+      "operations": 21002
+    },
+    {
+      "country": "FR",
+      "fund": "YEI",
+      "rows": 1259,
+      "operations": 1259
+    },
+    {
+      "country": "DE",
+      "fund": "ERDF",
+      "rows": 57546,
+      "operations": 57546
+    },
+    {
+      "country": "DE",
+      "fund": "ERDF|ENPI/ENI",
+      "rows": 14,
+      "operations": 14
+    },
+    {
+      "country": "DE",
+      "fund": "ESF",
+      "rows": 279640,
+      "operations": 279640
+    },
+    {
+      "country": "DE",
+      "fund": "JTF",
+      "rows": 1,
+      "operations": 1
+    },
+    {
+      "country": "GR",
+      "fund": "CF",
+      "rows": 571,
+      "operations": 571
+    },
+    {
+      "country": "GR",
+      "fund": "ERDF",
+      "rows": 32438,
+      "operations": 32438
+    },
+    {
+      "country": "GR",
+      "fund": "ESF",
+      "rows": 17124,
+      "operations": 17124
+    },
+    {
+      "country": "GR",
+      "fund": "JTF",
+      "rows": 1,
+      "operations": 1
+    },
+    {
+      "country": "GR",
+      "fund": "YEI",
+      "rows": 270,
+      "operations": 270
+    },
+    {
+      "country": "HU",
+      "fund": "ERDF",
+      "rows": 29925,
+      "operations": 29925
+    },
+    {
+      "country": "HU",
+      "fund": "ERDF|ESF",
+      "rows": 12,
+      "operations": 12
+    },
+    {
+      "country": "HU",
+      "fund": "ESF",
+      "rows": 14924,
+      "operations": 14924
+    },
+    {
+      "country": "HU",
+      "fund": "IPA/IPA II",
+      "rows": 52,
+      "operations": 52
+    },
+    {
+      "country": "IE",
+      "fund": "ERDF",
+      "rows": 769,
+      "operations": 769
+    },
+    {
+      "country": "IE",
+      "fund": "ESF",
+      "rows": 24,
+      "operations": 24
+    },
+    {
+      "country": "IT",
+      "fund": "ENPI/ENI",
+      "rows": 9,
+      "operations": 9
+    },
+    {
+      "country": "IT",
+      "fund": "ERDF",
+      "rows": 147206,
+      "operations": 147206
+    },
+    {
+      "country": "IT",
+      "fund": "ESF",
+      "rows": 443965,
+      "operations": 443965
+    },
+    {
+      "country": "IT",
+      "fund": "YEI",
+      "rows": 225665,
+      "operations": 225665
+    },
+    {
+      "country": "LV",
+      "fund": "CF",
+      "rows": 279,
+      "operations": 279
+    },
+    {
+      "country": "LV",
+      "fund": "ERDF",
+      "rows": 1527,
+      "operations": 1527
+    },
+    {
+      "country": "LV",
+      "fund": "ERDF|ENPI/ENI",
+      "rows": 2,
+      "operations": 2
+    },
+    {
+      "country": "LV",
+      "fund": "ESF",
+      "rows": 302,
+      "operations": 302
+    },
+    {
+      "country": "LT",
+      "fund": "ENPI/ENI",
+      "rows": 2,
+      "operations": 2
+    },
+    {
+      "country": "LT",
+      "fund": "ERDF",
+      "rows": 13660,
+      "operations": 13660
+    },
+    {
+      "country": "LT",
+      "fund": "ERDF|ENPI/ENI",
+      "rows": 1,
+      "operations": 1
+    },
+    {
+      "country": "LT",
+      "fund": "ERDF|ESF",
+      "rows": 12,
+      "operations": 12
+    },
+    {
+      "country": "LT",
+      "fund": "ESF",
+      "rows": 10421,
+      "operations": 10421
+    },
+    {
+      "country": "LU",
+      "fund": "ERDF",
+      "rows": 26,
+      "operations": 26
+    },
+    {
+      "country": "LU",
+      "fund": "ESF",
+      "rows": 68,
+      "operations": 68
+    },
+    {
+      "country": "MT",
+      "fund": "CF",
+      "rows": 10,
+      "operations": 10
+    },
+    {
+      "country": "MT",
+      "fund": "ERDF",
+      "rows": 58,
+      "operations": 58
+    },
+    {
+      "country": "MT",
+      "fund": "ESF",
+      "rows": 52,
+      "operations": 52
+    },
+    {
+      "country": "NL",
+      "fund": "ERDF",
+      "rows": 1093,
+      "operations": 1093
+    },
+    {
+      "country": "NL",
+      "fund": "ESF",
+      "rows": 13469,
+      "operations": 13469
+    },
+    {
+      "country": "PL",
+      "fund": "CF",
+      "rows": 2711,
+      "operations": 2711
+    },
+    {
+      "country": "PL",
+      "fund": "ERDF",
+      "rows": 65771,
+      "operations": 65771
+    },
+    {
+      "country": "PL",
+      "fund": "ERDF|ENPI/ENI",
+      "rows": 2,
+      "operations": 2
+    },
+    {
+      "country": "PL",
+      "fund": "ESF",
+      "rows": 34237,
+      "operations": 34237
+    },
+    {
+      "country": "PT",
+      "fund": "CF",
+      "rows": 2055,
+      "operations": 2055
+    },
+    {
+      "country": "PT",
+      "fund": "ERDF",
+      "rows": 146721,
+      "operations": 146721
+    },
+    {
+      "country": "PT",
+      "fund": "ESF",
+      "rows": 22370,
+      "operations": 22370
+    },
+    {
+      "country": "PT",
+      "fund": "JTF",
+      "rows": 7,
+      "operations": 7
+    },
+    {
+      "country": "RO",
+      "fund": "CF",
+      "rows": 277,
+      "operations": 277
+    },
+    {
+      "country": "RO",
+      "fund": "ERDF",
+      "rows": 11291,
+      "operations": 11291
+    },
+    {
+      "country": "RO",
+      "fund": "ESF",
+      "rows": 3676,
+      "operations": 3676
+    },
+    {
+      "country": "SK",
+      "fund": "CF",
+      "rows": 822,
+      "operations": 822
+    },
+    {
+      "country": "SK",
+      "fund": "ERDF",
+      "rows": 6784,
+      "operations": 6783
+    },
+    {
+      "country": "SK",
+      "fund": "ESF",
+      "rows": 2632,
+      "operations": 2632
+    },
+    {
+      "country": "SK",
+      "fund": "JTF",
+      "rows": 2,
+      "operations": 2
+    },
+    {
+      "country": "SI",
+      "fund": "CF",
+      "rows": 630,
+      "operations": 630
+    },
+    {
+      "country": "SI",
+      "fund": "ERDF",
+      "rows": 5822,
+      "operations": 5822
+    },
+    {
+      "country": "SI",
+      "fund": "ESF",
+      "rows": 2030,
+      "operations": 2030
+    },
+    {
+      "country": "SI",
+      "fund": "YEI",
+      "rows": 1,
+      "operations": 1
+    },
+    {
+      "country": "ES",
+      "fund": "ERDF",
+      "rows": 130206,
+      "operations": 130206
+    },
+    {
+      "country": "ES",
+      "fund": "ESF",
+      "rows": 9189,
+      "operations": 9189
+    },
+    {
+      "country": "SE",
+      "fund": "ERDF",
+      "rows": 1437,
+      "operations": 1437
+    },
+    {
+      "country": "SE",
+      "fund": "ERDF|ENPI/ENI",
+      "rows": 5,
+      "operations": 5
+    },
+    {
+      "country": "SE",
+      "fund": "ESF",
+      "rows": 803,
+      "operations": 803
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+name: Refresh official data
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: python -m pip install -r pipeline/requirements.txt
+      - run: npm ci
+      - run: npm run data
+      - run: npm test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: normalized-data-for-review
+          path: |
+            public/data/catalog.json
+            public/data/projects.json.gz
+          retention-days: 7

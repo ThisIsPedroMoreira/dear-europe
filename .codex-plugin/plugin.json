@@ -1,0 +1,34 @@
+{
+  "name": "dear-europe",
+  "version": "1.0.0",
+  "description": "Investigate EU grants, public contracts and transport cost estimates from primary sources with citizen review.",
+  "author": {
+    "name": "Dear Europe",
+    "url": "https://dear-europe.vercel.app"
+  },
+  "homepage": "https://dear-europe.vercel.app",
+  "repository": "https://github.com/ThisIsPedroMoreira/dear-europe",
+  "license": "AGPL-3.0-only",
+  "keywords": [
+    "europe",
+    "public-funding",
+    "evidence"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.codex-plugin/mcp.json",
+  "interface": {
+    "displayName": "Dear Europe",
+    "shortDescription": "Check one European public funding record",
+    "longDescription": "Investigate EU grants, public contracts and transport cost estimates from primary sources with citizen review. Inspect primary documents independently, show your calculation and seek consent before sending a structured result.",
+    "developerName": "Dear Europe",
+    "category": "Research",
+    "websiteURL": "https://dear-europe.vercel.app",
+    "supportURL": "https://github.com/ThisIsPedroMoreira/dear-europe/issues",
+    "privacyPolicyURL": "https://github.com/ThisIsPedroMoreira/dear-europe/blob/main/docs/privacy.md",
+    "termsOfServiceURL": "https://github.com/ThisIsPedroMoreira/dear-europe/blob/main/docs/participation.md",
+    "defaultPrompt": [
+      "Check one EU research grant with Dear Europe.",
+      "Independently reproduce an EU transport cost estimate."
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+name: Public data correction
+description: Report a source or calculation error without private details.
+title: "[Correction] "
+body:
+  - type: markdown
+    attributes:
+      value: This issue will be public. Never include personal information, receipts, chat logs or accusations. Use private vulnerability reporting for exposure of information.
+  - type: input
+    id: record
+    attributes:
+      label: Mission ID or public record reference
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official URL and source location
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Suggested correction and reproducible calculation
+    validations:
+      required: true

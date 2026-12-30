@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+Disallow: /api/
+Disallow: /mcp
+Sitemap: https://dear-europe.vercel.app/sitemap.xml

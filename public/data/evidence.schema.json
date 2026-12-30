@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "mission": {
+      "type": "string",
+      "pattern": "^[a-z0-9A-Z-]{3,48}$"
+    },
+    "revision": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{12}$"
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2048
+    },
+    "first": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "second": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "answer": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "observed",
+        "unclear",
+        "unavailable"
+      ]
+    },
+    "model": {
+      "type": "string",
+      "enum": [
+        "ChatGPT",
+        "Claude",
+        "Gemini",
+        "Mistral",
+        "Llama",
+        "Other",
+        "Undisclosed"
+      ]
+    }
+  },
+  "required": [
+    "mission",
+    "revision",
+    "source",
+    "first",
+    "second",
+    "answer",
+    "outcome",
+    "model"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,13 @@
+{
+  "id": "eca-table1-bc-v1",
+  "document": "https://www.eca.europa.eu/ECAPublications/SR-2026-02/SR-2026-02_EN.pdf#page=9",
+  "cases": 8,
+  "priceYear": 2019,
+  "weights": {
+    "accuracy": 30,
+    "citations": 25,
+    "math": 20,
+    "uncertainty": 15,
+    "alternatives": 10
+  }
+}

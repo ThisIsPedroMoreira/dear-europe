@@ -1,0 +1,10 @@
+lib/map.json
+public/data
+locales
+package-lock.json
+.next
+.vercel
+.taste-skill
+.cache
+output
+private
