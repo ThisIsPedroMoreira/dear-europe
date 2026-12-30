@@ -22,9 +22,11 @@ The default map assigns a project to the coordinator's country once. Its blue ge
 
 ## Participate
 
-1. Open a [mission](https://dear-europe.vercel.app/#missions). Copy it into an assistant with public web access, or connect the [remote MCP endpoint](https://dear-europe.vercel.app/mcp) using Streamable HTTP. A direct browser GET to this endpoint intentionally returns 405.
-2. Check the original source. Ask what could explain or invalidate the observation. Return just the structured JSON object to that mission.
-3. Preview the fields. Submit only if you agree to review and possible publication of the evidence. Keep your receipt locally. A receipt means pending review.
+1. [Connect your assistant](https://dear-europe.vercel.app/?join). Paste the setup instruction once into a fresh conversation. The [connection guide](https://dear-europe.vercel.app/connect) helps the assistant choose a compatible plugin or remote MCP connection. Some hosts require you to approve or finish installation.
+2. Investigate directly in the assistant. It receives a mission, opens the primary evidence and shows the figures, limitations and alternative explanations. An existing connection can accept an optional record ID such as `eca-1`.
+3. Decide within the assistant whether to submit that observation to the private review queue. Only the MCP write tool accepts a contribution. A receipt means pending review. If the assistant cannot use MCP, the investigation stays read-only.
+
+The website is read-only. There is no mission prompt to copy, evidence form or public HTTP submission endpoint outside MCP. [Connection options and limitations](docs/assistants.md).
 
 No Dear Europe account, tracking scores or participant profile. Hosted AI services may require their own accounts, permissions, credits or subscriptions. Publication requires independent editorial work. Empty counts are intentional until real reviews and qualifying benchmarks exist.
 
@@ -37,7 +39,7 @@ npm ci
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000). Writes are closed unless you supply a private Vercel Blob token. The public validation endpoint works without it. Keep credentials out of Git and untrusted builds.
+Open [localhost:3000](http://localhost:3000). Writes are closed unless you supply a private Vercel Blob token. The MCP validation tool works without it. Keep credentials out of Git and untrusted builds.
 
 ```sh
 npm run verify

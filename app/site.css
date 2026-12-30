@@ -9,6 +9,7 @@
   --rule: #dedfdc;
   --dim: #f2f3f5;
   --w: 1320px;
+  --header-height: clamp(62px, 10.1svh, 104px);
   font-family: "Inter Variable", Arial, sans-serif;
   color: var(--black);
   background: var(--paper);
@@ -111,7 +112,7 @@ footer {
   align-items: center;
 }
 .top {
-  height: 104px;
+  height: var(--header-height);
   justify-content: space-between;
   font-size: 15px;
   font-weight: 510;
@@ -147,21 +148,26 @@ nav a,
 .hamburger {
   display: none;
 }
+.opening {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - var(--header-height));
+}
 .hero {
   display: grid;
   grid-template-columns: 46% 54%;
   align-items: center;
   position: relative;
-  min-height: clamp(566px, 45.8vw, 690px);
-  margin: 7px auto 29px;
+  flex: 1 0 auto;
+  margin: 0 auto clamp(6px, 1.3svh, 20px);
 }
 .message {
   position: relative;
   z-index: 2;
-  padding: 30px 0;
+  padding: clamp(14px, 2.4svh, 32px) 0;
 }
 h1 {
-  font-size: clamp(66px, 6.12vw, 93px);
+  font-size: min(6.12vw, max(52px, 10.1svh), 93px);
   font-weight: 620;
   letter-spacing: -0.065em;
   line-height: 1.002;
@@ -207,8 +213,8 @@ h1.long .question {
 }
 .message p {
   max-width: 440px;
-  margin: 27px 0 34px;
-  font-size: clamp(19px, 1.48vw, 23px);
+  margin: clamp(15px, 2.5svh, 28px) 0 clamp(19px, 3.3svh, 34px);
+  font-size: clamp(17px, min(2.56svh, 1.48vw), 23px);
   line-height: 1.47;
   letter-spacing: -0.034em;
   color: #3b3e46;
@@ -280,18 +286,27 @@ h1.long .question {
   border-radius: 50%;
   padding-left: 2px;
 }
+.mapspace {
+  position: absolute;
+  inset: 0 -4% 0 44%;
+}
+.demo b {
+  font-weight: inherit;
+}
 .atlas {
   position: absolute;
-  width: 60%;
-  left: 44%;
-  align-self: center;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  container-type: size;
 }
 .map {
   position: relative;
-  width: 100%;
+  width: min(100cqw, 107.46cqh);
   user-select: none;
 }
 .map > svg {
+  display: block;
   width: 100%;
   overflow: visible;
 }
@@ -373,7 +388,7 @@ h1.long .question {
   container-type: inline-size;
 }
 .metrics b.wide {
-  font-size: min(3.12vw, 15cqw);
+  font-size: min(3.12vw, 15cqw, 5.2svh);
 }
 :lang(mt) .ink,
 :lang(bg) .ink,
@@ -384,7 +399,7 @@ h1.long .question {
   border-top: 1px solid var(--rule);
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  padding: 36px 0 26px;
+  padding: clamp(15px, 2.85svh, 34px) 0 clamp(12px, 2svh, 23px);
 }
 .metrics button {
   display: flex;
@@ -401,13 +416,15 @@ h1.long .question {
   border-left: 0;
 }
 .metrics b {
-  font-size: clamp(32px, 3.2vw, 52px);
+  font-size: clamp(31px, min(3.2vw, 5.2svh), 52px);
   white-space: nowrap;
   font-weight: 560;
   letter-spacing: -0.07em;
   line-height: 1.12;
 }
 .metrics span {
+  overflow-wrap: anywhere;
+  hyphens: auto;
   font-size: 16px;
   letter-spacing: -0.025em;
   color: var(--gray);
@@ -421,7 +438,7 @@ h1.long .question {
 .footnote {
   font-size: 13px;
   color: var(--gray);
-  margin-bottom: 59px;
+  margin-bottom: clamp(15px, 2.55svh, 30px);
 }
 .section {
   padding-block: clamp(60px, 6.5vw, 110px);
@@ -958,7 +975,7 @@ textarea {
 @media (max-width: 1130px) {
   .top {
     font-size: 14px;
-    height: 90px;
+    max-height: var(--header-height);
   }
   .tools {
     gap: 14px;
@@ -968,15 +985,8 @@ textarea {
   .github svg:last-child {
     display: none;
   }
-  .atlas {
-    left: 45%;
-    width: 60%;
-  }
-  .hero {
-    min-height: 525px;
-  }
   h1 {
-    font-size: 6.3vw;
+    font-size: min(6.3vw, 10.1svh);
   }
   .message p {
     max-width: 95%;
@@ -1010,8 +1020,8 @@ textarea {
   .hamburger {
     display: flex;
   }
-  .top {
-    height: 83px;
+  :root {
+    --header-height: clamp(55px, 9svh, 83px);
   }
   .brand img {
     width: 41px;
@@ -1020,9 +1030,7 @@ textarea {
   .tools {
     gap: 19px;
   }
-  .hero {
-    min-height: 445px;
-  }
+
   .message p {
     font-size: 17px;
     margin: 20px 0;
@@ -1065,8 +1073,8 @@ textarea {
   .wrap {
     width: 89%;
   }
-  .top {
-    height: 73px;
+  :root {
+    --header-height: clamp(53px, 7.8svh, 73px);
   }
   .brand {
     gap: 7px;
@@ -1079,16 +1087,15 @@ textarea {
   .hero {
     display: flex;
     flex-direction: column;
-    min-height: auto;
     align-items: start;
-    margin: 15px auto 25px;
+    margin: 0 auto clamp(5px, 1svh, 13px);
   }
   .message {
-    padding: 25px 0 0;
+    padding: clamp(10px, 2.2svh, 24px) 0 0;
     width: 100%;
   }
   h1 {
-    font-size: clamp(45px, 13vw, 77px);
+    font-size: clamp(34px, min(12.9vw, 6.1svh), 67px);
     line-height: 1.03;
   }
   .ink {
@@ -1096,9 +1103,10 @@ textarea {
     margin-bottom: 3px;
   }
   .message p {
-    font-size: clamp(17px, 3.7vw, 20px);
-    max-width: 425px;
-    margin: 21px 0 24px;
+    font-size: clamp(15px, min(4.4vw, 2.06svh), 19px);
+    max-width: 450px;
+    line-height: 1.38;
+    margin: clamp(11px, 1.75svh, 21px) 0 clamp(12px, 2svh, 23px);
   }
   .message .actions {
     gap: 10px 19px;
@@ -1120,12 +1128,14 @@ textarea {
     width: 22px;
     height: 22px;
   }
-  .atlas {
+  .mapspace {
     position: relative;
-    left: 0;
-    width: 109%;
-    max-width: 535px;
-    margin: 9px 0 0;
+    inset: auto;
+    width: 104%;
+    align-self: center;
+    flex: 1 0 auto;
+    min-height: clamp(135px, 22svh, 270px);
+    margin: clamp(6px, 1.1svh, 14px) 0 0;
   }
   .map-controls {
     right: 4%;
@@ -1140,8 +1150,8 @@ textarea {
   }
   .metrics {
     grid-template-columns: 1fr 1fr;
-    padding: 25px 0;
-    gap: 25px 0;
+    padding: clamp(10px, 1.6svh, 18px) 0;
+    gap: clamp(10px, 1.6svh, 18px) 0;
   }
   .metrics b {
     font-size: clamp(26px, 7vw, 36px);
@@ -1161,14 +1171,14 @@ textarea {
     border: 0;
   }
   .metrics button {
-    gap: 6px;
+    gap: 3px;
   }
   .metrics span {
-    font-size: 13px;
+    font-size: clamp(12px, 1.6svh, 14px);
   }
   .footnote {
-    font-size: 12px;
-    margin-bottom: 39px;
+    font-size: 11px;
+    margin-bottom: clamp(10px, 1.6svh, 18px);
   }
   .section {
     padding-block: 48px;
@@ -1197,14 +1207,10 @@ textarea {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 40px;
   }
-  .controls label {
-    grid-column: 1/-1;
-    min-width: 0;
-  }
-  .controls select:nth-child(3) {
+  .controls select:nth-child(2) {
     grid-column: 2/-1;
   }
-  .controls select:nth-child(4) {
+  .controls select:nth-child(3) {
     grid-column: 1/3;
   }
   .controls select {
@@ -1308,6 +1314,66 @@ textarea {
     padding: 16px;
   }
 }
+@media (min-width: 731px) and (max-height: 760px) {
+  .message p {
+    margin: 14px 0 19px;
+    line-height: 1.38;
+  }
+  .message .primary.jumbo {
+    min-height: 46px;
+    padding: 13px 20px;
+    font-size: 16px;
+  }
+  .metrics button {
+    gap: 5px;
+  }
+  .metrics span {
+    font-size: 14px;
+  }
+  .footnote {
+    font-size: 12px;
+  }
+}
+@media (max-width: 730px) and (max-height: 720px) {
+  .message {
+    padding-top: 7px;
+  }
+  .message p {
+    margin: 10px 0 11px;
+  }
+  .primary.jumbo {
+    min-height: 43px;
+    padding: 11px 15px;
+  }
+  .metrics b {
+    font-size: clamp(20px, 3.5svh, 26px);
+  }
+  .metrics button {
+    gap: 1px;
+  }
+  .footnote {
+    font-size: 10px;
+  }
+}
+@media (max-width: 349px) {
+  .demo b {
+    display: none;
+  }
+  .demo span {
+    width: 34px;
+    height: 34px;
+  }
+  .metrics {
+    padding: 8px 0;
+    gap: 8px 0;
+  }
+  .brand {
+    font-size: 19px;
+  }
+  .tools {
+    gap: 5px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -1315,5 +1381,99 @@ textarea {
     transition: none !important;
     scroll-behavior: auto !important;
     animation: none !important;
+  }
+}
+
+.invitation,
+.assignment {
+  background: #edf2ff;
+  border-radius: 18px;
+  padding: 24px;
+  margin: 20px 0;
+}
+.invitation p {
+  margin: 0 0 20px;
+  font-size: clamp(17px, 2.2vw, 20px);
+  line-height: 1.45;
+  color: #0a214d;
+  letter-spacing: -0.03em;
+  user-select: all;
+}
+.assignment p {
+  margin: 0 0 8px;
+  line-height: 1.35;
+}
+.assignment strong {
+  display: block;
+  font-variant-numeric: tabular-nums;
+  color: var(--blue);
+  font-size: 21px;
+  user-select: all;
+}
+.manual-selection {
+  user-select: all;
+}
+.controls select:first-child {
+  flex: 1;
+}
+@media (max-width: 730px) {
+  .invitation,
+  .assignment {
+    padding: 18px;
+  }
+  .invitation .primary {
+    width: 100%;
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 349px) {
+  .mapspace {
+    min-height: 125px;
+    margin-top: 1px;
+  }
+  .message p {
+    font-size: 14px;
+    margin: 8px 0 10px;
+  }
+  .message .demo {
+    padding-block: 3px;
+  }
+  .map-prompt {
+    font-size: 10px;
+    gap: 3px;
+  }
+}
+
+@media (max-width: 930px) and (min-width: 731px),
+  (max-width: 1050px) and (max-height: 680px),
+  (max-width: 369px) {
+  .message .demo b {
+    display: none;
+  }
+  .message .demo span {
+    width: 37px;
+    height: 37px;
+  }
+  .message .demo {
+    padding: 2px 0;
+  }
+}
+@media (max-width: 349px) and (max-height: 620px) {
+  :root {
+    --header-height: 48px;
+  }
+  .message h1 {
+    font-size: 31px;
+  }
+  .message .actions {
+    gap: 8px;
+  }
+  .message .primary.jumbo {
+    max-width: calc(100% - 48px);
+    font-size: 13px;
+    padding: 8px 10px;
+  }
+  .message p {
+    margin: 6px 0 8px;
   }
 }

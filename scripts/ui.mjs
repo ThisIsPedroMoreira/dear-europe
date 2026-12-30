@@ -33,7 +33,10 @@ try {
     await page.waitForSelector("button.tableRow");
     await page.evaluate(() => document.fonts.ready);
     for (const w of [1440, 1024, 768, 390, 320]) {
-      await page.setViewportSize({ width: w, height: 885 });
+      await page.setViewportSize({
+        width: w,
+        height: w === 320 ? 568 : w === 390 ? 844 : w === 1024 ? 680 : 885,
+      });
       const result = await page.evaluate(() => {
         const broken = [];
         for (const n of document.querySelectorAll(
@@ -42,6 +45,13 @@ try {
           if (n.scrollWidth > n.clientWidth + 3 && !n.matches(".hero"))
             broken.push(n.className + "+" + (n.scrollWidth - n.clientWidth));
         }
+        if (
+          document.querySelector(".opening").getBoundingClientRect().bottom >
+          innerHeight + 1
+        )
+          broken.push("opening too large");
+        if (document.querySelector(".map").clientHeight < 125)
+          broken.push("missing map");
         const nav = document.querySelector(".top nav");
         if (nav.offsetHeight > 84) broken.push("tall header");
         const map = document.querySelector(".atlas"),
@@ -61,12 +71,16 @@ try {
         await shot(lang + w);
     }
     await button(copy.contribute).click();
-    await page
-      .getByRole("dialog")
-      .getByText(copy.manual, { exact: true })
-      .click();
-    await button(copy.start).click();
-    await button(copy.prompt).waitFor();
+    await button(copy.copySetup).waitFor();
+    assert.match(
+      await page.locator(".invitation p").innerText(),
+      /https:\/\/dear-europe\.vercel\.app\/connect/,
+    );
+    assert.equal(
+      await page.locator("form,input,textarea,[contenteditable=true]").count(),
+      0,
+    );
+    if (lang === "en" || lang === "pt") await shot(lang + "-connect");
     await page.keyboard.press("Escape");
   }
   console.log(
@@ -83,35 +97,23 @@ try {
     await page.getByLabel("Country", { exact: true }).inputValue(),
     "PT",
   );
-  await page.getByRole("searchbox").fill("101039048");
-  await page.getByText("No matching records").waitFor();
-  await button("Reset").last().click();
-  await page.getByRole("searchbox").fill("101039048");
-  await page.getByRole("button", { name: /GanESS/ }).click();
+  await button("Cost unavailable").click();
+  await page.getByText(/An empty field/).waitFor();
+  await page.locator("button.tableRow").first().click();
   await button("Check a research grant").click();
-  await button("Copy mission").waitFor();
-  await page.getByRole("textbox").fill('{"name":"not allowed"}');
-  await button("Preview").click();
-  await page.locator("dialog [role=alert]").waitFor();
+  await page.locator(".assignment").waitFor();
+  await button("Connect an assistant").click();
+  await button("Copy setup prompt").waitFor();
   await page.keyboard.press("Escape");
   await button("+160%").click();
   await page.getByText("Correct", { exact: true }).waitFor();
   await page
     .getByRole("button", { name: "Recalculate a cost estimate", exact: true })
     .click();
-  await button("Copy mission").waitFor();
-  const json = JSON.parse(
-    (await page.locator("pre").textContent()).split("\n").at(-1),
-  );
-  Object.assign(json, {
-    first: 7000,
-    second: 18189,
-    answer: 160,
-    outcome: "observed",
-  });
-  await page.getByRole("textbox").fill(JSON.stringify(json));
-  await button("Preview").click();
-  await button("Submit for review").waitFor();
+  await page.locator(".assignment").waitFor();
+  assert.equal(await page.locator(".assignment strong").innerText(), "eca-1");
+  assert.equal(await page.locator("input,textarea,form").count(), 0);
+  await shot("mission");
   await page.keyboard.press("Escape");
   await button("Benchmark").click();
   await page.getByText(/Models must complete/).waitFor();

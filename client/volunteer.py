@@ -6,7 +6,6 @@ import re
 import sys
 import time
 from decimal import Decimal
-from urllib.parse import urlencode
 
 import requests
 
@@ -58,12 +57,51 @@ def confirm(model, excerpt, expected):
     if reply!=expected or any(v is not None and type(v) is not int for v in reply.values()):
         raise ValueError("Local model disagrees or returned an unexpected format. Review manually.")
 
+class AssistantConnection:
+    """Small Streamable HTTP client for the stateless, JSON-only Dear Europe server."""
+    def __init__(self, base):
+        self.url = base + "/mcp"
+        self.headers = {"Accept":"application/json, text/event-stream"}
+        self.serial = 0
+        result = self.request("initialize", {
+            "protocolVersion":"2025-11-25",
+            "capabilities":{},
+            "clientInfo":{"name":"dear-europe-volunteer","version":"1.0.0"}
+        })
+        if result.get("serverInfo",{}).get("name") != "dear-europe" or result.get("protocolVersion") not in {"2025-11-25","2025-06-18"}:
+            raise ValueError("Unexpected server identity or protocol")
+        self.headers["MCP-Protocol-Version"] = result["protocolVersion"]
+        self.request("notifications/initialized", {}, notify=True)
+
+    def request(self, method, params, notify=False):
+        msg = {"jsonrpc":"2.0","method":method,"params":params}
+        if not notify:
+            self.serial += 1
+            msg["id"] = self.serial
+        response = http.post(self.url, json=msg, headers=self.headers, timeout=30, allow_redirects=False)
+        if notify and response.status_code == 202:
+            return
+        if response.status_code != 200:
+            raise ValueError(f"MCP request failed (HTTP {response.status_code})")
+        envelope = response.json()
+        if envelope.get("id") != self.serial or "error" in envelope:
+            raise ValueError("MCP response could not be verified")
+        return envelope["result"]
+
+    def tool(self, name, args):
+        result = self.request("tools/call", {"name":name, "arguments":args})
+        if result.get("isError"):
+            raise ValueError("Assistant tool declined the request. Do not retry a write automatically.")
+        return json.loads(result["content"][0]["text"])
+
+
 def run(args):
     site="http://127.0.0.1:"+str(args.local_port) if args.local_port else PUBLIC
+    connection=AssistantConnection(site)
     params={"kind":"grant"}
     if args.country: params["country"]=args.country.upper()
-    if args.id: params["id"]="grant-"+args.id
-    mission=json.loads(get(site+"/api/mission?"+urlencode(params)))
+    if args.id: params["mission"]="grant-"+args.id
+    mission=connection.tool("get_mission",params)
     pid=mission["id"].removeprefix("grant-")
     if (mission["kind"]!="grant" or not re.fullmatch(r"[0-9]{6,12}",pid) or
         mission["source"]!=BASE+pid or not re.fullmatch("[0-9a-f]{12}",mission["revision"]) or
@@ -76,16 +114,17 @@ def run(args):
     print(json.dumps(report),flush=True)
     print("EUR cents. Funding ceiling and total cost only. An amendment or missing cost can change the comparison. No payment inference.",file=sys.stderr)
     if args.validate or args.send:
-        r=http.post(site+"/api/submit?validate=true",json=report,timeout=30,allow_redirects=False)
-        if r.status_code!=200 or r.json().get("status")!="matches-snapshot":
+        r=connection.tool("validate_investigation",report)
+        if r.get("status")!="matches-snapshot":
             raise ValueError("Validation unavailable or snapshot differs. Keep for human review.")
         print("Snapshot matches. Human review still required.",file=sys.stderr)
     if args.send:
         if not args.model:
             raise ValueError("The deterministic mode is for local reproduction only. Use --model for contributions.")
-        r=http.post(site+"/api/submit",json=report,headers={"X-Dear-Europe-Consent":"review"},timeout=30,allow_redirects=False)
-        if r.status_code!=202: raise ValueError(f"No confirmed receipt (HTTP {r.status_code}). Do not automatically retry.")
-        print("Pending review:",r.json()["receipt"],file=sys.stderr)
+        r=connection.tool("submit_investigation",{**report,"consent":"review"})
+        if r.get("state")!="pending" or not re.fullmatch(r"[a-f0-9-]{36}",r.get("receipt","")):
+            raise ValueError("No confirmed receipt. Do not automatically retry.")
+        print("Pending review:",r["receipt"],file=sys.stderr)
 
 if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)

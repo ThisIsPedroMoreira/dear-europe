@@ -3,7 +3,7 @@
 ## Deploy a replica
 
 1. Fork into a public GitHub repository. Use a personal or non-commercial Vercel Hobby project if eligible. Check [current limits](https://vercel.com/docs/plans/hobby), [terms](https://vercel.com/legal/terms) and [Blob allowances](https://vercel.com/docs/vercel-blob/usage-and-pricing). Budget assumes existing free quotas, standard public runners and no centrally purchased AI.
-2. Use Node 24, the Next.js preset and Frankfurt functions. Replace the canonical host and repository in the site, plugin manifests, robots, skills, docs, client and tests. Search the tree for the original hostname and repository owner. Rebuild packages and set PUBLIC_ORIGIN for alternate browser origins if needed.
+2. Use Node 24, the Next.js preset and Frankfurt functions. Replace the canonical host and repository in the site, plugin manifests, robots, skills, docs, client and tests. Search the tree for the original hostname and repository owner. Rebuild packages.
 3. Link a new project with Vercel CLI. Verify the project and scope. Connect one private Blob store in fra1 only to production. Keep the token out of preview builds, client code, logs, Git, public CI and forks. The platform sets BLOB_READ_WRITE_TOKEN. Use INTAKE_PAUSED=1 to close intake on a redeploy. Without a token writes return 503.
 4. Run `npm ci`, `npm run bundle`, `npm run verify`. Inspect the data diff and local interactions. Deploy the reviewed commit using `vercel deploy --prod` from a clean linked checkout. Use owner-controlled deploys. Never deploy an unreviewed PR against production secrets.
 5. Run `npm run smoke -- https://your-host`. It initializes MCP, lists tools, checks reads, validates an observation, verifies rejection of an invalid write and checks package downloads. There is no live successful write. Use an isolated private test store for write tests or a single explicitly authorized structured receipt check with prompt cleanup.
@@ -38,6 +38,6 @@ To correct a result, reference the previous review ID in supersedes and explain 
 ## Refresh, rollback and incident handling
 
 - Run the manual refresh workflow or `npm run data`. A changed revision resets current review coverage while preserving history. Review additions, removals and changed source hashes before publishing. Do not skip input checks by running Python with optimizations.
-- Keep snapshots and application changes together. Roll back to a known release through Vercel, verify /api/mission and /mcp, and repeat the smoke tests.
+- Keep snapshots and application changes together. Roll back to a known release through Vercel, verify /api/mission, /connect and /mcp, and repeat the smoke tests.
 - On suspected exposure, close intake, rotate the token, preserve minimum necessary evidence privately and assess notification obligations. Do not use the public issue tracker for private reports.
 - Tracked source code, not provider settings, is the replication boundary. Configure owner access, region, review process, logging, provider data-use choices and legal notices for each deployment independently.

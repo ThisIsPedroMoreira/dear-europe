@@ -9,6 +9,14 @@ const packages = {
   investigate: [skills[0]],
   countercheck: [skills[1]],
 };
+// Publish a minimal, reproducible plugin root independent of the application.
+const pluginRoot = "plugins/dear-europe/";
+for (const path of new Set([...packages.openai, ...packages.claude])) {
+  mkdirSync(pluginRoot + path.slice(0, path.lastIndexOf("/")), {
+    recursive: true,
+  });
+  writeFileSync(pluginRoot + path, readFileSync(path));
+}
 const out = "public/downloads/";
 mkdirSync(out, { recursive: true });
 const checksums = [];

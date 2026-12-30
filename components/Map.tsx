@@ -69,7 +69,10 @@ export default function EuropeMap({
         role="group"
         aria-label={t.map}
         viewBox="0 0 720 670"
-        style={{ touchAction: zoom > 1 ? "none" : "pan-y" }}
+        style={{
+          touchAction: zoom > 1 ? "none" : "pan-y",
+          overflow: zoom > 1 ? "hidden" : "visible",
+        }}
         onPointerDown={(e) => {
           moved.current = false;
           if (zoom > 1) {

@@ -1,0 +1,12 @@
+{
+  "name": "dear-europe-civic",
+  "interface": { "displayName": "Dear Europe Civic" },
+  "plugins": [
+    {
+      "name": "dear-europe",
+      "source": { "source": "local", "path": "./plugins/dear-europe" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Research"
+    }
+  ]
+}

@@ -1,23 +1,17 @@
 import { createHash, randomUUID } from "node:crypto";
 import { list, put } from "@vercel/blob";
 import { fingerprint, inspect } from "./mission";
-import { origin } from "./core";
+
 const dailyLimit = 15;
 const attempts = new Map<string, number>();
 let minute = 0;
 let closedDay = "";
 let busy = false;
-export function permit(req: Request, mcp = false) {
+export function permit(req: Request) {
   const from = req.headers.get("origin");
-  const url = new URL(req.url);
-  if (
-    from &&
-    from !== origin &&
-    from !== process.env.PUBLIC_ORIGIN &&
-    !(process.env.NODE_ENV !== "production" && from === url.origin) &&
-    !(mcp && ["https://chatgpt.com", "https://claude.ai"].includes(from))
-  )
+  if (from && !["https://chatgpt.com", "https://claude.ai"].includes(from))
     return 403;
+  if (req.headers.get("sec-fetch-site") === "same-origin") return 403;
   if (
     req.headers.get("content-type")?.split(";")[0].trim().toLowerCase() !==
     "application/json"
@@ -32,10 +26,10 @@ export function permit(req: Request, mcp = false) {
     ? req.headers.get("x-vercel-forwarded-for") || "unknown"
     : "local";
   const k = createHash("sha256")
-    .update(String(now) + (mcp ? ":mcp:" : ":intake:") + ip)
+    .update(String(now) + ":mcp:" + ip)
     .digest("hex");
   const count = (attempts.get(k) || 0) + 1;
-  if (count > (mcp ? 90 : 12) || attempts.size > 5000) return 429;
+  if (count > 90 || attempts.size > 5000) return 429;
   attempts.set(k, count);
   return 0;
 }

@@ -9,4 +9,4 @@ Request the original assignment by ID. Before reading the earlier conclusions, i
 
 Only then compare with the published evidence at https://dear-europe.vercel.app/data/reviews.json. Disclose if you already saw it. Look for an amendment, a different price year, a rounded input, an alternative interpretation or a missing page. Report both the strongest explanation and the evidence still needed. Do not infer wrongdoing.
 
-Show the participant your independent JSON and reasoning. With their explicit permission for this write, validate and submit the structured result once via Dear Europe MCP with consent set to review. Otherwise return it locally. Disagreement requires review. Neither agreement nor a receipt proves independence.
+Show the participant your independently checked figures and reasoning in plain language. Never direct them to submit on the site. With their explicit permission for this write, validate and submit the structured result once via Dear Europe MCP with consent set to review. Otherwise return it locally. Disagreement requires review. Neither agreement nor a receipt proves independence.

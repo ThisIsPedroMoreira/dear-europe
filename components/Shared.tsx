@@ -96,15 +96,7 @@ export function CopyText({
         {ok ? <Check /> : <Copy />}
         {ok ? t.copied : label || t.copy}
       </button>
-      {fallback && (
-        <textarea
-          value={text}
-          readOnly
-          onFocus={(e) => e.target.select()}
-          autoFocus
-          aria-label={t.copy}
-        />
-      )}
+      {fallback && <code className="manual-selection">{text}</code>}
     </>
   );
 }

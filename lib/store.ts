@@ -42,9 +42,11 @@ export function explore(params: URLSearchParams) {
           ? p.fts
           : filter === "missing"
             ? !p.cost
-            : filter === "institution"
-              ? p.org
-              : true),
+            : filter === "outputsMissing"
+              ? p.status === "CLOSED" && !p.docs && !p.papers
+              : filter === "institution"
+                ? p.org
+                : true),
   );
   const sort = params.get("sort");
   if (sort === "amount") results.sort((a, b) => b.p.amount - a.p.amount);

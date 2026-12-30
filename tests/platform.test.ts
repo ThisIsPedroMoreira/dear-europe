@@ -230,13 +230,14 @@ test("benchmark demands a full unique set and correct reference answers", () => 
 });
 test("bounded body and cross-origin checks", async () => {
   const req = (src: string) =>
-    new Request(origin + "/api/submit", {
+    new Request(origin + "/mcp", {
       method: "POST",
       headers: { "content-type": "application/json", Origin: src },
       body: JSON.stringify(record),
     });
   assert.equal(permit(req("https://example.org")), 403);
-  assert.equal(permit(req(origin)), 0);
+  assert.equal(permit(req(origin)), 403);
+  assert.equal(permit(req("https://chatgpt.com")), 0);
   assert.equal(await readJSON(req(origin), 8), undefined);
   assert.deepEqual(await readJSON(req(origin)), record);
 });

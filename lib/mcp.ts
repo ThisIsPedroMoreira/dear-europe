@@ -75,7 +75,7 @@ export function makeServer() {
         ? lookup(args.mission)?.mission
         : choose(args.kind || "grant", args.country, args.recheck);
       return m
-        ? reply({ ...m, instructions: prompt(m, args.language || "en", "mcp") })
+        ? reply({ ...m, instructions: prompt(m, args.language || "en") })
         : reply({ error: "No matching assignment" }, true);
     },
   );
@@ -175,7 +175,7 @@ export function makeServer() {
           role: "user",
           content: {
             type: "text",
-            text: "Use get_methodology and get_mission once. Inspect the official source independently. Show evidence, limitations and the JSON. Ask before submitting.",
+            text: "Use get_methodology and get_mission once. Inspect the official source independently. Show the source, figures and limitations in plain language. Ask before submitting through this assistant.",
           },
         },
       ],

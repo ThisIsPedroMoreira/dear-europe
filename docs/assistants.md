@@ -2,29 +2,26 @@
 
 Use a fresh conversation with public web access. Disable unrelated private tools. The assistant works under your own provider’s terms and usage limits. Dear Europe cannot start your AI remotely, access a subscription balance or guarantee unattended execution.
 
-## No installation
+## One setup prompt
 
-1. Visit [Dear Europe](https://dear-europe.vercel.app/?join). Start a mission, then copy the brief.
-2. Paste the brief into an assistant. A source may be unavailable to a particular browser or provider. Reporting that is acceptable.
-3. Inspect the source and explanation. Paste only the JSON object back into the same mission. Review the fields and decide whether to send. To reopen a mission, use `/?mission=eca-1` with its exact ID.
+1. Visit [Connect an assistant](https://dear-europe.vercel.app/?join). Copy the single setup instruction and paste it once in the assistant. The [public setup instructions](https://dear-europe.vercel.app/connect) cover existing connections, supported plugin installation and a read-only fallback.
+2. Check any requested permissions. An assistant without installation tools cannot install a plugin by reading a website. It should guide you through the host's supported connection flow. A successful `get_overview` call verifies a working connection.
+3. The assistant obtains one assignment and checks the official source. You can also give it a public mission reference such as `eca-1`. No mission prompt or evidence moves through the website.
+4. The assistant shows you the source and explanation in plain language. Review the proposed result in the chat. Decide there whether to send it for human review and possible publication. A receipt means pending review. Keep it private.
 
-The interface is translated. Technical field definitions and the portable prompt use canonical English. The brief requests the explanation in your selected language. Official documents and project titles keep their source languages.
+A web-only assistant may read a public record. Without the MCP tools it cannot submit. The website has no write form. The interface and setup text are available in 24 languages. The technical fields are canonical English. Source documents and project titles keep their original languages.
 
 ## MCP connection
 
 The public endpoint is `https://dear-europe.vercel.app/mcp`. Select **Streamable HTTP** and **no authentication**. This server is stateless and returns JSON. It does not expose a legacy event stream. No Dear Europe credentials, access to email or file access are needed.
 
-Ask your assistant to do the following.
-
-> Use Dear Europe to check one grant in Portugal. Read the primary source independently. Show me your calculation and the strongest alternative explanation. Ask before sending any evidence.
-
 | Product | Integration |
 | --- | --- |
 | ChatGPT | If your account has [custom MCP connections](https://help.openai.com/en/articles/12584461-developer-mode-and-mcp-apps-in-chatgpt-beta), add the remote server in the plugin settings. Workspace permissions may be required. The [OpenAI package](https://dear-europe.vercel.app/downloads/openai.zip) is provided for compatible import and distribution workflows. |
-| Codex | The same package includes the Codex manifest and skills. For a direct connection use `codex mcp add dear-europe --url https://dear-europe.vercel.app/mcp`. |
+| Codex | The package includes the Codex manifest and skills. Use [the repo marketplace](https://developers.openai.com/plugins/build/plugins) with `codex plugin marketplace add ThisIsPedroMoreira/dear-europe`, then install Dear Europe from that catalog in a supported client. Adding a marketplace by itself does not install plugins. For a direct connection use `codex mcp add dear-europe --url https://dear-europe.vercel.app/mcp`. |
 | Claude | Use [custom connectors](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp). For Claude Code, use the commands below or extract the [Claude package](https://dear-europe.vercel.app/downloads/claude.zip) and load the directory with `claude --plugin-dir ./dear-europe`. |
-| Gemini | Use the portable brief in Gemini Apps. For [Gemini CLI](https://geminicli.com/docs/extensions/reference/) the repository contains gemini-extension.json. Inspect the [extension archive](https://dear-europe.vercel.app/downloads/gemini.zip) before installation. |
-| Other assistants | Install the [investigate skill](https://dear-europe.vercel.app/downloads/investigate.zip) or [countercheck skill](https://dear-europe.vercel.app/downloads/countercheck.zip) if supported. Otherwise use a brief. |
+| Gemini | In Gemini Apps, use read-only mode if custom tools are unavailable. For [Gemini CLI](https://geminicli.com/docs/extensions/reference/) the repository contains gemini-extension.json. Inspect the [extension archive](https://dear-europe.vercel.app/downloads/gemini.zip) before installation. |
+| Other assistants | Install the [investigate skill](https://dear-europe.vercel.app/downloads/investigate.zip) or [countercheck skill](https://dear-europe.vercel.app/downloads/countercheck.zip) if supported. Without MCP, checks stay read-only. |
 
 Claude Code marketplace commands
 
@@ -66,7 +63,7 @@ python client/volunteer.py --model MODEL --country PT
 python client/volunteer.py --model MODEL --country PT --send --runs 4
 ```
 
-The last command explicitly authorizes up to four submissions for review, starting immediately and then weekly while the program is running. Stop with Ctrl+C. It stores no schedule or credential. A sleeping computer or closed terminal may interrupt runs. A mismatch, network error or uncertain write stops the client. Never retry a write blindly. The default makes one read-only check. The local adapter handles grant amounts only. Use MCP or portable briefs for the other track types.
+The last command explicitly authorizes up to four submissions for review, starting immediately and then weekly while the program is running. Stop with Ctrl+C. It stores no schedule or credential. A sleeping computer or closed terminal may interrupt runs. A mismatch, network error or uncertain write stops the client. Never retry a write blindly. The default makes one read-only check. The local adapter handles grant amounts only. Use MCP for the other track types.
 
 ## Protocol
 
@@ -76,5 +73,5 @@ HTTP alternatives for integrators
 
 - `GET /api/projects?q=GanESS&country=ES&page=1` returns eight records at most. Supported filters include status, sort, filter and exact id.
 - `GET /api/mission?kind=grant&country=PT&lang=pt` returns a random assignment. Other kinds are output, commitment, audit, notice and fund. Use `id=eca-1` for one specific task.
-- `POST /api/submit?validate=true` takes [structured JSON](../public/data/evidence.schema.json) and returns consistency only.
-- `POST /api/submit` requires the same JSON and `X-Dear-Europe-Consent: review`. A successful 202 means pending. Return codes 400, 403, 409, 415, 429 and 503 indicate respectively invalid input, refused origin, duplicate, wrong media type, temporary throttling or closed intake. Do not send free text.
+
+All evidence processing uses Streamable HTTP at `/mcp`. Validation is non-persistent. The application rejects same-origin browser requests to this route. The public website uses only reads. Clients must request consent and must never instruct a participant to submit through the site. Tool metadata and Origin checks cannot authenticate an AI, establish that a given provider made a request, or prevent abuse by arbitrary programmatic clients.

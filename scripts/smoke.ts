@@ -75,18 +75,23 @@ async function main() {
       else await res.arrayBuffer();
     }
     const headers = { "Content-Type": "application/json" };
-    const check = await fetch(base + "/api/submit?validate=true", {
+    const oldForm = await fetch(base + "/api/submit", {
       method: "POST",
       headers,
-      body: JSON.stringify(data),
+      body: "{}",
     });
-    assert.equal((await check.json()).status, "matches-snapshot");
-    const denied = await fetch(base + "/api/submit", {
+    assert([404, 405, 410].includes(oldForm.status));
+    const denied = await fetch(base + "/mcp", {
       method: "POST",
-      headers,
-      body: JSON.stringify(data),
+      headers: { ...headers, origin: base },
+      body: "{}",
     });
-    assert.equal(denied.status, 400);
+    assert.equal(denied.status, 403);
+    const setup = await (await fetch(base + "/connect")).text();
+    assert(
+      setup.includes("get_mission") &&
+        setup.includes("https://dear-europe.vercel.app/mcp"),
+    );
     console.log(
       "Site, languages, downloads, API, MCP handshake, prompt, 7 tools and validation passed. No evidence submitted.",
     );

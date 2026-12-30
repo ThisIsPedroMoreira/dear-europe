@@ -223,6 +223,22 @@ export function Leaderboard({ t }: Child) {
             ))}
         {!(bench ? benchmarks : rows).length && <p>{t.noScores}</p>}
       </div>
+      {bench && (
+        <dl className="rubric">
+          {[
+            [t.accuracy, 30],
+            [t.source, 25],
+            [t.calculation, 20],
+            [t.uncertainty, 15],
+            [t.alternative, 10],
+          ].map(([label, points]) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>{points}%</dd>
+            </div>
+          ))}
+        </dl>
+      )}
       <Outside href={repo + "/blob/main/docs/benchmark.md"}>{t.method}</Outside>
     </section>
   );

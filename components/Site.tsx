@@ -200,77 +200,85 @@ export default function Site({ lang, t }: Base) {
         </div>
       </header>
       <main>
-        <div className="hero wrap">
-          <div className="message">
-            <h1
-              className={
-                t.question.length > 36
-                  ? "long"
-                  : t.question.length > 27
-                    ? "mid"
-                    : ""
-              }
-            >
-              <span className="ink">{t.dear}</span>
-              <span className="question">{t.question}</span>
-            </h1>
-            <p>{t.intro}</p>
-            <div className="actions">
-              <button
-                className="primary jumbo"
-                onClick={() => show({ type: "connect" })}
+        <div className="opening">
+          <div className="hero wrap">
+            <div className="message">
+              <h1
+                className={
+                  t.question.length > 36
+                    ? "long"
+                    : t.question.length > 27
+                      ? "mid"
+                      : ""
+                }
               >
-                {t.contribute}
-                <ArrowRight />
-              </button>
-              <button className="demo" onClick={() => show({ type: "guide" })}>
-                <span>
-                  <Play size={11} fill="currentColor" />
-                </span>
-                {t.how}
-              </button>
+                <span className="ink">{t.dear}</span>
+                <span className="question">{t.question}</span>
+              </h1>
+              <p>{t.intro}</p>
+              <div className="actions">
+                <button
+                  className="primary jumbo"
+                  onClick={() => show({ type: "connect" })}
+                >
+                  {t.contribute}
+                  <ArrowRight />
+                </button>
+                <button
+                  className="demo"
+                  aria-label={t.how}
+                  onClick={() => show({ type: "guide" })}
+                >
+                  <span>
+                    <Play size={11} fill="currentColor" />
+                  </span>
+                  <b>{t.how}</b>
+                </button>
+              </div>
+            </div>
+            <div className="mapspace">
+              <div className="atlas">
+                <EuropeMap lang={lang} t={t} select={openCountry} />
+                <button
+                  className="map-prompt"
+                  onClick={() => show({ type: "countries" })}
+                >
+                  <MousePointer2 size={16} />
+                  {t.press}
+                </button>
+              </div>
             </div>
           </div>
-          <div className="atlas">
-            <EuropeMap lang={lang} t={t} select={openCountry} />
-            <button
-              className="map-prompt"
-              onClick={() => show({ type: "countries" })}
-            >
-              <MousePointer2 size={16} />
-              {t.press}
-            </button>
+          <section className="metrics wrap" aria-label={t.progress}>
+            {[
+              [asNumber(totals.projects, lang), t.projects],
+              [asMoney(totals.amount, lang, true), t.funding],
+              [asNumber(codes.length, lang), t.countries],
+              [asNumber(coverage(), lang), t.reviews],
+            ].map(([v, name], i) => (
+              <button
+                key={name}
+                onClick={() =>
+                  i === 3
+                    ? show({ type: "reviews" })
+                    : i === 0
+                      ? go({})
+                      : i === 1
+                        ? show({ type: "sources" })
+                        : show({ type: "countries" })
+                }
+              >
+                <b className={v.length > 9 ? "wide" : ""}>{v}</b>
+                <span>
+                  {name}
+                  {i === 1 && <sup>↗</sup>}
+                </span>
+              </button>
+            ))}
+          </section>
+          <div className="wrap footnote">
+            {t.scope} · {sources.projects.archiveDate}
           </div>
-        </div>
-        <section className="metrics wrap" aria-label={t.progress}>
-          {[
-            [asNumber(totals.projects, lang), t.projects],
-            [asMoney(totals.amount, lang, true), t.funding],
-            [asNumber(codes.length, lang), t.countries],
-            [asNumber(coverage(), lang), t.reviews],
-          ].map(([v, name], i) => (
-            <button
-              key={name}
-              onClick={() =>
-                i === 3
-                  ? show({ type: "reviews" })
-                  : i === 0
-                    ? go({})
-                    : i === 1
-                      ? show({ type: "sources" })
-                      : show({ type: "countries" })
-              }
-            >
-              <b className={v.length > 9 ? "wide" : ""}>{v}</b>
-              <span>
-                {name}
-                {i === 1 && <sup>↗</sup>}
-              </span>
-            </button>
-          ))}
-        </section>
-        <div className="wrap footnote">
-          {t.scope} · {sources.projects.archiveDate}
         </div>
         <Campaigns {...child} />
         <Explorer {...child} filter={filter} setFilter={setFilter} />

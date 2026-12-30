@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "dear-europe",
-      "source": "./",
+      "source": "./plugins/dear-europe",
       "description": "Investigate EU grants, public contracts and transport cost estimates from primary sources with citizen review."
     }
   ]

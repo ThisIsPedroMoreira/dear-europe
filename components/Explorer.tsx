@@ -3,7 +3,6 @@ import { useEffect, useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
-  Search,
   ChevronLeft,
   ChevronRight,
   RotateCcw,
@@ -91,17 +90,6 @@ export function Explorer({
         </button>
       </div>
       <div className="controls">
-        <label>
-          <Search size={20} />
-          <input
-            aria-label={t.searchLabel}
-            placeholder={t.search}
-            type="search"
-            maxLength={100}
-            value={filter.q || ""}
-            onChange={(e) => update({ q: e.target.value })}
-          />
-        </label>
         <select
           aria-label={t.country}
           value={filter.country || ""}
@@ -154,6 +142,8 @@ export function Explorer({
           ["output", t.documents],
           ["commitment", "FTS 2025"],
           ["institution", t.coordinator],
+          ["missing", t.costMissing],
+          ["outputsMissing", t.outputsMissing],
         ].map(([f, label]) => (
           <button
             key={f}
@@ -164,6 +154,14 @@ export function Explorer({
           </button>
         ))}
       </div>
+      {(filter.filter === "missing" || filter.filter === "outputsMissing") && (
+        <p className="hint">{t.absenceNote}</p>
+      )}
+      {filter.q && (
+        <button className="quiet" onClick={() => update({ q: "" })}>
+          PIC {filter.q} ×
+        </button>
+      )}
       <div className="rows" aria-busy={!data && !failed}>
         <div className="tableRow headings">
           <span>{t.project}</span>
