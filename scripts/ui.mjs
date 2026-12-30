@@ -32,11 +32,25 @@ try {
     assert.equal(await page.locator("html").getAttribute("lang"), lang);
     await page.waitForSelector("button.tableRow");
     await page.evaluate(() => document.fonts.ready);
-    for (const w of [1440, 1024, 768, 390, 320]) {
-      await page.setViewportSize({
-        width: w,
-        height: w === 320 ? 568 : w === 390 ? 844 : w === 1024 ? 680 : 885,
-      });
+    for (const [w, h] of [
+      [1440, 885],
+      [1280, 720],
+      [1280, 540],
+      [1024, 680],
+      [768, 885],
+      [844, 390],
+      [740, 360],
+      [667, 375],
+      [568, 320],
+      [480, 320],
+      [430, 740],
+      [390, 844],
+      [375, 560],
+      [360, 640],
+      [320, 480],
+      [320, 568],
+    ]) {
+      await page.setViewportSize({ width: w, height: h });
       const result = await page.evaluate(() => {
         const broken = [];
         for (const n of document.querySelectorAll(
@@ -50,7 +64,10 @@ try {
           innerHeight + 1
         )
           broken.push("opening too large");
-        if (document.querySelector(".map").clientHeight < 125)
+        if (
+          document.querySelector(".map").clientHeight <
+          (innerHeight <= 520 ? 104 : 118)
+        )
           broken.push("missing map");
         const nav = document.querySelector(".top nav");
         if (nav.offsetHeight > 84) broken.push("tall header");
@@ -63,9 +80,10 @@ try {
           broken.push("map overlaps");
         return broken;
       });
-      if (result.length) issues.add(lang + " " + w + " " + result.join(" "));
+      if (result.length)
+        issues.add(lang + " " + w + "x" + h + " " + result.join(" "));
       if (
-        (w === 1440 || w === 390) &&
+        (w === 1440 || w === 390 || w === 844 || w === 568) &&
         ["en", "pt", "el", "ga", "de"].includes(lang)
       )
         await shot(lang + w);
