@@ -1,0 +1,32 @@
+<template>
+<style>
+#source {position:absolute;inset:0;background:#fcfcfa;color:#121318;overflow:hidden}
+#sr-step {position:absolute;left:205px;top:147px;color:#1744f5;font:560 35px/1 Inter;letter-spacing:-1px}
+#sr-question{position:absolute;left:198px;top:256px;font:620 107px/1.03 Inter;letter-spacing:-6px}
+#sr-document{position:absolute;left:204px;top:452px;width:1512px;padding:35px 0 0;border-top:4px solid #121318}
+#sr-doc{font:500 36px/1.1 Inter;letter-spacing:-1.2px;display:flex;justify-content:space-between}
+#sr-line{position:relative;display:grid;grid-template-columns:42% 30% 28%;font:575 64px/1.2 Inter;letter-spacing:-3px;padding:25px 0;border-bottom:1px solid #bbb}
+#sr-labels{display:grid;grid-template-columns:42% 30% 28%;font:460 30px/1.25 Inter;letter-spacing:-.7px;margin-top:64px;color:#444953}
+#sr-band{position:absolute;left:40%;right:0;top:14px;bottom:14px;background:#ffe452;transform-origin:left center}
+#sr-line span{position:relative}
+#sr-price{font:450 30px/1.2 Inter;color:#4b505b;letter-spacing:-.7px;margin-top:20px}
+</style>
+<div id="source" data-composition-id="source" data-width="1920" data-height="1080">
+ <div id="sr-step">02 &nbsp; / &nbsp; Check the source</div>
+ <div id="sr-question">What changed on Rail Baltica?</div>
+ <div id="sr-document">
+   <div id="sr-doc"><span>European Court of Auditors</span><span>02/2026 &nbsp; · &nbsp; Table 1 &nbsp; · &nbsp; p. 9</span></div>
+   <div id="sr-labels"><span>Project</span><span>2020 estimate</span><span>Revised estimate</span></div>
+   <div id="sr-line"><div id="sr-band" data-layout-allow-overlap></div><span>Rail Baltica</span><span>€7,000M</span><span>€18,189M</span></div>
+   <div id="sr-price">Whole project &nbsp; · &nbsp; € million at 2019 prices</div>
+ </div>
+</div>
+<script>
+ const tl=gsap.timeline({paused:true});
+ tl.fromTo(["#sr-step","#sr-question"],{y:32,opacity:0},{y:0,opacity:1,stagger:.13,duration:.64,ease:"power3.out"},.01)
+ .fromTo("#sr-document",{y:74,opacity:0},{y:0,opacity:1,ease:"power3.out",duration:.74},.52)
+ .fromTo("#sr-band",{scaleX:0},{scaleX:1,duration:.7,ease:"power2.out"},1.78)
+ .to(["#sr-question","#sr-document"],{opacity:0,y:-35,duration:.32,stagger:.04,ease:"power2.in"},4.62);
+ window.__timelines.source=tl;
+</script>
+</template>

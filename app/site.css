@@ -1477,3 +1477,85 @@ textarea {
     margin: 6px 0 8px;
   }
 }
+
+@media (min-width: 731px) and (max-height: 640px) {
+  .message {
+    padding-block: 7px;
+  }
+}
+dialog.cinema {
+  max-width: min(94vw, 960px);
+}
+.cinema .sheet {
+  padding-top: 20px;
+}
+.cinema .sheet h2 {
+  margin: -37px 60px 24px;
+  text-align: center;
+  font-size: clamp(23px, 3vw, 34px);
+}
+.film {
+  display: block;
+  width: 100%;
+  max-height: 61svh;
+  background: var(--paper);
+  aspect-ratio: 16/9;
+  border-radius: 14px;
+  outline: 1px solid var(--rule);
+}
+.film::cue {
+  font: 500 0.9em/1.2 sans-serif;
+}
+.rubric {
+  max-width: 620px;
+  margin: 0 0 25px;
+  padding: 0;
+}
+@media (max-width: 730px) {
+  .cinema .sheet h2 {
+    margin: -36px 46px 24px;
+  }
+}
+
+.feed-toggle {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 32px 0 0;
+}
+.feed-toggle button {
+  padding: 10px 18px;
+  font-size: 15px;
+  border-radius: 48px;
+  color: white;
+  border: 1px solid #ffffff73;
+  letter-spacing: -0.02em;
+}
+.feed-toggle button:hover {
+  border-color: white;
+  color: white;
+}
+.feed-toggle button[aria-pressed="true"] {
+  color: var(--blue);
+  background: white;
+}
+.blue p.window-note {
+  font-size: 14px;
+  max-width: 38ch;
+  color: #e9ecff;
+}
+.campaigns small.timestamp {
+  font-size: 12px;
+  line-height: 1.35;
+  color: #e5eaff;
+}
+.campaigns button:disabled {
+  opacity: 0.83;
+}
+.campaigns button:disabled svg:last-child {
+  visibility: hidden;
+}
+.campaigns span {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}

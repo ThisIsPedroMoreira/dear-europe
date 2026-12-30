@@ -10,7 +10,8 @@ async function main() {
   );
   try {
     const { tools } = await client.listTools();
-    assert.equal(tools.length, 7);
+    assert.equal(tools.length, 8);
+    assert(tools.some((t) => t.name === "get_updates"));
     const call = async (name: string, args: Record<string, unknown> = {}) => {
       const r = await client.callTool({ name, arguments: args });
       assert(!r.isError, JSON.stringify(r.content).slice(0, 200));
@@ -93,7 +94,7 @@ async function main() {
         setup.includes("https://dear-europe.vercel.app/mcp"),
     );
     console.log(
-      "Site, languages, downloads, API, MCP handshake, prompt, 7 tools and validation passed. No evidence submitted.",
+      "Site, languages, downloads, API, MCP handshake, prompt, 8 tools and validation passed. No evidence submitted.",
     );
   } finally {
     await client.close();

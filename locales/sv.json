@@ -152,5 +152,10 @@
   "qCommitment": "Kontrollera projekt-ID och belopp A för denna budgetreferens. Summera inte raderna.",
   "qAudit": "Använd kolumnerna b och c i tabell 1 på sidan 9. Läs fotnoterna.",
   "qNotice": "Hitta det totala tilldelade värdet i meddelandet utan moms. Kontrollera valutan.",
-  "qFund": "Jämför antalet rader och antalet unika insatser för landet och fonden."
+  "qFund": "Jämför antalet rader och antalet unika insatser för landet och fonden.",
+  "latest": "Nya poster",
+  "archive": "Fast utgåva",
+  "lastCheck": "Kontrollerad",
+  "delayed": "Försenad uppdatering",
+  "updateInfo": "Listan uppdateras automatiskt när den är öppen. Källorna kan vara försenade. Kartan använder den fasta utgåvan."
 }

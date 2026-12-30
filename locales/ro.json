@@ -152,5 +152,10 @@
   "qCommitment": "Verifică ID-ul proiectului și suma A pentru această referință bugetară. Nu aduna rândurile.",
   "qAudit": "Folosește coloanele b și c din tabelul 1 de la pagina 9. Verifică notele de subsol.",
   "qNotice": "Identifică valoarea totală atribuită în anunț, fără TVA. Verifică moneda.",
-  "qFund": "Compară numărul de rânduri cu cel al operațiunilor distincte pentru această țară și acest fond."
+  "qFund": "Compară numărul de rânduri cu cel al operațiunilor distincte pentru această țară și acest fond.",
+  "latest": "Date recente",
+  "archive": "Versiune fixă",
+  "lastCheck": "Verificat",
+  "delayed": "Actualizare întârziată",
+  "updateInfo": "Lista se actualizează automat cât timp este deschisă. Sursele pot avea întârzieri. Harta folosește versiunea fixă."
 }

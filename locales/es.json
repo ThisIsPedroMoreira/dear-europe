@@ -152,5 +152,10 @@
   "qCommitment": "Comprueba el ID del proyecto y el importe A de esta referencia presupuestaria. No sumes las filas.",
   "qAudit": "Usa las columnas b y c del cuadro 1 en la página 9. Comprueba las notas al pie.",
   "qNotice": "Busca el valor total adjudicado en el anuncio, sin IVA. Comprueba la moneda.",
-  "qFund": "Compara las filas con las operaciones distintas de este país y fondo."
+  "qFund": "Compara las filas con las operaciones distintas de este país y fondo.",
+  "latest": "Registros recientes",
+  "archive": "Edición fija",
+  "lastCheck": "Comprobado",
+  "delayed": "Actualización con retraso",
+  "updateInfo": "La lista se actualiza automáticamente mientras esté abierta. Las fuentes pueden tardar. El mapa utiliza la edición fija."
 }

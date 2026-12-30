@@ -152,5 +152,10 @@
   "qCommitment": "Kontrollige projekti ID-d ja selle eelarveviite summat A. Ärge liitke ridu.",
   "qAudit": "Kasutage leheküljel 9 tabeli 1 veerge b ja c. Lugege allmärkusi.",
   "qNotice": "Leidke teates sõlmitud lepingute koguväärtus käibemaksuta. Kontrollige valuutat.",
-  "qFund": "Võrrelge ridade ja erinevate tegevuste arvu selles riigis ja fondis."
+  "qFund": "Võrrelge ridade ja erinevate tegevuste arvu selles riigis ja fondis.",
+  "latest": "Uued kirjed",
+  "archive": "Fikseeritud versioon",
+  "lastCheck": "Kontrollitud",
+  "delayed": "Uuendus viibib",
+  "updateInfo": "Avatud loendit värskendatakse automaatselt. Allikad võivad hilineda. Kaart kasutab fikseeritud versiooni."
 }

@@ -74,6 +74,7 @@ export type Mission = {
   fields: [string, string, string];
 };
 export type Review = {
+  reference?: import("./reference").Reference;
   id: string;
   revision: string;
   country?: Country;
@@ -100,7 +101,8 @@ export type Benchmark = {
 export const published: Review[] = reviews;
 export const current = published.filter(
   (r) =>
-    r.revision === revision && !published.some((s) => s.supersedes === r.id),
+    (!!r.reference || r.revision === revision) &&
+    !published.some((s) => s.supersedes === r.id),
 );
 export const benchmarks: Benchmark[] = scores;
 export const reviewed = new Set(current.map((r) => r.evidence[0].mission));
@@ -109,6 +111,7 @@ export function coverage(cc?: Country) {
     current
       .filter(
         (r) =>
+          !r.reference &&
           (!cc || cc === r.country) &&
           /^(grant|output|commitment)-/.test(r.evidence[0].mission),
       )
@@ -128,7 +131,7 @@ export const totals = Object.values(countries).reduce(
 export const cordis = (id: string) =>
   "https://cordis.europa.eu/project/id/" + id;
 export const paper = (p: Project) => "https://doi.org/" + p.doi;
-export const deliverable = (p: Project) =>
+export const deliverable = (p: Pick<Project, "doc">) =>
   "https://ec.europa.eu/research/participants/documents/downloadPublic?documentIds=" +
   p.doc +
   "&appId=PPGMS";

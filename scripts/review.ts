@@ -3,6 +3,7 @@ import { readFileSync, mkdirSync, writeFileSync, existsSync } from "node:fs";
 import { randomUUID } from "node:crypto";
 import { inspect, lookup } from "../lib/mission";
 import { revision, published, type Result } from "../lib/core";
+import { referenceSchema, type Reference } from "../lib/reference";
 import { stage, validateReview } from "../lib/review";
 const [action, ...paths] = process.argv.slice(2);
 const pathPattern = /^inbox\/\d{4}-\d{2}-\d{2}\/[a-f0-9]{64}\.json$/;
@@ -53,10 +54,16 @@ async function main() {
   if (action !== "prepare" || existsSync(draft))
     throw Error("Use prepare with no existing private/review.json");
   const evidence: Result[] = [];
+  let reference: Reference | undefined;
   for (const path of new Set(paths)) {
     const item = await get(path, { access: "private", useCache: false });
     if (item?.statusCode !== 200) throw Error("Unable to read item");
-    const checked = inspect((await new Response(item.stream).json()).evidence);
+    const received = await new Response(item.stream).json();
+    const ref = referenceSchema.optional().parse(received.reference);
+    const checked = inspect(received.evidence, ref);
+    if (evidence.length && evidence[0].revision !== received.evidence.revision)
+      throw Error("Different revisions");
+    reference = ref;
     if (!checked.value)
       throw Error(
         "Invalid or stale submission. Review against its original release.",
@@ -64,7 +71,7 @@ async function main() {
     evidence.push(checked.value);
     console.log(checked.status, path);
   }
-  const mission = lookup(evidence[0].mission)!.mission;
+  const mission = lookup(evidence[0].mission, reference)!.mission;
   if (evidence.some((v) => v.mission !== mission.id))
     throw Error("Different missions");
   const out = {
@@ -76,7 +83,8 @@ async function main() {
     review: {
       id: randomUUID(),
       date: new Date().toISOString().slice(0, 10),
-      revision,
+      reference,
+      revision: mission.revision,
       country: mission.country,
       reviewer: "",
       verdict: "unresolved",

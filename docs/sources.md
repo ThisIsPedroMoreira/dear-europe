@@ -6,13 +6,19 @@ See the [machine-readable catalog](../public/data/catalog.json) for the precise 
 
 The [EU data portal record](https://data.europa.eu/data/datasets/cordis-eu-research-projects-under-horizon-europe-2021-2027?locale=en) supplies the three CORDIS CSV archives. The launch archive date is 27 November 2026. This is a ZIP member date, distinct from our retrieval date.
 
-Read project, organization, publication and deliverable CSVs with semicolon delimiters and quoted fields. Require one coordinator row per project ID. Normalize EL to GR for the map. Retain all signed, closed and terminated projects where the coordinator country is one of the EU-27. The snapshot contains 24,628 global project rows and 21,236 in scope. This is a project cohort, not a population-wide measure of public spending.
+Read the four CORDIS files using the exact quoted field separator and LF record boundaries. Require a consistent field count and numeric project IDs. Some text contains unescaped quotation marks. A generic CSV reader can shift a project ID into a different column. Preserve the interior quotation marks as published. Require one coordinator row per project ID. Normalize EL to GR for the map. Retain all signed, closed and terminated projects where the coordinator country is one of the EU-27. The snapshot contains 24,628 global project rows and 21,236 in scope. This is a project cohort, not a population-wide measure of public spending.
 
 - `id`, acronym, title, status and start/end dates follow project.csv. A terminated project may still show its original scheduled end.
 - `amount` uses ecMaxContribution. The country summary includes all statuses. A ceiling on a terminated project must not be interpreted as a continuing obligation.
 - `cost` uses totalCost. Where the feed supplies zero, the site reports unavailable and computes no difference. Confirm the current fact sheet independently.
 - `orgId` is the published participant identifier. Only public bodies, research organisations and higher education coordinator names are retained (PUB, REC, HES). The explorer is an index of coordinating beneficiaries. It is not a registry of every consortium member. No address, tax ID, personal contact or geolocation field is retained.
 - `participants` counts organization rows. `docs` and `papers` count associated dataset rows, without a claim about quality or uniqueness. One deterministically selected Commission document identifier and one DOI, where available, link to original resources. Reuse of underlying documents may require permission.
+
+## Independent comparison
+
+The [cross-check](../pipeline/crosscheck.py) reads [CORDIS project JSON](https://cordis.europa.eu/data/cordis-HORIZONprojects-json.zip) independently of the CSVs. The 30 December 2026 verification used SHA-256 `50418d83661f8a7eb711977b82aa6d33e24e1cb530d28d8af03ecfcd78f769a8`. All 24,628 IDs were examined. The same 21,236 in-scope projects agreed on coordinator country, coordinator ID, published institutional name where retained, status, acronym, title, total cost and maximum contribution. The two exports come from the same institution. Agreement does not verify actual spending or completion.
+
+The first CSV import misread internal quotation marks in some long text fields. Revision `a881f6afe189` restores 28 deliverable and 24 publication rows in scope and corrects quotation marks. Project counts, country totals and contribution amounts are unchanged. The fixed release now has 58,872 deliverable rows and 92,557 publication rows. A total of 10,670 projects have an eligible first document. The set has 35,411 fixed assignments.
 
 ## Financial Transparency System
 

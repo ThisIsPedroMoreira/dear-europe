@@ -152,5 +152,10 @@
   "qCommitment": "Vérifiez l’identifiant du projet et le montant A de cette référence budgétaire. Ne cumulez pas les lignes.",
   "qAudit": "Utilisez les colonnes b et c du tableau 1, page 9. Vérifiez les notes de bas de page.",
   "qNotice": "Relevez le montant total attribué dans l’avis, hors TVA. Vérifiez la devise.",
-  "qFund": "Comparez le nombre de lignes et celui des opérations distinctes pour ce pays et ce fonds."
+  "qFund": "Comparez le nombre de lignes et celui des opérations distinctes pour ce pays et ce fonds.",
+  "latest": "Derniers documents",
+  "archive": "Version fixe",
+  "lastCheck": "Vérifié",
+  "delayed": "Mise à jour en retard",
+  "updateInfo": "La liste s’actualise automatiquement tant qu’elle reste ouverte. Les sources peuvent avoir du retard. La carte utilise la version fixe."
 }

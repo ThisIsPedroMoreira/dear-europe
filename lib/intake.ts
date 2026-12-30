@@ -1,6 +1,7 @@
 import { createHash, randomUUID } from "node:crypto";
 import { list, put } from "@vercel/blob";
-import { fingerprint, inspect } from "./mission";
+import { fingerprint } from "./mission";
+import { inspectSubmission } from "./updates";
 
 const dailyLimit = 15;
 const attempts = new Map<string, number>();
@@ -63,7 +64,7 @@ const problem = (status: number, error: string): Reply => ({
   body: { error },
 });
 export async function collect(input: unknown): Promise<Reply> {
-  const checked = inspect(input);
+  const checked = await inspectSubmission(input);
   if (!checked.value) return problem(400, checked.error);
   if (!process.env.BLOB_READ_WRITE_TOKEN || process.env.INTAKE_PAUSED === "1")
     return problem(503, "paused");
@@ -90,6 +91,7 @@ export async function collect(input: unknown): Promise<Reply> {
       receipt,
       check: checked.status,
       evidence: checked.value,
+      reference: checked.reference,
     };
     await put(pathname, JSON.stringify(record), {
       access: "private",

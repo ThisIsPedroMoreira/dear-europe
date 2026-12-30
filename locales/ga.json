@@ -152,5 +152,10 @@
   "qCommitment": "Seiceáil aitheantas an tionscadail agus méid A don tagairt bhuiséadach seo. Ná suimigh na sraitheanna.",
   "qAudit": "Úsáid colúin b agus c de thábla 1 ar leathanach 9. Léigh na fonótaí.",
   "qNotice": "Aimsigh luach iomlán na gconarthaí san fhógra gan CBL. Seiceáil an t-airgeadra.",
-  "qFund": "Cuir líon na sraitheanna i gcomparáid le líon na n-oibríochtaí ar leith don tír agus don chiste seo."
+  "qFund": "Cuir líon na sraitheanna i gcomparáid le líon na n-oibríochtaí ar leith don tír agus don chiste seo.",
+  "latest": "Taifid nua",
+  "archive": "Eagrán seasta",
+  "lastCheck": "Seiceáilte",
+  "delayed": "Moill ar nuashonrú",
+  "updateInfo": "Athnuaitear an liosta go huathoibríoch agus é ar oscailt. D’fhéadfadh moill a bheith ar na foinsí. Úsáideann an léarscáil an t-eagrán seasta."
 }

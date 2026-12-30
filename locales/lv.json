@@ -152,5 +152,10 @@
   "qCommitment": "Pārbaudiet projekta ID un summu A šai budžeta atsaucei. Nesummējiet rindas.",
   "qAudit": "Izmantojiet 1. tabulas b un c sleju 9. lappusē. Izlasiet zemsvītras piezīmes.",
   "qNotice": "Atrodiet paziņojumā piešķirto līgumu kopējo vērtību bez PVN. Pārbaudiet valūtu.",
-  "qFund": "Salīdziniet rindu skaitu ar atsevišķu darbību skaitu šajā valstī un fondā."
+  "qFund": "Salīdziniet rindu skaitu ar atsevišķu darbību skaitu šajā valstī un fondā.",
+  "latest": "Jaunākie ieraksti",
+  "archive": "Fiksēts izdevums",
+  "lastCheck": "Pārbaudīts",
+  "delayed": "Atjauninājums kavējas",
+  "updateInfo": "Atvērtais saraksts tiek automātiski atjaunināts. Avoti var kavēties. Karte izmanto fiksēto izdevumu."
 }

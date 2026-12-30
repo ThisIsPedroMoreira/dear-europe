@@ -2,6 +2,7 @@ import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/
 import { makeServer } from "@/lib/mcp";
 import { permit, readJSON } from "@/lib/intake";
 export const runtime = "nodejs";
+export const maxDuration = 120;
 export async function POST(req: Request) {
   const status = permit(req);
   if (status) return Response.json({ error: "request refused" }, { status });

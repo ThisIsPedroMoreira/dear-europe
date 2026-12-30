@@ -18,6 +18,7 @@ import {
   type Mission,
   type Result,
 } from "./core";
+import { recordID, type Reference } from "./reference";
 import { evidence } from "./schema";
 
 type Task = {
@@ -36,11 +37,18 @@ export const campaignIds = (kind: Kind): string[] => {
     .filter((p) => kind === "grant" || (kind === "output" ? p.doc : p.fts))
     .map((p) => kind + "-" + p.id);
 };
-export function lookup(id: string): Task | undefined {
+export function lookup(id: string, reference?: Reference): Task | undefined {
+  const identity = reference ? recordID(reference) : undefined;
+  if (identity && id !== identity.id) return;
   const [prefix, num, idx] = id.split("-");
   const kind = prefix === "eca" ? "audit" : (prefix as Kind);
   if (!kinds.includes(kind)) return;
-  const base = { id, kind, revision, more: [] as string[] };
+  const base = {
+    id,
+    kind,
+    revision: identity?.revision ?? revision,
+    more: [] as string[],
+  };
   if (kind === "audit") {
     const a = catalog.audits.find((v) => v.id === id);
     if (!a) return;
@@ -66,7 +74,15 @@ export function lookup(id: string): Task | undefined {
     };
   }
   if (kind === "notice") {
-    const n = catalog.procurement.find((v) => "notice-" + v.id === id);
+    const n =
+      reference?.kind === "notice"
+        ? {
+            id: reference.ref,
+            country: reference.country,
+            amount: reference.amount,
+            category: "TED · " + reference.day,
+          }
+        : catalog.procurement.find((v) => "notice-" + v.id === id);
     if (!n) return;
     return {
       mission: {
@@ -76,7 +92,11 @@ export function lookup(id: string): Task | undefined {
         title: n.category,
         source: ted(n.id),
         locator:
-          "TED result " + n.id + " of 27 November 2026, section 6 (results)",
+          "TED result " +
+          n.id +
+          " of " +
+          (reference?.day || "27 November 2026") +
+          ", section 6 (results)",
         question:
           "Find the overall value of all contracts awarded in this notice, excluding VAT. Verify EUR. Do not substitute an individual lot, a framework ceiling or an estimate. A procurement notice is not evidence of EU financing or payment.",
         fields: ["total notice result value in " + money, empty, empty],
@@ -85,8 +105,16 @@ export function lookup(id: string): Task | undefined {
     };
   }
   if (kind === "fund") {
-    const f = catalog.cohesion[Number(idx)];
-    if (!f || id !== "fund-" + f.country + "-" + idx) return;
+    const f =
+      reference?.kind === "fund"
+        ? {
+            country: reference.country,
+            fund: reference.ref,
+            rows: reference.rows,
+            operations: reference.operations,
+          }
+        : catalog.cohesion[Number(idx)];
+    if (!f || (!reference && id !== "fund-" + f.country + "-" + idx)) return;
     const name = region(f.country, "en");
     return {
       mission: {
@@ -107,8 +135,29 @@ export function lookup(id: string): Task | undefined {
       key: [f.rows, f.operations, f.rows - f.operations],
     };
   }
-  if (id !== kind + "-" + num) return;
-  const p = projects().get(num);
+  if (!reference && id !== kind + "-" + num) return;
+  const known = projects().get(num);
+  const p:
+    | Pick<
+        import("./core").Project,
+        "name" | "country" | "title" | "amount" | "cost" | "doc" | "fts"
+      >
+    | undefined = !reference
+    ? known
+    : reference.kind === "grant"
+      ? reference
+      : {
+          name: known?.name || "CORDIS " + num,
+          title: known?.title || "Horizon Europe",
+          country: reference.country,
+          amount: 0,
+          cost: 0,
+          doc: reference.kind === "output" ? reference.doc : undefined,
+          fts:
+            reference.kind === "commitment"
+              ? [[reference.budget, reference.amount]]
+              : undefined,
+        };
   if (!p) return;
   const shared = {
     ...base,
@@ -151,14 +200,18 @@ export function lookup(id: string): Task | undefined {
   }
   if (kind === "commitment" && p.fts) {
     const [ref, cents] = p.fts[0];
+    const year = reference?.kind === "commitment" ? reference.year : 2025;
     return {
       mission: {
         ...shared,
-        source: sources.ftsdata.url,
+        source: sources.ftsdata.url.replace("2025_", year + "_"),
         more: [ftsHelp, cordis(num)],
-        locator: shared.locator + ", FTS 2025 Reference (Budget) " + ref,
+        locator:
+          shared.locator + ", FTS " + year + " Reference (Budget) " + ref,
         question:
-          "Check this specific Reference (Budget) in the 2025 FTS CSV. Confirm Project ID and the commitment contracted amount (EUR) (A). Read one value for this reference even when repeated across participants. Compare IDs with the CORDIS sheet. Do not infer a payment or equate the commitment to the whole grant.",
+          "Check this specific Reference (Budget) in the " +
+          year +
+          " FTS CSV. Confirm Project ID and the commitment contracted amount (EUR) (A). Read one value for this reference even when repeated across participants. Compare IDs with the CORDIS sheet. Do not infer a payment or equate the commitment to the whole grant.",
         fields: [
           "FTS Project ID as integer",
           "commitment A in " + money,
@@ -201,12 +254,13 @@ export function select(q: URLSearchParams) {
     q.get("recheck") === "true",
   );
 }
-export function inspect(value: unknown) {
+export function inspect(value: unknown, reference?: Reference) {
   const parsed = evidence.safeParse(value);
   if (!parsed.success) return { error: "format" } as const;
   const v = parsed.data;
-  if (v.revision !== revision) return { error: "revision" } as const;
-  const t = lookup(v.mission);
+  if (v.revision !== (reference ? recordID(reference).revision : revision))
+    return { error: "revision" } as const;
+  const t = lookup(v.mission, reference);
   if (!t || v.source !== t.mission.source) return { error: "source" } as const;
   const nums = [v.first, v.second, v.answer];
   if (v.outcome !== "observed") {

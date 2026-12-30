@@ -1,5 +1,5 @@
 {
-  "revision": "48fb607b5167",
+  "revision": "a881f6afe189",
   "countries": {
     "AT": {
       "projects": 805,
@@ -138,7 +138,7 @@
       "projects": 1886,
       "amount": 525020652042,
       "closed": 107,
-      "withOutputs": 1102,
+      "withOutputs": 1103,
       "linked": 304
     },
     "PL": {
@@ -202,17 +202,29 @@
     "deliverables": {
       "url": "https://cordis.europa.eu/data/cordis-HORIZONprojectDeliverables-csv.zip",
       "sha256": "c2f702b49ad26f296c42b8f225ac01d0b20ece8ec71172293d388883ea9355a4",
-      "retrieved": "2026-12-30"
+      "retrieved": "2026-12-30",
+      "validators": {
+        "etag": null,
+        "lastModified": "Fri, 04 Dec 2026 14:35:31 GMT",
+        "size": 5039925
+      },
+      "rows": 63881
     },
     "publications": {
       "url": "https://cordis.europa.eu/data/cordis-HORIZONprojectPublications-csv.zip",
       "sha256": "bd8d36d9d0df38f4fb32daa11465707bc1aa216eff5b2263a1f670c96b913c15",
-      "retrieved": "2026-12-30"
+      "retrieved": "2026-12-30",
+      "rows": 98895
     },
     "ftsdata": {
       "url": "https://ec.europa.eu/budget/financial-transparency-system/download/2025_FTS_dataset_en.csv",
       "sha256": "744489b877f16d218a57cfded3b5e0e994d4c2d16ceb6a0b5f5112abaf56ec20",
       "retrieved": "2026-12-30",
+      "validators": {
+        "etag": "W/\"4dfe472-662e909685b40\"",
+        "lastModified": "Fri, 18 Dec 2026 14:08:05 GMT",
+        "size": 81781874
+      },
       "matchedReferences": 6099,
       "matchedProjects": 3352
     },
@@ -223,7 +235,7 @@
     },
     "ted": {
       "url": "https://api.ted.europa.eu/v3/notices/search",
-      "sha256": "906abc8e25c4e6247e10b6fcc7258f832df69735d630c52612b298ac3aacaa6e",
+      "sha256": "b387077d5970fca37a863ea52501e1377ac753e0c5a58346d8c3a66b79786fb6",
       "retrieved": "2026-12-30",
       "post": {
         "query": "publication-date = 20261127 AND form-type = result",
@@ -243,7 +255,12 @@
     "kohesio": {
       "url": "https://cohesiondata.ec.europa.eu/resource/557j-pmg8.json?%24query=select+country%2Cfund_code%2Ccount%28%2A%29+as+records%2Ccount%28distinct+operation_unique_identifier%29+as+operations+where+country+in+%28%27Austria%27%2C%27Belgium%27%2C%27Bulgaria%27%2C%27Croatia%27%2C%27Cyprus%27%2C%27Czechia%27%2C%27Denmark%27%2C%27Estonia%27%2C%27Finland%27%2C%27France%27%2C%27Germany%27%2C%27Greece%27%2C%27Hungary%27%2C%27Ireland%27%2C%27Italy%27%2C%27Latvia%27%2C%27Lithuania%27%2C%27Luxembourg%27%2C%27Malta%27%2C%27Netherlands%27%2C%27Poland%27%2C%27Portugal%27%2C%27Romania%27%2C%27Slovakia%27%2C%27Slovenia%27%2C%27Spain%27%2C%27Sweden%27%29+group+by+country%2Cfund_code+order+by+country%2Cfund_code+limit+500",
       "sha256": "f0108a127a29057f000801611375c5ef5bd91b8a5ca0f390a842de142d09dd43",
-      "retrieved": "2026-12-30"
+      "retrieved": "2026-12-30",
+      "validators": {
+        "etag": "\"YnJhdm8uMjIzNDZfM181MGNKYVBXR0owVTE1Z2s2WVd4d1pJT2NXYU5FYw---gzijJpE8KMswEkZ2m_Z1Fh3c32ftU3--gzip--gzip\"",
+        "lastModified": "Mon, 09 Dec 2024 16:18:57 GMT",
+        "size": 7942
+      }
     }
   },
   "audits": [

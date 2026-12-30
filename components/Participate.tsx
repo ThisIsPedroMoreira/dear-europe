@@ -11,9 +11,28 @@ import {
 } from "@/lib/core";
 import { CopyText, Outside, type Child } from "./Shared";
 
-export function Guide({ t, show }: Child) {
+export function Guide({ t, lang, show }: Child) {
   return (
     <>
+      <video
+        className="film"
+        aria-label={t.how}
+        controls
+        playsInline
+        autoPlay
+        muted
+        preload="metadata"
+        poster="/film-poster.jpg"
+        src="/how-it-works.mp4"
+      >
+        <track
+          kind="captions"
+          src={"/captions/" + lang + ".vtt"}
+          srcLang={lang}
+          label={lang.toUpperCase()}
+          default={lang !== "en"}
+        />
+      </video>
       <ol className="steps">
         {[t.guide1, t.guide2, t.guide3].map((x) => (
           <li key={x}>{x}</li>
@@ -108,6 +127,7 @@ type Input = Child & {
   kind?: Kind;
   cc?: Country;
   recheck?: boolean;
+  featured?: string;
 };
 export function MissionPanel({
   t,
@@ -116,6 +136,7 @@ export function MissionPanel({
   kind = "grant",
   cc,
   recheck,
+  featured,
   show,
 }: Input) {
   const [m, setMission] = useState<Mission>(),
@@ -125,6 +146,10 @@ export function MissionPanel({
     const q = new URLSearchParams({ lang, kind });
     if (cc) q.set("country", cc);
     if (id) q.set("id", id);
+    if (featured) {
+      q.set("latest", "true");
+      if (reload === 0) q.set("id", featured);
+    }
     if (recheck) q.set("recheck", "true");
     const controller = new AbortController();
     setMission(undefined);
@@ -141,7 +166,7 @@ export function MissionPanel({
         if (!controller.signal.aborted) setError(true);
       });
     return () => controller.abort();
-  }, [id, kind, cc, lang, reload, recheck]);
+  }, [id, kind, cc, lang, reload, recheck, featured]);
   if (!m)
     return error ? (
       <button className="choice" onClick={() => setReload(reload + 1)}>

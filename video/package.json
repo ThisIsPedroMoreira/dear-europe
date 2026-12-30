@@ -1,0 +1,12 @@
+{
+  "name": "dear-europe-film",
+  "private": true,
+  "scripts": {
+    "check": "hyperframes check",
+    "render": "hyperframes render --output ../public/how-it-works.mp4 --fps 30 --workers 4"
+  },
+  "devDependencies": {
+    "gsap": "3.13.0",
+    "hyperframes": "0.10.82"
+  }
+}

@@ -1,4 +1,6 @@
 lib/map.json
+lib/seed.json
+video/
 public/data
 locales
 package-lock.json

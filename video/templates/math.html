@@ -1,0 +1,40 @@
+<template>
+<style>
+#math {position:absolute;inset:0;background:#fcfcfa;color:#121318;overflow:hidden}
+#ma-step {position:absolute;left:205px;top:147px;color:#1744f5;font:560 35px/1 Inter;letter-spacing:-1px}
+#ma-title{position:absolute;left:198px;top:244px;font:620 100px/1.1 Inter;letter-spacing:-6px}
+#ma-bars{position:absolute;top:414px;left:205px;width:900px}
+#ma-bars p{font:490 38px/1.22 Inter;letter-spacing:-1.3px;display:flex;justify-content:space-between;margin:0 0 14px}
+#ma-bars i{display:block;width:100%;height:34px;background:#1744f5;transform-origin:left center;border-radius:4px;margin-bottom:50px}
+#ma-bars b{font-weight:620}
+#ma-bars #ma-before{width:calc(100% * __ratio__);background:#8aa7ff}
+#ma-sum{position:absolute;top:437px;left:1190px;color:#1744f5;font:620 178px/1 Inter;letter-spacing:-12px}
+#ma-change{position:absolute;left:1202px;top:643px;font:475 38px/1.2 Inter;letter-spacing:-1.2px}
+#ma-equation{position:absolute;left:203px;top:765px;font:500 46px/1.2 Inter;letter-spacing:-1.7px;color:#3b4050}
+#ma-wipe{position:absolute;inset:0;background:#1744f5}
+</style>
+<div id="math" data-composition-id="math" data-width="1920" data-height="1080">
+ <div id="ma-step">02 &nbsp; / &nbsp; Check the source</div>
+ <div id="ma-title">__project__</div>
+ <div id="ma-bars">
+  <p id="ma-2020"><span>2020 estimate</span><b>€__base__M</b></p>
+  <i id="ma-before"></i>
+  <p id="ma-2025"><span>Revised estimate</span><b>€__revised__M</b></p>
+  <i id="ma-after"></i>
+ </div>
+ <div id="ma-sum">+__change__%</div>
+ <div id="ma-change">Change in estimate</div>
+ <div id="ma-equation">(__revised__ ÷ __base__ − 1) × 100 ≈ __change__%</div>
+ <div id="ma-wipe" data-layout-allow-overflow data-layout-allow-overlap></div>
+</div>
+<script>
+ const tl=gsap.timeline({paused:true});
+ tl.fromTo("#ma-title",{opacity:0,y:30},{opacity:1,y:0,duration:.49,ease:"power2.out"},.01)
+ .fromTo(["#ma-2020","#ma-2025"],{opacity:0},{opacity:1,duration:.4,stagger:.9},.36)
+ .fromTo(["#ma-before","#ma-after"],{scaleX:0},{scaleX:1,duration:1,ease:"power3.out",stagger:.9},.55)
+ .fromTo("#ma-equation",{opacity:0,y:14},{opacity:1,y:0,duration:.48},2.52)
+ .fromTo(["#ma-sum","#ma-change"],{opacity:0,y:46},{opacity:1,y:0,duration:.73,stagger:.16,ease:"power3.out"},3.4)
+ .fromTo("#ma-wipe",{y:1080},{y:0,duration:.54,ease:"power3.inOut"},7.44);
+ window.__timelines.math=tl;
+</script>
+</template>

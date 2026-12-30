@@ -1,10 +1,12 @@
 import { z } from "zod";
+import { referenceSchema } from "./reference";
 import { evidence } from "./schema";
 import { codes, revision, type Review } from "./core";
 import { inspect, lookup } from "./mission";
 const ref = z.string().regex(/^[a-z0-9-]{5,70}$/);
 const reviewer = z.string().regex(/^[a-zA-Z0-9_-]{2,39}$/);
 const schema = z.strictObject({
+  reference: referenceSchema.optional(),
   id: ref,
   revision: z.string(),
   country: z.enum(codes).optional(),
@@ -38,12 +40,15 @@ export function validateReview(value: unknown, earlier: Review[]) {
     throw Error("Already reviewed. Cite the superseded record.");
   if (r.evidence.some((x) => x.revision !== r.revision || x.mission !== m))
     throw Error("Mixed assignments");
-  if (r.revision !== revision) return r;
-  const task = lookup(m);
+  if (r.revision !== revision && !r.reference) {
+    if (/-v[a-f0-9]{12}$/.test(m)) throw Error("Missing feed reference");
+    return r;
+  }
+  const task = lookup(m, r.reference);
   if (!task || task.mission.country !== r.country)
     throw Error("Unknown mission or incorrect country");
   for (const e of r.evidence) {
-    const check = inspect(e);
+    const check = inspect(e, r.reference);
     if (!check.status) throw Error("Invalid evidence");
     if (
       r.verdict === "reproduced" &&
@@ -67,7 +72,8 @@ export function stage(value: unknown, earlier: Review[]) {
     })
     .parse(value);
   const r = validateReview(draft.review, earlier);
-  if (r.revision !== revision) throw Error("Not the current revision");
+  if (!r.reference && r.revision !== revision)
+    throw Error("Not the current revision");
   if (r.verdict === "reproduced" && !draft.independentlyReproduced)
     throw Error("Requires independent human reproduction");
   return r;

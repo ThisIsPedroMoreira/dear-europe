@@ -152,5 +152,10 @@
   "qCommitment": "Prüfen Sie die Projekt-ID und Betrag A für diese Haushaltsreferenz. Addieren Sie die Zeilen nicht.",
   "qAudit": "Nutzen Sie Spalten b und c der Tabelle 1 auf Seite 9. Beachten Sie die Fußnoten.",
   "qNotice": "Ermitteln Sie den gesamten vergebenen Auftragswert ohne MwSt. Prüfen Sie die Währung.",
-  "qFund": "Vergleichen Sie die Zeilenzahl mit der Zahl verschiedener Vorhaben für dieses Land und diesen Fonds."
+  "qFund": "Vergleichen Sie die Zeilenzahl mit der Zahl verschiedener Vorhaben für dieses Land und diesen Fonds.",
+  "latest": "Neue Einträge",
+  "archive": "Fester Datenstand",
+  "lastCheck": "Geprüft",
+  "delayed": "Aktualisierung verzögert",
+  "updateInfo": "Die geöffnete Liste wird automatisch aktualisiert. Quellen können sich verspäten. Die Karte nutzt den festen Datenstand."
 }

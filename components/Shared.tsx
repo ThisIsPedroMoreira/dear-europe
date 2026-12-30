@@ -23,6 +23,7 @@ export type Panel =
       cc?: Country;
       id?: string;
       recheck?: boolean;
+      featured?: string;
     }
   | { type: "country"; cc: Country }
   | { type: "project"; p: Project };
@@ -123,6 +124,7 @@ export function Modal({
     <dialog
       ref={el}
       aria-label={title}
+      className={title === t.how ? "cinema" : undefined}
       onCancel={(e) => {
         e.preventDefault();
         close();

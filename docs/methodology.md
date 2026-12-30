@@ -4,7 +4,7 @@
 
 Our unit is a single question about a specific primary record at a defined release. Eligible assignments come from the [source policy](sources.md). A project, a procurement result and an audit estimate are different units.
 
-The mission service chooses uniformly within the requested question type and country among eligible assignments without a current published review. It does not reserve tasks or track participants. Independent overlap is possible. Request `recheck=true` to draw from reviewed tasks, or specify an exact mission ID. A second investigation should be conducted without reading earlier conclusions first.
+For a random assignment, the mission service chooses uniformly within the requested question type, [window](updates.md) and country among eligible assignments without a current published review. The board may also feature a particular reference within the latest source window. It does not reserve tasks or track participants. Independent overlap is possible. Request `recheck=true` to draw from reviewed tasks, or specify an exact mission ID. A second investigation should be conducted without reading earlier conclusions first.
 
 ## Questions
 

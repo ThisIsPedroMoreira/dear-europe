@@ -19,6 +19,7 @@ jobs:
       - run: python -m pip install -r pipeline/requirements.txt
       - run: npm ci
       - run: npm run data
+      - run: python pipeline/crosscheck.py --refresh
       - run: npm test
       - uses: actions/upload-artifact@v4
         with:
@@ -26,4 +27,5 @@ jobs:
           path: |
             public/data/catalog.json
             public/data/projects.json.gz
+            lib/seed.json
           retention-days: 7

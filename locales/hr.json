@@ -152,5 +152,10 @@
   "qCommitment": "Provjerite ID projekta i iznos A za ovu proračunsku oznaku. Ne zbrajajte retke.",
   "qAudit": "Upotrijebite stupce b i c iz tablice 1 na stranici 9. Provjerite bilješke.",
   "qNotice": "Pronađite ukupnu dodijeljenu vrijednost u obavijesti bez PDV-a. Provjerite valutu.",
-  "qFund": "Usporedite broj redaka s brojem različitih operacija za ovu zemlju i fond."
+  "qFund": "Usporedite broj redaka s brojem različitih operacija za ovu zemlju i fond.",
+  "latest": "Novi zapisi",
+  "archive": "Fiksno izdanje",
+  "lastCheck": "Provjereno",
+  "delayed": "Ažuriranje kasni",
+  "updateInfo": "Popis se automatski osvježava dok je otvoren. Izvori mogu kasniti. Karta koristi fiksno izdanje."
 }

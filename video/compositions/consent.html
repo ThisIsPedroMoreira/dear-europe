@@ -1,0 +1,30 @@
+<template>
+<style>
+#consent{position:absolute;inset:0;background:#1744f5;color:white;overflow:hidden}
+#cs-step{position:absolute;left:204px;top:146px;font:540 35px/1 Inter;letter-spacing:-1px}
+#cs-title{position:absolute;left:197px;top:250px;font:620 132px/1 Inter;letter-spacing:-9px}
+#cs-message{position:absolute;left:205px;top:474px;background:#fcfcfa;color:#121318;width:1508px;border-radius:42px 42px 42px 5px;padding:48px 66px;}
+#cs-by{font:550 32px/1.1 Inter;color:#1744f5;letter-spacing:-1px}
+#cs-note{font:500 52px/1.2 Inter;letter-spacing:-2px;margin:17px 0 22px}
+#cs-ask{font:620 52px/1.2 Inter;letter-spacing:-2px}
+#cs-wipe{position:absolute;inset:0;background:#fcfcfa}
+</style>
+<div id="consent" data-composition-id="consent" data-width="1920" data-height="1080">
+ <div id="cs-step">03 &nbsp; / &nbsp; Permission</div>
+ <div id="cs-title">You decide.</div>
+ <div id="cs-message">
+   <div id="cs-by">Your assistant &nbsp; · &nbsp; Example</div>
+   <div id="cs-note">The Rail Baltica estimate rose by 160%.<br>That alone cannot establish fraud.</div>
+   <div id="cs-ask">May I send the figures for human review?</div>
+ </div>
+ <div id="cs-wipe" data-layout-allow-overflow data-layout-allow-overlap></div>
+</div>
+<script>
+ const tl=gsap.timeline({paused:true});
+ tl.fromTo(["#cs-step","#cs-title"],{opacity:0,y:42},{opacity:1,y:0,duration:.62,stagger:.14,ease:"power3.out"},.05)
+ .fromTo("#cs-message",{opacity:0,y:70},{opacity:1,y:0,duration:.68,ease:"power3.out"},.62)
+ .fromTo("#cs-ask",{opacity:0,y:24},{opacity:1,y:0,duration:.42},2.36)
+ .fromTo("#cs-wipe",{x:1920},{x:0,duration:.5,ease:"power3.inOut"},5.48);
+ window.__timelines.consent=tl;
+</script>
+</template>

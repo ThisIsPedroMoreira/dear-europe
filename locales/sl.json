@@ -152,5 +152,10 @@
   "qCommitment": "Preverite ID projekta in znesek A za to proračunsko oznako. Vrstic ne seštevajte.",
   "qAudit": "Uporabite stolpca b in c v tabeli 1 na strani 9. Preverite opombe pod črto.",
   "qNotice": "Poiščite skupno vrednost oddanih naročil v obvestilu brez DDV. Preverite valuto.",
-  "qFund": "Primerjajte število vrstic in različnih operacij za to državo in sklad."
+  "qFund": "Primerjajte število vrstic in različnih operacij za to državo in sklad.",
+  "latest": "Novi zapisi",
+  "archive": "Fiksna izdaja",
+  "lastCheck": "Preverjeno",
+  "delayed": "Posodobitev zamuja",
+  "updateInfo": "Ko je seznam odprt, se samodejno osvežuje. Viri lahko zamujajo. Zemljevid uporablja fiksno izdajo."
 }

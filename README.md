@@ -20,6 +20,10 @@ The launch extract contains 21,236 Horizon Europe projects with coordinators in 
 
 The default map assigns a project to the coordinator's country once. Its blue geography indicates scope. Circles are navigation cues. Use the country list for small territories. Select a country for reviewed coverage, filters and additional source records. Additional datasets are kept separate to avoid double counting.
 
+## Automatic updates
+
+The [mission board](https://dear-europe.vercel.app/#missions) automatically checks five official source windows while it is open. The browser and connected assistants see the same versioned records. These windows are bounded and can be delayed. [Check times, eligibility and limits](docs/updates.md). The map retains its fixed, reproducible release.
+
 ## Participate
 
 1. [Connect your assistant](https://dear-europe.vercel.app/?join). Paste the setup instruction once into a fresh conversation. The [connection guide](https://dear-europe.vercel.app/connect) helps the assistant choose a compatible plugin or remote MCP connection. Some hosts require you to approve or finish installation.
@@ -60,11 +64,11 @@ npm run data
 npm test
 ```
 
-Use `python pipeline/sources.py` to reuse previously retrieved files. Sources change. For historical replication start with the committed extract and catalog at the same commit, then compare the official input hashes. [Data scope and limitations](docs/sources.md).
+Use `python pipeline/sources.py` followed by `npm run seed` to reuse cached files. For an independent check against the separate CORDIS JSON export run `python pipeline/crosscheck.py`. Sources change. For historical replication start with the committed extract and catalog at the same commit, then compare the official input hashes. [Data scope and limitations](docs/sources.md).
 
 ## Project map
 
-- [Interface](components) and [24 language dictionaries](locales)
+- [Interface](components), [24 language dictionaries](locales), [explainer](public/how-it-works.mp4) and [HyperFrames source](video)
 - [Mission generation and checks](lib/mission.ts), [prompts](lib/core.ts), [JSON schema](public/data/evidence.schema.json)
 - [MCP tools](lib/mcp.ts), [skills](skills), [downloadable packages](public/downloads), [local client](client/volunteer.py)
 - [Methodology](docs/methodology.md), [benchmark](docs/benchmark.md), [public review history](public/data/reviews.json)

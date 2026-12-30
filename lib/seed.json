@@ -1,0 +1,2048 @@
+{
+  "output": [
+    {
+      "country": "DE",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101046448",
+      "doc": "080166e50d34977e"
+    },
+    {
+      "country": "DE",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101046448",
+      "doc": "080166e50edaa3cf"
+    },
+    {
+      "country": "DE",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101046448",
+      "doc": "080166e5157e4f6e"
+    },
+    {
+      "country": "DE",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101046448",
+      "doc": "080166e5186fb8d9"
+    },
+    {
+      "country": "DE",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101046448",
+      "doc": "080166e51b53bb2a"
+    },
+    {
+      "country": "DE",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101046448",
+      "doc": "080166e51d7d6a62"
+    },
+    {
+      "country": "DE",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101046448",
+      "doc": "080166e525919591"
+    },
+    {
+      "country": "DE",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101046448",
+      "doc": "080166e51daf3652"
+    },
+    {
+      "country": "DE",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101046448",
+      "doc": "080166e525ac89c3"
+    },
+    {
+      "country": "DE",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101046448",
+      "doc": "080166e5f24a852b"
+    },
+    {
+      "country": "DE",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101046448",
+      "doc": "080166e5fcaee812"
+    },
+    {
+      "country": "NL",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101056885",
+      "doc": "080166e5329727c5"
+    },
+    {
+      "country": "NL",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101056885",
+      "doc": "080166e525df0fa8"
+    },
+    {
+      "country": "NL",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101056885",
+      "doc": "080166e52c49823f"
+    },
+    {
+      "country": "GR",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101056893",
+      "doc": "080166e536f83b3f"
+    },
+    {
+      "country": "DK",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101057100",
+      "doc": "080166e5f47b63cf"
+    },
+    {
+      "country": "DK",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101057100",
+      "doc": "080166e5f0b03d51"
+    },
+    {
+      "country": "DK",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101057100",
+      "doc": "080166e50d5c25b6"
+    },
+    {
+      "country": "DK",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101057100",
+      "doc": "080166e50d376822"
+    },
+    {
+      "country": "DK",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101057100",
+      "doc": "080166e523634f8c"
+    },
+    {
+      "country": "DK",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101057100",
+      "doc": "080166e50d387002"
+    },
+    {
+      "country": "DK",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101057100",
+      "doc": "080166e50d387383"
+    },
+    {
+      "country": "DK",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101057100",
+      "doc": "080166e50d5bdebe"
+    },
+    {
+      "country": "DK",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101057100",
+      "doc": "080166e51db662ba"
+    },
+    {
+      "country": "DK",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101057100",
+      "doc": "080166e52363496e"
+    },
+    {
+      "country": "DK",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101057100",
+      "doc": "080166e523c9e85a"
+    },
+    {
+      "country": "DK",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101057100",
+      "doc": "080166e52f688cf8"
+    },
+    {
+      "country": "DK",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101057100",
+      "doc": "080166e52eb82454"
+    },
+    {
+      "country": "DK",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101057100",
+      "doc": "080166e52f68657d"
+    },
+    {
+      "country": "DK",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101057100",
+      "doc": "080166e52e3e7866"
+    },
+    {
+      "country": "DK",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101057100",
+      "doc": "080166e52e3e2356"
+    },
+    {
+      "country": "DK",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101057100",
+      "doc": "080166e52f68a0e6"
+    },
+    {
+      "country": "DK",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101057100",
+      "doc": "080166e52e68f25a"
+    },
+    {
+      "country": "DK",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101057100",
+      "doc": "080166e52fbde607"
+    },
+    {
+      "country": "DE",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101057429",
+      "doc": "080166e52b4f46f7"
+    },
+    {
+      "country": "DE",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101057429",
+      "doc": "080166e52e2113ed"
+    },
+    {
+      "country": "DE",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101057429",
+      "doc": "080166e525766d6c"
+    },
+    {
+      "country": "DE",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101057429",
+      "doc": "080166e522b210e2"
+    },
+    {
+      "country": "DE",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101057429",
+      "doc": "080166e52b4f389d"
+    },
+    {
+      "country": "ES",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101058583",
+      "doc": "080166e52e1a7ca1"
+    },
+    {
+      "country": "ES",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101058583",
+      "doc": "080166e53282bdbd"
+    },
+    {
+      "country": "ES",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101058583",
+      "doc": "080166e52e47e1d5"
+    },
+    {
+      "country": "ES",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101058583",
+      "doc": "080166e5329ac30c"
+    },
+    {
+      "country": "ES",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101058583",
+      "doc": "080166e52b10b047"
+    },
+    {
+      "country": "ES",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101058583",
+      "doc": "080166e53282afac"
+    },
+    {
+      "country": "ES",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101058583",
+      "doc": "080166e52e1a6bec"
+    },
+    {
+      "country": "ES",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101058583",
+      "doc": "080166e52e1348c1"
+    },
+    {
+      "country": "ES",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101058583",
+      "doc": "080166e529e6113d"
+    },
+    {
+      "country": "ES",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101058583",
+      "doc": "080166e5313f2f24"
+    },
+    {
+      "country": "ES",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101058583",
+      "doc": "080166e529ddde77"
+    },
+    {
+      "country": "DE",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101061241",
+      "doc": "080166e536ef6eed"
+    },
+    {
+      "country": "DE",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101065387",
+      "doc": "080166e5370d3164"
+    },
+    {
+      "country": "NL",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101069515",
+      "doc": "080166e50856e7a6"
+    },
+    {
+      "country": "NL",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101069515",
+      "doc": "080166e50290ddcb"
+    },
+    {
+      "country": "NL",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101069515",
+      "doc": "080166e50649fc3a"
+    },
+    {
+      "country": "NL",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101069515",
+      "doc": "080166e50290e17a"
+    },
+    {
+      "country": "NL",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101069515",
+      "doc": "080166e505328f3a"
+    },
+    {
+      "country": "NL",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101069515",
+      "doc": "080166e50290e6d1"
+    },
+    {
+      "country": "NL",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101069515",
+      "doc": "080166e5064a4930"
+    },
+    {
+      "country": "NL",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101069515",
+      "doc": "080166e50a2ca39c"
+    },
+    {
+      "country": "NL",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101069515",
+      "doc": "080166e50eb13633"
+    },
+    {
+      "country": "NL",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101069515",
+      "doc": "080166e50ea6310b"
+    },
+    {
+      "country": "NL",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101069515",
+      "doc": "080166e50ea5f826"
+    },
+    {
+      "country": "NL",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101069515",
+      "doc": "080166e50eb20c3f"
+    },
+    {
+      "country": "NL",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101069515",
+      "doc": "080166e50eb23944"
+    },
+    {
+      "country": "NL",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101069515",
+      "doc": "080166e5169257a8"
+    },
+    {
+      "country": "NL",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101069515",
+      "doc": "080166e5272d2f36"
+    },
+    {
+      "country": "NL",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101069515",
+      "doc": "080166e50ea59d45"
+    },
+    {
+      "country": "NL",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101069515",
+      "doc": "080166e518f8736e"
+    },
+    {
+      "country": "NL",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101069515",
+      "doc": "080166e51c126df2"
+    },
+    {
+      "country": "NL",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101069515",
+      "doc": "080166e516d51350"
+    },
+    {
+      "country": "NL",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101069515",
+      "doc": "080166e528a0bd56"
+    },
+    {
+      "country": "NL",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101069515",
+      "doc": "080166e5272d2d4c"
+    },
+    {
+      "country": "SE",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101069576",
+      "doc": "080166e5283e5bb0"
+    },
+    {
+      "country": "SE",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101069576",
+      "doc": "080166e52859dbbd"
+    },
+    {
+      "country": "AT",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101069828",
+      "doc": "080166e535ddd91e"
+    },
+    {
+      "country": "AT",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101069828",
+      "doc": "080166e535675d68"
+    },
+    {
+      "country": "AT",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101069828",
+      "doc": "080166e5356782b5"
+    },
+    {
+      "country": "AT",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101069828",
+      "doc": "080166e52ea7ea63"
+    },
+    {
+      "country": "AT",
+      "day": "2026-11-26",
+      "kind": "output",
+      "ref": "101069828",
+      "doc": "080166e53568ff25"
+    }
+  ],
+  "commitment": [
+    {
+      "country": "AT",
+      "day": "2026-12-09",
+      "kind": "commitment",
+      "ref": "101207625",
+      "budget": "4500090893.00020",
+      "amount": 9079380,
+      "year": 2025
+    },
+    {
+      "country": "PL",
+      "day": "2026-12-09",
+      "kind": "commitment",
+      "ref": "101219250",
+      "budget": "4500147399.00020",
+      "amount": 129889700,
+      "year": 2025
+    },
+    {
+      "country": "DE",
+      "day": "2026-12-09",
+      "kind": "commitment",
+      "ref": "101220362",
+      "budget": "4500127780.00020",
+      "amount": 100000000,
+      "year": 2025
+    },
+    {
+      "country": "AT",
+      "day": "2026-12-09",
+      "kind": "commitment",
+      "ref": "101227512",
+      "budget": "4500110860.00020",
+      "amount": 413512970,
+      "year": 2025
+    },
+    {
+      "country": "ES",
+      "day": "2026-12-09",
+      "kind": "commitment",
+      "ref": "101248533",
+      "budget": "4500120324.00020",
+      "amount": 12000000,
+      "year": 2025
+    },
+    {
+      "country": "ES",
+      "day": "2026-09-23",
+      "kind": "commitment",
+      "ref": "101236376",
+      "budget": "4500122181.00020",
+      "amount": 117234000,
+      "year": 2025
+    },
+    {
+      "country": "SK",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101086575",
+      "budget": "4500121350.00020",
+      "amount": 137110293,
+      "year": 2025
+    },
+    {
+      "country": "SK",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101136646",
+      "budget": "4500085763.00020",
+      "amount": 1366171166,
+      "year": 2025
+    },
+    {
+      "country": "NL",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101136962",
+      "budget": "4500021221.00050",
+      "amount": 6943500,
+      "year": 2025
+    },
+    {
+      "country": "ES",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101160499",
+      "budget": "4500083983.00020",
+      "amount": 96793320,
+      "year": 2025
+    },
+    {
+      "country": "NL",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101160608",
+      "budget": "4500080859.00020",
+      "amount": 52475815,
+      "year": 2025
+    },
+    {
+      "country": "BE",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101160778",
+      "budget": "4500081475.00020",
+      "amount": 40000000,
+      "year": 2025
+    },
+    {
+      "country": "SE",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101161308",
+      "budget": "4500082553.00020",
+      "amount": 150236000,
+      "year": 2025
+    },
+    {
+      "country": "FR",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101161519",
+      "budget": "4500081350.00020",
+      "amount": 97272500,
+      "year": 2025
+    },
+    {
+      "country": "FI",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101161971",
+      "budget": "4500082692.00020",
+      "amount": 61480725,
+      "year": 2025
+    },
+    {
+      "country": "PL",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101162091",
+      "budget": "4500087997.00020",
+      "amount": 37500000,
+      "year": 2025
+    },
+    {
+      "country": "ES",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101162094",
+      "budget": "4500081301.00020",
+      "amount": 112500000,
+      "year": 2025
+    },
+    {
+      "country": "AT",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101162100",
+      "budget": "4500085522.00020",
+      "amount": 112500000,
+      "year": 2025
+    },
+    {
+      "country": "IT",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101162173",
+      "budget": "4500088931.00020",
+      "amount": 39992800,
+      "year": 2025
+    },
+    {
+      "country": "FI",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101162434",
+      "budget": "4500083388.00020",
+      "amount": 129781950,
+      "year": 2025
+    },
+    {
+      "country": "DE",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101162838",
+      "budget": "4500095009.00020",
+      "amount": 52495200,
+      "year": 2025
+    },
+    {
+      "country": "ES",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101162875",
+      "budget": "4500083753.00020",
+      "amount": 37500000,
+      "year": 2025
+    },
+    {
+      "country": "DE",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101163037",
+      "budget": "4500081658.00020",
+      "amount": 52495660,
+      "year": 2025
+    },
+    {
+      "country": "FR",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101163055",
+      "budget": "4500085524.00020",
+      "amount": 52498530,
+      "year": 2025
+    },
+    {
+      "country": "DE",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101163161",
+      "budget": "4500084067.00020",
+      "amount": 906402225,
+      "year": 2025
+    },
+    {
+      "country": "FI",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101163370",
+      "budget": "4500083390.00020",
+      "amount": 37496375,
+      "year": 2025
+    },
+    {
+      "country": "SE",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101163442",
+      "budget": "4500085563.00020",
+      "amount": 37499950,
+      "year": 2025
+    },
+    {
+      "country": "ES",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101163591",
+      "budget": "4500084370.00020",
+      "amount": 37245575,
+      "year": 2025
+    },
+    {
+      "country": "DK",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101163938",
+      "budget": "4500081007.00020",
+      "amount": 96963165,
+      "year": 2025
+    },
+    {
+      "country": "AT",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101163944",
+      "budget": "4500084539.00020",
+      "amount": 37479325,
+      "year": 2025
+    },
+    {
+      "country": "BE",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101164130",
+      "budget": "4500081247.00020",
+      "amount": 112480800,
+      "year": 2025
+    },
+    {
+      "country": "AT",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101164135",
+      "budget": "4500081395.00020",
+      "amount": 52478615,
+      "year": 2025
+    },
+    {
+      "country": "NL",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101164150",
+      "budget": "4500084728.00020",
+      "amount": 112500000,
+      "year": 2025
+    },
+    {
+      "country": "IE",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101164400",
+      "budget": "4500085417.00020",
+      "amount": 60924275,
+      "year": 2025
+    },
+    {
+      "country": "NL",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101164683",
+      "budget": "4500081478.00020",
+      "amount": 52500000,
+      "year": 2025
+    },
+    {
+      "country": "IT",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101164722",
+      "budget": "4500083059.00020",
+      "amount": 112500000,
+      "year": 2025
+    },
+    {
+      "country": "IE",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101164780",
+      "budget": "4500081862.00020",
+      "amount": 118234900,
+      "year": 2025
+    },
+    {
+      "country": "FI",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101164939",
+      "budget": "4500082515.00020",
+      "amount": 97425770,
+      "year": 2025
+    },
+    {
+      "country": "NL",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101165000",
+      "budget": "4500081119.00020",
+      "amount": 37500000,
+      "year": 2025
+    },
+    {
+      "country": "IT",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101165007",
+      "budget": "4500082631.00020",
+      "amount": 112500000,
+      "year": 2025
+    },
+    {
+      "country": "FI",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101165176",
+      "budget": "4500082730.00020",
+      "amount": 112396575,
+      "year": 2025
+    },
+    {
+      "country": "NL",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101165178",
+      "budget": "4500080869.00020",
+      "amount": 112500000,
+      "year": 2025
+    },
+    {
+      "country": "IT",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101165261",
+      "budget": "4500084193.00020",
+      "amount": 112171875,
+      "year": 2025
+    },
+    {
+      "country": "NL",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101166008",
+      "budget": "4500080959.00020",
+      "amount": 111447800,
+      "year": 2025
+    },
+    {
+      "country": "BE",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101166011",
+      "budget": "4500089549.00020",
+      "amount": 93255632,
+      "year": 2025
+    },
+    {
+      "country": "PL",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101166700",
+      "budget": "4500102749.00020",
+      "amount": 758522674,
+      "year": 2025
+    },
+    {
+      "country": "DE",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101166783",
+      "budget": "4500090602.00020",
+      "amount": 279240675,
+      "year": 2025
+    },
+    {
+      "country": "ES",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101166855",
+      "budget": "4500082511.00020",
+      "amount": 231811500,
+      "year": 2025
+    },
+    {
+      "country": "SE",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101166880",
+      "budget": "4500082275.00020",
+      "amount": 300000000,
+      "year": 2025
+    },
+    {
+      "country": "FR",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101166894",
+      "budget": "4500086090.00020",
+      "amount": 740055375,
+      "year": 2025
+    },
+    {
+      "country": "DE",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101166905",
+      "budget": "4500084142.00020",
+      "amount": 746817000,
+      "year": 2025
+    },
+    {
+      "country": "DE",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101166910",
+      "budget": "4500099462.00020",
+      "amount": 249940850,
+      "year": 2025
+    },
+    {
+      "country": "NL",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101166915",
+      "budget": "4500083086.00020",
+      "amount": 349982925,
+      "year": 2025
+    },
+    {
+      "country": "IT",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101166930",
+      "budget": "4500082626.00020",
+      "amount": 576500000,
+      "year": 2025
+    },
+    {
+      "country": "DE",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101166968",
+      "budget": "4500086071.00020",
+      "amount": 207548650,
+      "year": 2025
+    },
+    {
+      "country": "CZ",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101167045",
+      "budget": "4500084434.00020",
+      "amount": 749527350,
+      "year": 2025
+    },
+    {
+      "country": "IE",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101167089",
+      "budget": "4500099745.00020",
+      "amount": 151827475,
+      "year": 2025
+    },
+    {
+      "country": "IT",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101167101",
+      "budget": "4500084760.00020",
+      "amount": 602352075,
+      "year": 2025
+    },
+    {
+      "country": "LU",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101167171",
+      "budget": "4500081507.00020",
+      "amount": 637753400,
+      "year": 2025
+    },
+    {
+      "country": "FR",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101167188",
+      "budget": "4500082377.00020",
+      "amount": 483047500,
+      "year": 2025
+    },
+    {
+      "country": "DE",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101167207",
+      "budget": "4500083107.00020",
+      "amount": 250000000,
+      "year": 2025
+    },
+    {
+      "country": "DE",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101167211",
+      "budget": "4500081296.00020",
+      "amount": 737539100,
+      "year": 2025
+    },
+    {
+      "country": "DE",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101167287",
+      "budget": "4500082238.00020",
+      "amount": 748650000,
+      "year": 2025
+    },
+    {
+      "country": "NL",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101167313",
+      "budget": "4500086060.00020",
+      "amount": 650000000,
+      "year": 2025
+    },
+    {
+      "country": "DE",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101167314",
+      "budget": "4500083629.00020",
+      "amount": 898669350,
+      "year": 2025
+    },
+    {
+      "country": "ES",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101167322",
+      "budget": "4500082820.00020",
+      "amount": 742300000,
+      "year": 2025
+    },
+    {
+      "country": "DE",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101167328",
+      "budget": "4500081641.00020",
+      "amount": 813072075,
+      "year": 2025
+    },
+    {
+      "country": "ES",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101167365",
+      "budget": "4500095327.00020",
+      "amount": 637466800,
+      "year": 2025
+    },
+    {
+      "country": "FR",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101167367",
+      "budget": "4500107395.00020",
+      "amount": 249532350,
+      "year": 2025
+    },
+    {
+      "country": "DE",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101167406",
+      "budget": "4500084716.00020",
+      "amount": 792688575,
+      "year": 2025
+    },
+    {
+      "country": "FR",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101167416",
+      "budget": "4500088581.00020",
+      "amount": 800000000,
+      "year": 2025
+    },
+    {
+      "country": "DK",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101167432",
+      "budget": "4500113393.00020",
+      "amount": 1325165900,
+      "year": 2025
+    },
+    {
+      "country": "NL",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101167433",
+      "budget": "4500088532.00020",
+      "amount": 270928750,
+      "year": 2025
+    },
+    {
+      "country": "SE",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101167445",
+      "budget": "4500084189.00020",
+      "amount": 742943700,
+      "year": 2025
+    },
+    {
+      "country": "FR",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101167470",
+      "budget": "4500095557.00020",
+      "amount": 747951426,
+      "year": 2025
+    },
+    {
+      "country": "FR",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101167526",
+      "budget": "4500084116.00020",
+      "amount": 249532925,
+      "year": 2025
+    },
+    {
+      "country": "DE",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101167540",
+      "budget": "4500086087.00020",
+      "amount": 349999975,
+      "year": 2025
+    },
+    {
+      "country": "DE",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101167561",
+      "budget": "4500097693.00020",
+      "amount": 675125200,
+      "year": 2025
+    },
+    {
+      "country": "IT",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101167761",
+      "budget": "4500092189.00020",
+      "amount": 149997675,
+      "year": 2025
+    },
+    {
+      "country": "PL",
+      "day": "2026-06-30",
+      "kind": "commitment",
+      "ref": "101168587",
+      "budget": "4500084547.00020",
+      "amount": 191754750,
+      "year": 2025
+    }
+  ],
+  "fund": [
+    {
+      "country": "AT",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ERDF",
+      "rows": 1440,
+      "operations": 1440
+    },
+    {
+      "country": "AT",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ESF",
+      "rows": 1249,
+      "operations": 1249
+    },
+    {
+      "country": "BE",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ERDF",
+      "rows": 1154,
+      "operations": 1154
+    },
+    {
+      "country": "BE",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ESF",
+      "rows": 2734,
+      "operations": 2734
+    },
+    {
+      "country": "BG",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "CF",
+      "rows": 117,
+      "operations": 117
+    },
+    {
+      "country": "BG",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ERDF",
+      "rows": 36461,
+      "operations": 36461
+    },
+    {
+      "country": "BG",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ESF",
+      "rows": 5307,
+      "operations": 5307
+    },
+    {
+      "country": "BG",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ESF|YEI",
+      "rows": 88,
+      "operations": 88
+    },
+    {
+      "country": "BG",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "IPA/IPA II",
+      "rows": 1,
+      "operations": 1
+    },
+    {
+      "country": "BG",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "YEI",
+      "rows": 2,
+      "operations": 2
+    },
+    {
+      "country": "HR",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "CF",
+      "rows": 698,
+      "operations": 698
+    },
+    {
+      "country": "HR",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ERDF",
+      "rows": 7654,
+      "operations": 7654
+    },
+    {
+      "country": "HR",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ESF",
+      "rows": 2635,
+      "operations": 2635
+    },
+    {
+      "country": "HR",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "YEI",
+      "rows": 2,
+      "operations": 2
+    },
+    {
+      "country": "CY",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ERDF",
+      "rows": 1039,
+      "operations": 1039
+    },
+    {
+      "country": "CY",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ESF",
+      "rows": 3679,
+      "operations": 3679
+    },
+    {
+      "country": "CY",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "YEI",
+      "rows": 2033,
+      "operations": 2033
+    },
+    {
+      "country": "CZ",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "CF",
+      "rows": 8422,
+      "operations": 8422
+    },
+    {
+      "country": "CZ",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ERDF",
+      "rows": 32910,
+      "operations": 32910
+    },
+    {
+      "country": "CZ",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ESF",
+      "rows": 31850,
+      "operations": 31850
+    },
+    {
+      "country": "CZ",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ESF|YEI",
+      "rows": 8,
+      "operations": 8
+    },
+    {
+      "country": "DK",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ERDF",
+      "rows": 204,
+      "operations": 204
+    },
+    {
+      "country": "DK",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ERDF|ENPI/ENI",
+      "rows": 2,
+      "operations": 2
+    },
+    {
+      "country": "DK",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ESF",
+      "rows": 150,
+      "operations": 150
+    },
+    {
+      "country": "EE",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "CF",
+      "rows": 7522,
+      "operations": 7522
+    },
+    {
+      "country": "EE",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "CF|ERDF",
+      "rows": 16,
+      "operations": 16
+    },
+    {
+      "country": "EE",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ERDF",
+      "rows": 5622,
+      "operations": 5622
+    },
+    {
+      "country": "EE",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ESF",
+      "rows": 1417,
+      "operations": 1417
+    },
+    {
+      "country": "EE",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "JTF",
+      "rows": 1,
+      "operations": 1
+    },
+    {
+      "country": "FI",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ERDF",
+      "rows": 8514,
+      "operations": 8514
+    },
+    {
+      "country": "FI",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ERDF|ENPI/ENI",
+      "rows": 12,
+      "operations": 12
+    },
+    {
+      "country": "FI",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ESF",
+      "rows": 2677,
+      "operations": 2677
+    },
+    {
+      "country": "FR",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ERDF",
+      "rows": 20286,
+      "operations": 20286
+    },
+    {
+      "country": "FR",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ERDF|ESF",
+      "rows": 143,
+      "operations": 143
+    },
+    {
+      "country": "FR",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ESF",
+      "rows": 21002,
+      "operations": 21002
+    },
+    {
+      "country": "FR",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "YEI",
+      "rows": 1259,
+      "operations": 1259
+    },
+    {
+      "country": "DE",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ERDF",
+      "rows": 57546,
+      "operations": 57546
+    },
+    {
+      "country": "DE",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ERDF|ENPI/ENI",
+      "rows": 14,
+      "operations": 14
+    },
+    {
+      "country": "DE",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ESF",
+      "rows": 279640,
+      "operations": 279640
+    },
+    {
+      "country": "DE",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "JTF",
+      "rows": 1,
+      "operations": 1
+    },
+    {
+      "country": "GR",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "CF",
+      "rows": 571,
+      "operations": 571
+    },
+    {
+      "country": "GR",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ERDF",
+      "rows": 32438,
+      "operations": 32438
+    },
+    {
+      "country": "GR",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ESF",
+      "rows": 17124,
+      "operations": 17124
+    },
+    {
+      "country": "GR",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "JTF",
+      "rows": 1,
+      "operations": 1
+    },
+    {
+      "country": "GR",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "YEI",
+      "rows": 270,
+      "operations": 270
+    },
+    {
+      "country": "HU",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ERDF",
+      "rows": 29925,
+      "operations": 29925
+    },
+    {
+      "country": "HU",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ERDF|ESF",
+      "rows": 12,
+      "operations": 12
+    },
+    {
+      "country": "HU",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ESF",
+      "rows": 14924,
+      "operations": 14924
+    },
+    {
+      "country": "HU",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "IPA/IPA II",
+      "rows": 52,
+      "operations": 52
+    },
+    {
+      "country": "IE",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ERDF",
+      "rows": 769,
+      "operations": 769
+    },
+    {
+      "country": "IE",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ESF",
+      "rows": 24,
+      "operations": 24
+    },
+    {
+      "country": "IT",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ENPI/ENI",
+      "rows": 9,
+      "operations": 9
+    },
+    {
+      "country": "IT",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ERDF",
+      "rows": 147206,
+      "operations": 147206
+    },
+    {
+      "country": "IT",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ESF",
+      "rows": 443965,
+      "operations": 443965
+    },
+    {
+      "country": "IT",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "YEI",
+      "rows": 225665,
+      "operations": 225665
+    },
+    {
+      "country": "LV",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "CF",
+      "rows": 279,
+      "operations": 279
+    },
+    {
+      "country": "LV",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ERDF",
+      "rows": 1527,
+      "operations": 1527
+    },
+    {
+      "country": "LV",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ERDF|ENPI/ENI",
+      "rows": 2,
+      "operations": 2
+    },
+    {
+      "country": "LV",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ESF",
+      "rows": 302,
+      "operations": 302
+    },
+    {
+      "country": "LT",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ENPI/ENI",
+      "rows": 2,
+      "operations": 2
+    },
+    {
+      "country": "LT",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ERDF",
+      "rows": 13660,
+      "operations": 13660
+    },
+    {
+      "country": "LT",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ERDF|ENPI/ENI",
+      "rows": 1,
+      "operations": 1
+    },
+    {
+      "country": "LT",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ERDF|ESF",
+      "rows": 12,
+      "operations": 12
+    },
+    {
+      "country": "LT",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ESF",
+      "rows": 10421,
+      "operations": 10421
+    },
+    {
+      "country": "LU",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ERDF",
+      "rows": 26,
+      "operations": 26
+    },
+    {
+      "country": "LU",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ESF",
+      "rows": 68,
+      "operations": 68
+    },
+    {
+      "country": "MT",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "CF",
+      "rows": 10,
+      "operations": 10
+    },
+    {
+      "country": "MT",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ERDF",
+      "rows": 58,
+      "operations": 58
+    },
+    {
+      "country": "MT",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ESF",
+      "rows": 52,
+      "operations": 52
+    },
+    {
+      "country": "NL",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ERDF",
+      "rows": 1093,
+      "operations": 1093
+    },
+    {
+      "country": "NL",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ESF",
+      "rows": 13469,
+      "operations": 13469
+    },
+    {
+      "country": "PL",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "CF",
+      "rows": 2711,
+      "operations": 2711
+    },
+    {
+      "country": "PL",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ERDF",
+      "rows": 65771,
+      "operations": 65771
+    },
+    {
+      "country": "PL",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ERDF|ENPI/ENI",
+      "rows": 2,
+      "operations": 2
+    },
+    {
+      "country": "PL",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ESF",
+      "rows": 34237,
+      "operations": 34237
+    },
+    {
+      "country": "PT",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "CF",
+      "rows": 2055,
+      "operations": 2055
+    },
+    {
+      "country": "PT",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ERDF",
+      "rows": 146721,
+      "operations": 146721
+    },
+    {
+      "country": "PT",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ESF",
+      "rows": 22370,
+      "operations": 22370
+    },
+    {
+      "country": "PT",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "JTF",
+      "rows": 7,
+      "operations": 7
+    },
+    {
+      "country": "RO",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "CF",
+      "rows": 277,
+      "operations": 277
+    },
+    {
+      "country": "RO",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ERDF",
+      "rows": 11291,
+      "operations": 11291
+    },
+    {
+      "country": "RO",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ESF",
+      "rows": 3676,
+      "operations": 3676
+    },
+    {
+      "country": "SK",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "CF",
+      "rows": 822,
+      "operations": 822
+    },
+    {
+      "country": "SK",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ERDF",
+      "rows": 6784,
+      "operations": 6783
+    },
+    {
+      "country": "SK",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ESF",
+      "rows": 2632,
+      "operations": 2632
+    },
+    {
+      "country": "SK",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "JTF",
+      "rows": 2,
+      "operations": 2
+    },
+    {
+      "country": "SI",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "CF",
+      "rows": 630,
+      "operations": 630
+    },
+    {
+      "country": "SI",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ERDF",
+      "rows": 5822,
+      "operations": 5822
+    },
+    {
+      "country": "SI",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ESF",
+      "rows": 2030,
+      "operations": 2030
+    },
+    {
+      "country": "SI",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "YEI",
+      "rows": 1,
+      "operations": 1
+    },
+    {
+      "country": "ES",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ERDF",
+      "rows": 130206,
+      "operations": 130206
+    },
+    {
+      "country": "ES",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ESF",
+      "rows": 9189,
+      "operations": 9189
+    },
+    {
+      "country": "SE",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ERDF",
+      "rows": 1437,
+      "operations": 1437
+    },
+    {
+      "country": "SE",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ERDF|ENPI/ENI",
+      "rows": 5,
+      "operations": 5
+    },
+    {
+      "country": "SE",
+      "day": "2024-12-09",
+      "kind": "fund",
+      "ref": "ESF",
+      "rows": 803,
+      "operations": 803
+    }
+  ]
+}

@@ -152,5 +152,10 @@
   "qCommitment": "Skontrolujte ID projektu a sumu A pri tomto rozpočtovom odkaze. Riadky nesčítavajte.",
   "qAudit": "Použite stĺpce b a c v tabuľke 1 na strane 9. Prečítajte si poznámky pod čiarou.",
   "qNotice": "V oznámení nájdite celkovú hodnotu zadaných zákaziek bez DPH. Overte menu.",
-  "qFund": "Porovnajte počet riadkov s počtom jedinečných operácií pre túto krajinu a fond."
+  "qFund": "Porovnajte počet riadkov s počtom jedinečných operácií pre túto krajinu a fond.",
+  "latest": "Nové záznamy",
+  "archive": "Pevná verzia",
+  "lastCheck": "Skontrolované",
+  "delayed": "Oneskorená aktualizácia",
+  "updateInfo": "Otvorený zoznam sa obnovuje automaticky. Zdroje môžu meškať. Mapa používa pevnú verziu."
 }

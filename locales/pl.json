@@ -152,5 +152,10 @@
   "qCommitment": "Sprawdź ID projektu i kwotę A dla tej pozycji budżetowej. Nie sumuj wierszy.",
   "qAudit": "Użyj kolumn b i c tabeli 1 na stronie 9. Sprawdź przypisy.",
   "qNotice": "Odszukaj w ogłoszeniu łączną wartość udzielonych zamówień bez VAT. Sprawdź walutę.",
-  "qFund": "Porównaj liczbę wierszy z liczbą odrębnych operacji dla tego kraju i funduszu."
+  "qFund": "Porównaj liczbę wierszy z liczbą odrębnych operacji dla tego kraju i funduszu.",
+  "latest": "Nowe wpisy",
+  "archive": "Stała wersja",
+  "lastCheck": "Sprawdzono",
+  "delayed": "Aktualizacja opóźniona",
+  "updateInfo": "Otwarta lista odświeża się automatycznie. Źródła mogą mieć opóźnienia. Mapa korzysta ze stałej wersji."
 }

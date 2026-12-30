@@ -152,5 +152,10 @@
   "qCommitment": "Tarkista hanketunnus ja budjettiviitteen summa A. Älä laske rivejä yhteen.",
   "qAudit": "Käytä sivun 9 taulukon 1 sarakkeita b ja c. Lue alaviitteet.",
   "qNotice": "Etsi ilmoituksesta tehtyjen sopimusten kokonaisarvo ilman arvonlisäveroa. Tarkista valuutta.",
-  "qFund": "Vertaa rivien ja erillisten toimien määrää tässä maassa ja rahastossa."
+  "qFund": "Vertaa rivien ja erillisten toimien määrää tässä maassa ja rahastossa.",
+  "latest": "Uusimmat tiedot",
+  "archive": "Kiinteä versio",
+  "lastCheck": "Tarkistettu",
+  "delayed": "Päivitys viivästynyt",
+  "updateInfo": "Luettelo päivittyy automaattisesti, kun se on auki. Lähteissä voi olla viiveitä. Kartta käyttää kiinteää versiota."
 }

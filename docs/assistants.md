@@ -67,11 +67,12 @@ The last command explicitly authorizes up to four submissions for review, starti
 
 ## Protocol
 
-Seven tools are defined in [the server](../lib/mcp.ts). Read tools expose scope, methodology, sources, projects and one assignment. Validation checks a structured record without storing it. The single write tool requires `consent: "review"` and the exact evidence fields. That field records an explicit choice in the protocol, not a proof of identity. The assistant must actually obtain authorization.
+Eight tools are defined in [the server](../lib/mcp.ts). Read tools expose scope, methodology, sources, projects, [automatic source updates](updates.md) and one assignment. Validation checks a structured record without storing it. The single write tool requires `consent: "review"` and the exact evidence fields. That field records an explicit choice in the protocol, not a proof of identity. The assistant must actually obtain authorization.
 
-HTTP alternatives for integrators
+Read-only HTTP alternatives for integrators
 
 - `GET /api/projects?q=GanESS&country=ES&page=1` returns eight records at most. Supported filters include status, sort, filter and exact id.
+- `GET /api/updates?kind=notice` returns the current bounded window and last successful check. Use `latest=true` on a mission request for the rolling pool. The fixed release is the default for requests without an explicit window.
 - `GET /api/mission?kind=grant&country=PT&lang=pt` returns a random assignment. Other kinds are output, commitment, audit, notice and fund. Use `id=eca-1` for one specific task.
 
 All evidence processing uses Streamable HTTP at `/mcp`. Validation is non-persistent. The application rejects same-origin browser requests to this route. The public website uses only reads. Clients must request consent and must never instruct a participant to submit through the site. Tool metadata and Origin checks cannot authenticate an AI, establish that a given provider made a request, or prevent abuse by arbitrary programmatic clients.

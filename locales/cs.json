@@ -152,5 +152,10 @@
   "qCommitment": "Ověřte ID projektu a částku A u tohoto rozpočtového odkazu. Řádky nesčítejte.",
   "qAudit": "Použijte sloupce b a c v tabulce 1 na straně 9. Ověřte poznámky pod čarou.",
   "qNotice": "V oznámení najděte celkovou hodnotu zadaných zakázek bez DPH. Ověřte měnu.",
-  "qFund": "Porovnejte počet řádků s počtem jedinečných operací pro tuto zemi a fond."
+  "qFund": "Porovnejte počet řádků s počtem jedinečných operací pro tuto zemi a fond.",
+  "latest": "Nové záznamy",
+  "archive": "Pevná verze",
+  "lastCheck": "Ověřeno",
+  "delayed": "Zpoždění aktualizace",
+  "updateInfo": "Otevřený seznam se automaticky obnovuje. Zdroje mohou mít zpoždění. Mapa používá pevnou verzi."
 }

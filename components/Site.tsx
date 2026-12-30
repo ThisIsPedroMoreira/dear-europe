@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -15,7 +15,6 @@ import {
   Layers3,
   MousePointer2,
   Check,
-  Plus,
   ChevronRight,
 } from "lucide-react";
 import { locales, languages } from "@/lib/locales";
@@ -42,18 +41,30 @@ import {
 } from "./Shared";
 import { CountryPanel, Explorer, ProjectPanel, type Filter } from "./Explorer";
 import EuropeMap from "./Map";
+import { useFeeds } from "./useFeeds";
 import { Guide, Connect, MissionPanel } from "./Participate";
 import { Findings, Leaderboard, About, Sources, Reviews } from "./Findings";
 const nav = ["explore", "missions", "rank", "about"] as const;
 const icons = [Landmark, BookOpen, FileSearch, TrainFront, ScrollText, Layers3];
 function Campaigns({ t, show, lang }: Child) {
+  const [latest, setLatest] = useState(true);
+  const { section, data } = useFeeds(latest);
   const done = codes.filter((cc) => coverage(cc) > 0).length;
   return (
-    <section id="missions" className="blue">
+    <section id="missions" className="blue" ref={section}>
       <div className="wrap section split">
         <div>
           <h2>{t.board}</h2>
           <p>{t.boardText}</p>
+          <div className="feed-toggle">
+            <button aria-pressed={latest} onClick={() => setLatest(true)}>
+              {t.latest}
+            </button>
+            <button aria-pressed={!latest} onClick={() => setLatest(false)}>
+              {t.archive}
+            </button>
+          </div>
+          <p className="window-note">{t.updateInfo}</p>
           <div className="target">
             <div>
               <strong>{t.target}</strong>
@@ -74,26 +85,65 @@ function Campaigns({ t, show, lang }: Child) {
         <div className="campaigns">
           {kinds.map((kind, i) => {
             const Icon = icons[i];
+            const active = latest && kind !== "audit";
+            const feed = data[kind];
+            const first =
+              feed?.items.find((v) => !v.reviewed) ?? feed?.items[0];
+            const ready = !!first && feed?.status === "ok";
+            const label = {
+              grant: "CORDIS",
+              output: "CORDIS",
+              notice: "TED",
+              fund: "Kohesio",
+              commitment: "FTS",
+              audit: "ECA",
+            }[kind];
+            const date = feed?.checkedAt?.slice(0, 16).replace("T", " ");
             return (
               <button
                 key={kind}
-                onClick={() => show({ type: "mission", kind })}
+                disabled={active && !ready}
+                onClick={() =>
+                  show({
+                    type: "mission",
+                    kind,
+                    featured: active ? first?.id : undefined,
+                  })
+                }
               >
                 <Icon strokeWidth={1.6} />
                 <span>
                   <b>{t[kind]}</b>
-                  <small>
-                    {
-                      [
-                        "CORDIS · Horizon Europe",
-                        "CORDIS · Horizon Europe",
-                        "FTS 2025 × CORDIS",
-                        "ECA 02/2026",
-                        "TED · 27.11.2026",
-                        "Kohesio · 2014–2020",
-                      ][i]
-                    }
-                  </small>
+                  {active ? (
+                    <>
+                      <small>
+                        {label} ·{" "}
+                        {!feed
+                          ? t.loading
+                          : ready
+                            ? first.name + " · " + first.day
+                            : t.delayed}
+                      </small>
+                      {date && (
+                        <small className="timestamp">
+                          {t.lastCheck} · {date} UTC
+                        </small>
+                      )}
+                    </>
+                  ) : (
+                    <small>
+                      {
+                        [
+                          "CORDIS · Horizon Europe",
+                          "CORDIS · Horizon Europe",
+                          "FTS 2025 × CORDIS",
+                          "ECA 02/2026",
+                          "TED · 27.11.2026",
+                          "Kohesio · 2014–2020",
+                        ][i]
+                      }
+                    </small>
+                  )}
                 </span>
                 <ArrowUpRight />
               </button>
@@ -114,7 +164,7 @@ export default function Site({ lang, t }: Base) {
       cc = q.get("country");
     if (
       mission &&
-      /^(grant|eca|notice|output|fund|commitment)-[0-9A-Z-]{1,28}$/.test(
+      /^(grant|eca|notice|output|fund|commitment)-[0-9A-Za-z-]{1,42}$/.test(
         mission,
       )
     )

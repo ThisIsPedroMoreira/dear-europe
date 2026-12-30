@@ -152,5 +152,10 @@
   "qCommitment": "Check the project ID and amount A for this budget reference. Do not add rows together.",
   "qAudit": "Use columns b and c of Table 1 on page 9. Check the footnotes.",
   "qNotice": "Find the total awarded in the notice, excluding VAT. Check the currency.",
-  "qFund": "Compare rows with distinct operations for this country and fund."
+  "qFund": "Compare rows with distinct operations for this country and fund.",
+  "latest": "Latest records",
+  "archive": "Fixed release",
+  "lastCheck": "Checked",
+  "delayed": "Update delayed",
+  "updateInfo": "Recent records refresh automatically while this list is open. Sources can be delayed. The map uses the fixed release."
 }

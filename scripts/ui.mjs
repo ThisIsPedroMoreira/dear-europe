@@ -90,6 +90,22 @@ try {
   await page.setViewportSize({ width: 1366, height: 850 });
   await page.goto(host);
   await page.waitForSelector("button.tableRow");
+  await button("How it works").click();
+  await page.waitForFunction(
+    () => document.querySelector("video")?.readyState >= 2,
+  );
+  assert.equal(await page.locator("video").evaluate((v) => v.duration), 34);
+  assert.equal(
+    await page.locator("video track").getAttribute("src"),
+    "/captions/en.vtt",
+  );
+  await page.locator("video").evaluate((v) => {
+    v.pause();
+    v.currentTime = 20;
+  });
+  await page.waitForFunction(() => !document.querySelector("video").seeking);
+  await shot("film");
+  await page.keyboard.press("Escape");
   await page.getByRole("button", { name: /^Portugal ·/ }).click();
   await button("View projects").click();
   await page.waitForSelector("button.tableRow");

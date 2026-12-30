@@ -16,4 +16,4 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run verify
-      - run: npm run bundle && git diff --exit-code public/downloads plugins/dear-europe
+      - run: npm run bundle && npm run captions && git diff --exit-code public/downloads plugins/dear-europe public/captions

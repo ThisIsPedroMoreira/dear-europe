@@ -152,5 +152,10 @@
   "qCommitment": "Verifique o ID do projeto e o montante A para esta referência orçamental. Não some as linhas.",
   "qAudit": "Use as colunas b e c do quadro 1 na página 9. Leia as notas de rodapé.",
   "qNotice": "Encontre o valor total adjudicado no anúncio, sem IVA. Confirme a moeda.",
-  "qFund": "Compare as linhas com as operações distintas para este país e este fundo."
+  "qFund": "Compare as linhas com as operações distintas para este país e este fundo.",
+  "latest": "Registos recentes",
+  "archive": "Edição fixa",
+  "lastCheck": "Verificado",
+  "delayed": "Atualização em atraso",
+  "updateInfo": "Os registos recentes são atualizados automaticamente com a lista aberta. Pode haver atrasos nas fontes. O mapa usa a edição fixa."
 }

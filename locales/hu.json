@@ -152,5 +152,10 @@
   "qCommitment": "Ellenőrizze a projekt azonosítóját és az A összeget ennél a költségvetési hivatkozásnál. Ne adja össze a sorokat.",
   "qAudit": "Használja a 9. oldalon az 1. táblázat b és c oszlopát. Ellenőrizze a lábjegyzeteket.",
   "qNotice": "Keresse meg a hirdetményben az odaítélt szerződések teljes értékét áfa nélkül. Ellenőrizze a pénznemet.",
-  "qFund": "Hasonlítsa össze a sorok és a különböző műveletek számát az adott ország és alap esetében."
+  "qFund": "Hasonlítsa össze a sorok és a különböző műveletek számát az adott ország és alap esetében.",
+  "latest": "Friss adatok",
+  "archive": "Rögzített kiadás",
+  "lastCheck": "Ellenőrizve",
+  "delayed": "Késő frissítés",
+  "updateInfo": "A megnyitott lista automatikusan frissül. A források késhetnek. A térkép a rögzített kiadást használja."
 }

@@ -62,15 +62,46 @@ def fetch(key):
             r = requests.get(URLS[key], timeout=180)
         r.raise_for_status()
         path.write_bytes(r.content)
+        if key in {"ftsdata", "deliverables", "kohesio"}:
+            metadata = dict(sha256=digest(r.content), size=len(r.content),
+                            lastModified=r.headers.get("last-modified"),
+                            etag=r.headers.get("etag"))
+            (CACHE / (key + ".meta.json")).write_bytes(compact(metadata))
     MANIFEST[key] = {"url":URLS[key], "sha256":digest(path.read_bytes()),
                      "retrieved":datetime.fromtimestamp(path.stat().st_mtime, timezone.utc).date().isoformat()}
+    if key in {"ftsdata", "deliverables", "kohesio"}:
+        sidecar = CACHE / (key + ".meta.json")
+        if not sidecar.exists():
+            raise ValueError("Missing source metadata. Run the initial extraction with --refresh")
+        meta = json.loads(sidecar.read_bytes())
+        assert meta["sha256"] == MANIFEST[key]["sha256"]
+        MANIFEST[key]["validators"] = {k:v for k,v in meta.items() if k != "sha256"}
     if key == "ted":
         MANIFEST[key]["post"] = TED
     return path
 
 def rows(archive, name):
+    """CORDIS quotes every field and places each record on one physical line.
+
+    Some long text cells contain a literal opening quote adjacent to the
+    wrapper. A generic CSV reader can shift subsequent fields silently.
+    Require the exact wrapper and a full row, or fail this entire import.
+    """
+    def split(line):
+        line = line.rstrip("\r\n")
+        if not (line.startswith('"') and line.endswith('"')):
+            raise ValueError(f"{name} has a missing field wrapper")
+        return line[1:-1].split('";"')
     with archive.open(name + ".csv") as raw:
-        yield from csv.DictReader(io.TextIOWrapper(raw, encoding="utf-8-sig", newline=""), delimiter=";")
+        lines = io.TextIOWrapper(raw, encoding="utf-8-sig", newline="\n")
+        columns = split(next(lines))
+        if len(set(columns)) != len(columns):
+            raise ValueError(f"Duplicate columns in {name}")
+        for i,line in enumerate(lines, start=2):
+            fields = split(line)
+            if len(fields) != len(columns):
+                raise ValueError(f"{name} line {i} has {len(fields)} fields, expected {len(columns)}")
+            yield dict(zip(columns, fields, strict=True))
 
 def cents(value):
     n = Decimal(value) * 100
@@ -113,7 +144,11 @@ def projects():
         MANIFEST["projects"]["coordinators"] = len(co)
     for source,file,col in [("deliverables","projectDeliverables","docs"),("publications","projectPublications","papers")]:
         with zipfile.ZipFile(fetch(source)) as z:
+            count_rows = 0
             for x in rows(z, file):
+                count_rows += 1
+                if not x["projectID"].isdigit():
+                    raise ValueError(f"Missing project ID in {file}")
                 p = result.get(x["projectID"])
                 if not p:
                     continue
@@ -123,6 +158,7 @@ def projects():
                     p["doc"] = min(p.get("doc",doc),doc)
                 if col == "papers" and re.fullmatch(r"10\.\d{4,9}/[a-zA-Z0-9.()/;_:-]{1,140}",x["doi"]):
                     p["doi"] = min(p.get("doi",x["doi"]),x["doi"])
+            MANIFEST[source]["rows"] = count_rows
     assert set(p["country"] for p in result.values()) == set(COUNTRIES)
     return result
 

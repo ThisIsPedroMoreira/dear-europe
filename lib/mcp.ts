@@ -16,7 +16,8 @@ import {
   type Country,
 } from "./core";
 import { projects } from "./store";
-import { choose, inspect, lookup } from "./mission";
+import { resolveMission, summary, inspectSubmission } from "./updates";
+import { feeders } from "./reference";
 import { evidence } from "./schema";
 import { collect } from "./intake";
 const read = {
@@ -57,23 +58,37 @@ export function makeServer() {
       }),
   );
   server.registerTool(
+    "get_updates",
+    {
+      description:
+        "Check one rolling official feed for available missions, last successful check and stale status. It covers a bounded window, separate from the frozen map. Only use status ok.",
+      annotations: { ...read, openWorldHint: true },
+      inputSchema: { kind: z.enum(feeders) },
+    },
+    async ({ kind }) => reply(await summary(kind)),
+  );
+  server.registerTool(
     "get_mission",
     {
       description:
-        "Draw one independent public check. grant, output and commitment use CORDIS. audit uses ECA. notice uses TED. fund uses Kohesio. Recheck draws from reviewed missions.",
-      annotations: { ...read, idempotentHint: false },
+        "Draw one independent public check. grant, output and commitment use CORDIS. audit uses ECA. notice uses TED. fund uses Kohesio. Set latest=true for rolling provider records except fixed audit cases. Recheck draws from reviewed missions.",
+      annotations: { ...read, idempotentHint: false, openWorldHint: true },
       inputSchema: {
         kind: z.enum(kinds).optional(),
         country: z.enum(codes as [Country, ...Country[]]).optional(),
         mission: id.optional(),
         recheck: z.boolean().optional(),
+        latest: z.boolean().optional(),
         language: z.enum(locales).optional(),
       },
     },
     async (args) => {
-      const m = args.mission
-        ? lookup(args.mission)?.mission
-        : choose(args.kind || "grant", args.country, args.recheck);
+      const q = new URLSearchParams({ kind: args.kind || "grant" });
+      if (args.mission) q.set("id", args.mission);
+      if (args.country) q.set("country", args.country);
+      if (args.latest) q.set("latest", "true");
+      if (args.recheck) q.set("recheck", "true");
+      const m = await resolveMission(q);
       return m
         ? reply({ ...m, instructions: prompt(m, args.language || "en") })
         : reply({ error: "No matching assignment" }, true);
@@ -104,7 +119,7 @@ export function makeServer() {
     },
     async ({ mission }) => {
       if (!mission) return reply(sources);
-      const m = lookup(mission)?.mission;
+      const m = await resolveMission(new URLSearchParams({ id: mission }));
       return m
         ? reply([m.source, ...m.more])
         : reply({ error: "Not found" }, true);
@@ -135,7 +150,7 @@ export function makeServer() {
       annotations: read,
     },
     async (input) => {
-      const r = inspect(input);
+      const r = await inspectSubmission(input);
       return r.value
         ? reply({ status: r.status })
         : reply({ error: r.error }, true);

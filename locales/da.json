@@ -152,5 +152,10 @@
   "qCommitment": "Tjek projekt-ID og beløb A for denne budgetreference. Læg ikke rækkerne sammen.",
   "qAudit": "Brug kolonne b og c i tabel 1 på side 9. Læs fodnoterne.",
   "qNotice": "Find den samlede tildelte værdi uden moms i bekendtgørelsen. Tjek valutaen.",
-  "qFund": "Sammenlign rækker med særskilte operationer for dette land og denne fond."
+  "qFund": "Sammenlign rækker med særskilte operationer for dette land og denne fond.",
+  "latest": "Seneste poster",
+  "archive": "Fast udgave",
+  "lastCheck": "Tjekket",
+  "delayed": "Forsinket opdatering",
+  "updateInfo": "Listen opdateres automatisk, mens den er åben. Kilder kan være forsinkede. Kortet bruger den faste udgave."
 }

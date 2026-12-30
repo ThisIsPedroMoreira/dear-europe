@@ -152,5 +152,10 @@
   "qCommitment": "Iċċekkja l-ID tal-proġett u l-ammont A għal din ir-referenza tal-baġit. Tgħoddx ir-ringieli flimkien.",
   "qAudit": "Uża l-kolonni b u c tat-tabella 1 f’paġna 9. Aqra n-noti ta’ qiegħ il-paġna.",
   "qNotice": "Sib il-valur totali mogħti fl-avviż, mingħajr VAT. Iċċekkja l-munita.",
-  "qFund": "Qabbel ir-ringieli mal-operazzjonijiet distinti għal dan il-pajjiż u fond."
+  "qFund": "Qabbel ir-ringieli mal-operazzjonijiet distinti għal dan il-pajjiż u fond.",
+  "latest": "Rekords riċenti",
+  "archive": "Verżjoni fissa",
+  "lastCheck": "Iċċekkjat",
+  "delayed": "Aġġornament tard",
+  "updateInfo": "Il-lista tiġġedded awtomatikament waqt li tkun miftuħa. Is-sorsi jistgħu jittardjaw. Il-mappa tuża l-verżjoni fissa."
 }

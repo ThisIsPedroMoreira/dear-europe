@@ -152,5 +152,10 @@
   "qCommitment": "Verifica l’ID del progetto e l’importo A per questo riferimento di bilancio. Non sommare le righe.",
   "qAudit": "Usa le colonne b e c della tabella 1 a pagina 9. Controlla le note a piè di pagina.",
   "qNotice": "Trova l’importo totale aggiudicato nell’avviso, IVA esclusa. Verifica la valuta.",
-  "qFund": "Confronta le righe con le operazioni distinte per questo paese e questo fondo."
+  "qFund": "Confronta le righe con le operazioni distinte per questo paese e questo fondo.",
+  "latest": "Dati recenti",
+  "archive": "Versione fissa",
+  "lastCheck": "Controllo",
+  "delayed": "Aggiornamento in ritardo",
+  "updateInfo": "La lista si aggiorna automaticamente quando è aperta. Le fonti possono avere ritardi. La mappa usa la versione fissa."
 }

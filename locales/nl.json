@@ -152,5 +152,10 @@
   "qCommitment": "Controleer het project-ID en bedrag A voor deze begrotingsreferentie. Tel de rijen niet op.",
   "qAudit": "Gebruik kolommen b en c van tabel 1 op pagina 9. Lees de voetnoten.",
   "qNotice": "Zoek de totale gegunde waarde in de aankondiging, exclusief btw. Controleer de valuta.",
-  "qFund": "Vergelijk het aantal rijen met het aantal unieke verrichtingen voor dit land en dit fonds."
+  "qFund": "Vergelijk het aantal rijen met het aantal unieke verrichtingen voor dit land en dit fonds.",
+  "latest": "Recente gegevens",
+  "archive": "Vaste versie",
+  "lastCheck": "Gecontroleerd",
+  "delayed": "Update vertraagd",
+  "updateInfo": "De lijst wordt automatisch vernieuwd zolang die openstaat. Bronnen kunnen achterlopen. De kaart gebruikt de vaste versie."
 }

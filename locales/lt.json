@@ -152,5 +152,10 @@
   "qCommitment": "Patikrinkite projekto ID ir šios biudžeto nuorodos sumą A. Nesumuokite eilučių.",
   "qAudit": "Naudokite 1 lentelės b ir c stulpelius 9 puslapyje. Perskaitykite išnašas.",
   "qNotice": "Skelbime raskite bendrą sudarytų sutarčių vertę be PVM. Patikrinkite valiutą.",
-  "qFund": "Palyginkite šios šalies ir fondo eilučių ir atskirų veiksmų skaičius."
+  "qFund": "Palyginkite šios šalies ir fondo eilučių ir atskirų veiksmų skaičius.",
+  "latest": "Naujausi įrašai",
+  "archive": "Fiksuota versija",
+  "lastCheck": "Patikrinta",
+  "delayed": "Atnaujinimas vėluoja",
+  "updateInfo": "Atvertas sąrašas atnaujinamas automatiškai. Šaltiniai gali vėluoti. Žemėlapyje naudojama fiksuota versija."
 }

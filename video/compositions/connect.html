@@ -1,0 +1,32 @@
+<template>
+<style>
+#connect{position:absolute;inset:0;background:#1744f5;color:white;overflow:hidden}
+#co-step{position:absolute;top:166px;left:204px;font:530 35px/1.1 Inter;letter-spacing:-1px}
+#co-title{position:absolute;left:198px;top:296px;font:620 131px/.99 Inter;letter-spacing:-8px}
+#co-sub{position:absolute;left:205px;top:636px;width:640px;font:450 49px/1.18 Inter;letter-spacing:-2px}
+#co-panel{position:absolute;right:193px;top:268px;width:785px;overflow:hidden;background:#fcfcfa;border-radius:40px;padding:27px}
+#co-card{display:block;width:100%;border-radius:24px}
+#co-check{position:absolute;left:59px;bottom:57px;display:flex;align-items:center;justify-content:center;gap:14px;border-radius:70px;color:white;background:#1035cc;font:560 24px/1 Inter;letter-spacing:-.7px;height:76px;width:334px;}
+#co-plane{position:absolute;top:710px;left:1185px;width:106px}
+#co-wipe{position:absolute;left:0;top:0;width:1920px;height:1080px;background:#fcfcfa}
+</style>
+<div id="connect" data-composition-id="connect" data-width="1920" data-height="1080">
+ <div id="co-step">01 &nbsp; / &nbsp; Connect</div>
+ <div id="co-title">One setup<br>prompt.</div>
+ <div id="co-sub">Paste it into your<br>AI assistant.</div>
+ <div id="co-panel"><img id="co-card" src="assets/setup.png" alt=""><div id="co-check" data-layout-allow-overlap>✓ &nbsp; Copied</div></div>
+ <svg id="co-plane" viewBox="0 0 48 48" data-layout-allow-overflow data-layout-allow-overlap><path d="M6 24 42 8 29 42 22 29 35 15 19 27 6 24Z" fill="white"/></svg>
+ <div id="co-wipe" data-layout-allow-overlap data-layout-allow-overflow></div>
+</div>
+<script>
+ const tl=gsap.timeline({paused:true});
+ tl.fromTo(["#co-step","#co-title","#co-sub"],{opacity:0,y:48},{opacity:1,y:0,duration:.62,stagger:.15,ease:"power3.out"},.03)
+ .fromTo("#co-panel",{x:95,opacity:0},{x:0,opacity:1,duration:.78,ease:"power3.out"},.35)
+ .fromTo("#co-check",{opacity:0},{opacity:1,duration:.2},2.89)
+ .to("#co-panel",{scale:.975,duration:.14,repeat:1,yoyo:true},2.82)
+ .fromTo("#co-plane",{opacity:0,x:0,y:45,rotation:60},{opacity:1,x:147,y:-14,rotation:32,duration:.6,ease:"power2.out"},3.42)
+ .to("#co-plane",{x:712,y:-658,rotation:-20,duration:1.15,ease:"power2.in"},4.23)
+ .fromTo("#co-wipe",{x:-1920},{x:0,duration:.51,ease:"power3.inOut"},5.48);
+ window.__timelines.connect=tl;
+</script>
+</template>
