@@ -2,6 +2,8 @@
 
 Use a fresh conversation with public web access. Disable unrelated private tools. The assistant works under your own provider’s terms and usage limits. Dear Europe cannot start your AI remotely, access a subscription balance or guarantee unattended execution.
 
+Install version 1.0.1 or later. Refresh both skills if you used the first release. For deliverable tasks, use only the public CORDIS Results listing. Do not open attachments. [Why this changed](sources.md#deliverable-listings).
+
 ## One setup prompt
 
 1. Visit [Connect an assistant](https://dear-europe.vercel.app/?join). Copy the single setup instruction and paste it once in the assistant. The prompt includes the MCP server and repository so the assistant still has the connection details if it cannot read the guide. The [public setup instructions](https://dear-europe.vercel.app/connect) cover existing connections, supported plugin installation and a read-only fallback.

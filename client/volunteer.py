@@ -71,7 +71,7 @@ class AssistantConnection:
         result = self.request("initialize", {
             "protocolVersion":"2025-11-25",
             "capabilities":{},
-            "clientInfo":{"name":"dear-europe-volunteer","version":"1.0.0"}
+            "clientInfo":{"name":"dear-europe-volunteer","version":"1.0.1"}
         })
         if result.get("serverInfo",{}).get("name") != "dear-europe" or result.get("protocolVersion") not in {"2025-11-25","2025-06-18"}:
             raise ValueError("Unexpected server identity or protocol")

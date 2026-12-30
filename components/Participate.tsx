@@ -261,7 +261,9 @@ export function MissionPanel({
         <Outside href={m.source}>{t.view}</Outside>
         {m.more.map((url, i) => (
           <Outside key={url} href={url}>
-            {t.source} {i + 2}
+            {m.kind === "notice"
+              ? ["HTML", "PDF", "XML"][i]
+              : t.source + " " + (i + 2)}
           </Outside>
         ))}
       </div>

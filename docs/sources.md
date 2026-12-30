@@ -12,13 +12,19 @@ Read the four CORDIS files using the exact quoted field separator and LF record 
 - `amount` uses ecMaxContribution. The country summary includes all statuses. A ceiling on a terminated project must not be interpreted as a continuing obligation.
 - `cost` uses totalCost. Where the feed supplies zero, the site reports unavailable and computes no difference. Confirm the current fact sheet independently.
 - `orgId` is the published participant identifier. Only public bodies, research organisations and higher education coordinator names are retained (PUB, REC, HES). The explorer is an index of coordinating beneficiaries. It is not a registry of every consortium member. No address, tax ID, personal contact or geolocation field is retained.
-- `participants` counts organization rows. `docs` and `papers` count associated dataset rows, without a claim about quality or uniqueness. One deterministically selected Commission document identifier and one DOI, where available, link to original resources. Reuse of underlying documents may require permission.
+- `participants` counts organization rows. `docs` and `papers` count associated dataset rows, without a claim about quality or uniqueness. The field `links` counts distinct Commission document links on deliverable records when present. Only a DOI is retained as a publication reference when available. Reuse of underlying documents may require permission.
 
 ## Independent comparison
 
 The [cross-check](../pipeline/crosscheck.py) reads [CORDIS project JSON](https://cordis.europa.eu/data/cordis-HORIZONprojects-json.zip) independently of the CSVs. The 30 December 2026 verification used SHA-256 `50418d83661f8a7eb711977b82aa6d33e24e1cb530d28d8af03ecfcd78f769a8`. All 24,628 IDs were examined. The same 21,236 in-scope projects agreed on coordinator country, coordinator ID, published institutional name where retained, status, acronym, title, total cost and maximum contribution. The two exports come from the same institution. Agreement does not verify actual spending or completion.
 
-The first CSV import misread internal quotation marks in some long text fields. Revision `a881f6afe189` restores 28 deliverable and 24 publication rows in scope and corrects quotation marks. Project counts, country totals and contribution amounts are unchanged. The fixed release now has 58,872 deliverable rows and 92,557 publication rows. A total of 10,670 projects have an eligible first document. The set has 35,411 fixed assignments.
+The first CSV import misread internal quotation marks in some long text fields. Revision `a881f6afe189` restores 28 deliverable and 24 publication rows in scope and corrects quotation marks. Project counts, country totals and contribution amounts are unchanged. The fixed release has 58,872 deliverable rows and 92,557 publication rows. The set has 35,411 fixed assignments.
+
+## Deliverable listings
+
+Version 1.0.1 (data revision `e3bf53300e70`) drops the individual document identifiers. A publicly listed attachment encountered during testing carried a sensitive dissemination marking. The [Commission’s description of dissemination levels](https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/horizon/temp-form/af/af_he-ppi_v8.0_en.pdf#page=50) distinguishes public and sensitive deliverables. We cannot infer the current rights or the circumstances from an index entry. Do not fetch, quote or redistribute attachments. Older Git versions contain link identifiers and instructions which are superseded. No project attachment is included in the repository.
+
+Count distinct document identifiers separately for each grant using eligible Commission download links with the PPGMS application identifier. Only the resulting counts are stored. There were 58,204 such links across 10,670 projects. For independent reproduction, open only the project's CORDIS Results page. Count the distinct values of `documentIds` in the link targets under Deliverables without following those links. Exclude publications, third-party links and repeated targets. If the index is inaccessible or incomplete, abstain. A listing cannot establish delivery quality, publication rights or compliance.
 
 ## Financial Transparency System
 
@@ -30,7 +36,7 @@ The first CSV import misread internal quotation marks in some long text fields. 
 
 ## Procurement
 
-Use the [TED Search API](https://docs.ted.europa.eu/ODS/latest/reuse/search-api-demo.html). The source is page one of 100 results published on 27 November 2026. Retain one EU buyer country, one EUR currency, a nonzero result value and an extractable English category. The launch sample has 50 notices. Country is the buyer country. Only a category segment, notice number, country and value are displayed. The API can reorder a page over time. This convenience sample is not representative and does not establish that EU funds financed a contract. Verify the complete notice including lots, changes, VAT and scope.
+Use the [TED Search API](https://docs.ted.europa.eu/ODS/latest/reuse/search-api-demo.html). The source is page one of 100 results published on 27 November 2026. Retain one EU buyer country, one EUR currency, a nonzero result value and an extractable English category. The launch sample has 50 notices. Country is the buyer country. Only a category segment, notice number, country and value are displayed. The API can reorder a page over time. This convenience sample is not representative and does not establish that EU funds financed a contract. Verify the complete notice including lots, changes, VAT and scope. The [official direct links](https://ted.europa.eu/en/simap/developers-corner-for-reusers) provide HTML, PDF and XML when the landing page is inaccessible. Preserve the canonical notice URL for evidence.
 
 ## Cohesion
 

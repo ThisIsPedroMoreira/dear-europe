@@ -62,6 +62,11 @@ test("EU-27 counts and integer sums reconcile with the checked-in extract", () =
   }
   const refs = new Set();
   for (const p of all) {
+    assert(!("doc" in p));
+    assert(
+      !p.links ||
+        (Number.isSafeInteger(p.links) && p.links > 0 && p.links <= p.docs),
+    );
     assert(Number.isSafeInteger(p.amount) && Number.isSafeInteger(p.cost));
     for (const [ref, value] of p.fts || []) {
       assert(!refs.has(ref));
@@ -85,7 +90,7 @@ test("EU-27 counts and integer sums reconcile with the checked-in extract", () =
             "docs",
             "start",
             "end",
-            "doc",
+            "links",
             "doi",
             "fts",
             "participants",
@@ -108,18 +113,31 @@ test("all assignments resolve to safe primary sources with reproducible answers"
       const u = new URL(m.source);
       assert.equal(u.protocol, "https:");
       assert(u.hostname.endsWith(".europa.eu"));
-      if (key)
-        assert.equal(
-          inspect({
-            ...record,
-            mission: id,
-            source: m.source,
-            first: key[0],
-            second: key[1],
-            answer: key[2],
-          }).status,
-          "matches-snapshot",
+      if (m.kind === "output") {
+        assert(m.source.endsWith("/results"));
+        assert(
+          ![m.source, ...m.more].some((link) =>
+            link.includes("downloadPublic"),
+          ),
         );
+        assert.match(m.question, /Never open/);
+      }
+      if (m.kind === "notice")
+        assert.deepEqual(
+          m.more.map((link) => link.split("/").at(-1)),
+          ["html", "pdf", "xml"],
+        );
+      assert.equal(
+        inspect({
+          ...record,
+          mission: id,
+          source: m.source,
+          first: key[0],
+          second: key[1],
+          answer: key[2],
+        }).status,
+        "matches-snapshot",
+      );
     }
   }
   console.log(ids.size, "unique assignments checked");

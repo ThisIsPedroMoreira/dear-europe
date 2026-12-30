@@ -134,7 +134,7 @@ test("file-backed feed references are bounded, reproducible and usable after rot
     assert.equal(task.mission.country, ref.country);
     assert.equal(task.mission.revision, revision);
     assert(new URL(task.mission.source).hostname.endsWith(".europa.eu"));
-    const [first, second, answer] = task.key ?? [1, null, null];
+    const [first, second, answer] = task.key;
     const evidence: Result = {
       mission: id,
       revision,
@@ -146,10 +146,7 @@ test("file-backed feed references are bounded, reproducible and usable after rot
       outcome: "observed",
     };
     assert(!inspect(evidence).value);
-    assert.equal(
-      inspect(evidence, ref).status,
-      task.key ? "matches-snapshot" : "needs-document-review",
-    );
+    assert.equal(inspect(evidence, ref).status, "matches-snapshot");
     assert(
       !inspect({ ...evidence, source: "https://example.org/" }, ref).value,
     );

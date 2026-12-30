@@ -15,7 +15,6 @@ import {
   coverage,
   region,
   cordis,
-  deliverable,
   ftsHelp,
   paper,
   type Country,
@@ -357,19 +356,14 @@ export function ProjectPanel({
       <div className="record">
         <Outside href={cordis(p.id) + "/results"}>CORDIS · {t.results}</Outside>
         {p.doi && <Outside href={paper(p)}>DOI · {p.doi}</Outside>}
-        {p.doc && (
-          <>
-            <Outside href={deliverable(p)}>
-              {t.documents} · {p.doc}
-            </Outside>
-            <button
-              className="choice"
-              onClick={() => show({ type: "mission", id: "output-" + p.id })}
-            >
-              {t.output}
-              <ArrowRight />
-            </button>
-          </>
+        {p.links && (
+          <button
+            className="choice"
+            onClick={() => show({ type: "mission", id: "output-" + p.id })}
+          >
+            {t.output}
+            <ArrowRight />
+          </button>
         )}
       </div>
       {p.fts && (

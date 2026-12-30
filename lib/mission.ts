@@ -5,7 +5,6 @@ import {
   revision,
   reviewed,
   cordis,
-  deliverable,
   ted,
   ftsHelp,
   sources,
@@ -23,7 +22,7 @@ import { evidence } from "./schema";
 
 type Task = {
   mission: Mission;
-  key: [number, number | null, number | null] | null;
+  key: [number, number | null, number | null];
 };
 const money = "EUR cents, without separators";
 const empty = "null";
@@ -34,7 +33,7 @@ export const campaignIds = (kind: Kind): string[] => {
   if (kind === "fund")
     return catalog.cohesion.map((x, i) => "fund-" + x.country + "-" + i);
   return [...projects().values()]
-    .filter((p) => kind === "grant" || (kind === "output" ? p.doc : p.fts))
+    .filter((p) => kind === "grant" || (kind === "output" ? p.links : p.fts))
     .map((p) => kind + "-" + p.id);
 };
 export function lookup(id: string, reference?: Reference): Task | undefined {
@@ -91,6 +90,9 @@ export function lookup(id: string, reference?: Reference): Task | undefined {
         name: n.id,
         title: n.category,
         source: ted(n.id),
+        more: ["html", "pdf", "xml"].map(
+          (format) => "https://ted.europa.eu/en/notice/" + n.id + "/" + format,
+        ),
         locator:
           "TED result " +
           n.id +
@@ -98,7 +100,7 @@ export function lookup(id: string, reference?: Reference): Task | undefined {
           (reference?.day || "27 November 2026") +
           ", section 6 (results)",
         question:
-          "Find the overall value of all contracts awarded in this notice, excluding VAT. Verify EUR. Do not substitute an individual lot, a framework ceiling or an estimate. A procurement notice is not evidence of EU financing or payment.",
+          "Read the official HTML, PDF or XML listed here. Keep the canonical TED URL in the evidence. Find the overall value of all contracts awarded in this notice, excluding VAT. Verify EUR. Do not substitute an individual lot, a framework ceiling or an estimate. A procurement notice is not evidence of EU financing or payment.",
         fields: ["total notice result value in " + money, empty, empty],
       },
       key: [n.amount, null, null],
@@ -141,7 +143,7 @@ export function lookup(id: string, reference?: Reference): Task | undefined {
   const p:
     | Pick<
         import("./core").Project,
-        "name" | "country" | "title" | "amount" | "cost" | "doc" | "fts"
+        "name" | "country" | "title" | "amount" | "cost" | "links" | "fts"
       >
     | undefined = !reference
     ? known
@@ -153,7 +155,7 @@ export function lookup(id: string, reference?: Reference): Task | undefined {
           country: reference.country,
           amount: 0,
           cost: 0,
-          doc: reference.kind === "output" ? reference.doc : undefined,
+          links: reference.kind === "output" ? reference.links : undefined,
           fts:
             reference.kind === "commitment"
               ? [[reference.budget, reference.amount]]
@@ -183,20 +185,22 @@ export function lookup(id: string, reference?: Reference): Task | undefined {
       key: [p.amount, p.cost || null, p.cost ? p.cost - p.amount : null],
     };
   }
-  if (kind === "output" && p.doc) {
+  if (kind === "output" && p.links) {
     return {
       mission: {
         ...shared,
-        source: deliverable(p),
-        more: [cordis(num) + "/results"],
-        locator: shared.locator + ", public document " + p.doc,
+        source: cordis(num) + "/results",
+        more: [cordis(num)],
+        locator: shared.locator + ", Results, Deliverables",
         question:
-          "Open the linked deliverable. Find the first physical PDF page containing the exact grant identifier " +
-          num +
-          ". Check that it refers to this grant and its title or acronym. Count from the cover as page 1. If the ID is absent, only in a citation, ambiguous or the file is not a PDF, use unclear. This is a document linkage check, not a judgment about delivery quality.",
-        fields: ["one-based PDF page containing the grant ID", empty, empty],
+          "Inspect only the public CORDIS Results page. Never open or download the attachments. Count distinct Commission document links under Deliverables by the documentIds value of each downloadPublic link with appId PPGMS. Exclude publications, unrelated links and duplicates. If the listing cannot be fully inspected, use unclear or unavailable. A missing link is not evidence of incomplete work.",
+        fields: [
+          "distinct deliverable links on the public index",
+          empty,
+          empty,
+        ],
       },
-      key: null,
+      key: [p.links, null, null],
     };
   }
   if (kind === "commitment" && p.fts) {
@@ -287,16 +291,6 @@ export function inspect(value: unknown, reference?: Reference) {
   }
   if (v.first === null || v.first < 0 || (v.second !== null && v.second < 0))
     return { error: "format" } as const;
-  if (!t.key) {
-    if (
-      v.first < 1 ||
-      v.first > 10000 ||
-      v.second !== null ||
-      v.answer !== null
-    )
-      return { error: "format" } as const;
-    return { value: v, status: "needs-document-review" } as const;
-  }
   const kind = t.mission.kind;
   if (kind === "grant") {
     if (
@@ -319,7 +313,7 @@ export function inspect(value: unknown, reference?: Reference) {
       v.answer !== v.first - v.second
     )
       return { error: "math" } as const;
-  } else if (nums.some((n, i) => (n === null) !== (t.key![i] === null)))
+  } else if (nums.some((n, i) => (n === null) !== (t.key[i] === null)))
     return { error: "format" } as const;
   return {
     value: v,

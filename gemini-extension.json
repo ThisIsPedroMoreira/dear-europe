@@ -1,6 +1,6 @@
 {
   "name": "dear-europe",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "mcpServers": {
     "dear-europe": {
       "httpUrl": "https://dear-europe.vercel.app/mcp",

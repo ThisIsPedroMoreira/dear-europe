@@ -50,13 +50,10 @@ export function validateReview(value: unknown, earlier: Review[]) {
   for (const e of r.evidence) {
     const check = inspect(e, r.reference);
     if (!check.status) throw Error("Invalid evidence");
-    if (
-      r.verdict === "reproduced" &&
-      !["matches-snapshot", "needs-document-review"].includes(check.status)
-    )
+    if (r.verdict === "reproduced" && check.status !== "matches-snapshot")
       throw Error("Resolve the conflicting evidence first");
     if (r.verdict === "reproduced" && e.first !== r.evidence[0].first)
-      throw Error("Document page disagreement");
+      throw Error("Inconsistent observations");
   }
   return r;
 }

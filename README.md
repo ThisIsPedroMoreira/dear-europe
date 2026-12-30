@@ -6,13 +6,15 @@ An independent, non-partisan open-source civic project. Use an assistant you alr
 
 ![Dear Europe, where does our money go?](public/share.png)
 
+**Early users should update to version 1.0.1 or later.** Refresh the installed skills. Deliverable checks use public listing metadata only. Never open project attachments for these missions. [Reason for the change](docs/sources.md#deliverable-listings).
+
 ## What is covered
 
 The launch extract contains 21,236 Horizon Europe projects with coordinators in the 27 EU countries. It includes €59,324,085,266.61 in maximum contributions. This is a sum of project ceilings. It cannot be used to infer payments, audited expenditure, geographical distribution of benefits or losses.
 
 | Official evidence | What a participant can check |
 | --- | --- |
-| [CORDIS](https://cordis.europa.eu/projects) | Check grant figures and locate a grant identifier inside a public deliverable. |
+| [CORDIS](https://cordis.europa.eu/projects) | Check grant figures and count distinct links on the public results index without opening attachments. |
 | [Financial Transparency System](https://ec.europa.eu/budget/financial-transparency-system/help.html#download-data) | Match a 2025 commitment to the grant by exact project ID. |
 | [European Court of Auditors](https://www.eca.europa.eu/en/publications/SR-2026-02) | Recalculate changes for eight infrastructure estimates in common 2019 prices. |
 | [TED](https://ted.europa.eu/) | Read an individual award result in a bounded EUR sample. These contracts need not involve EU funding. |

@@ -10,7 +10,7 @@ The website and the MCP server use the same provider adapters and identifiers. T
 | --- | --- | --- |
 | [CORDIS projects](https://cordis.europa.eu/projects) | First 40 projects returned by update date descending. Retain Horizon projects with one EU coordinator and usable amounts. | 5 minutes |
 | [TED results](https://docs.ted.europa.eu/api/latest/search.html) | First 100 result notices sorted by publication date descending. Require a single EU buyer country and positive, unambiguous EUR total. The provider orders ties. | 5 minutes |
-| [CORDIS deliverables](https://cordis.europa.eu/data/cordis-HORIZONprojectDeliverables-csv.zip) | Up to 80 recent additional official documents linked to projects in the fixed cohort. The fixed release already covers one selected document per eligible project. | 1 hour |
+| [CORDIS deliverables](https://cordis.europa.eu/data/cordis-HORIZONprojectDeliverables-csv.zip) | Up to 80 projects in the fixed cohort, sorted by most recent deliverable update. Only counts of distinct Commission links are retained. The mission uses the public index without opening files. | 1 hour |
 | [Financial Transparency System](https://ec.europa.eu/budget/financial-transparency-system/help.html#download-data) | Up to 80 additional references, ordered by publication date. Require a consistent contracted amount and project ID in the published file. For a new reporting year, probe the corresponding public annual CSV and verify its structure before use. | 1 hour |
 | [Kohesio](https://cohesiondata.ec.europa.eu/d/557j-pmg8) | Current single-country and fund groups in the named 2014–2020 dataset. A source may remain unchanged for years. | 1 hour |
 

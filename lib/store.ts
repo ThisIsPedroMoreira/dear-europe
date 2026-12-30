@@ -37,7 +37,7 @@ export function explore(params: URLSearchParams) {
       (!q || search.includes(q)) &&
       (!status || p.status === status) &&
       (filter === "output"
-        ? p.doc
+        ? p.links
         : filter === "commitment"
           ? p.fts
           : filter === "missing"

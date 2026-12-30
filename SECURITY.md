@@ -2,6 +2,10 @@
 
 Use [private vulnerability reporting](https://github.com/ThisIsPedroMoreira/dear-europe/security/advisories/new). Never include secrets or sensitive records in a public issue or commit. Report only the minimum evidence required. Do not test by flooding the live service.
 
+## Project attachments
+
+Use version 1.0.1 or later. Older deliverable tasks and skill instructions have been retired. A project attachment can have a sensitive dissemination marking even when linked publicly. For these tasks inspect only public index metadata. Stop if anything appears restricted. Avoid disclosing identifiers in a public issue. See [the source policy](docs/sources.md#deliverable-listings).
+
 ## Trust boundaries
 
 Official sources and assistant output are untrusted data. Only fixed source templates are issued. The hosted service does not fetch arbitrary submitted URLs, run AI tools, open citizen files, accept uploads, render raw HTML from records or execute submissions. The optional local client checks canonical URLs, disallows redirects and limits source response size. Local configuration and inference providers remain the participant's responsibility.

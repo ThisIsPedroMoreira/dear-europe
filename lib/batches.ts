@@ -18,7 +18,7 @@ export function parseOutputs(bytes: Uint8Array) {
   if (!archive[name] || archive[name].length > 80_000_000)
     throw Error("Unexpected deliverables bundle");
   const records: Reference[] = [];
-  const docs = new Set<string>();
+  const groups = new Map<string, { day: string; ids: Set<string> }>();
   const grants = projects();
   const lines = new TextDecoder("utf-8", { fatal: true })
     .decode(archive[name])
@@ -49,17 +49,22 @@ export function parseOutputs(bytes: Uint8Array) {
       /^https:\/\/ec\.europa\.eu\/research\/participants\/documents\/downloadPublic\?documentIds=([0-9a-fA-F]+)&appId=PPGMS$/.exec(
         r.url,
       )?.[1];
-    // Prefer documents beyond the first one used in the fixed release.
-    if (p && id && p.doc !== id && !docs.has(id)) {
-      docs.add(id);
-      admit(records, {
-        kind: "output",
-        ref: p.id,
-        doc: id,
-        day: r.contentUpdateDate?.slice(0, 10),
-        country: p.country,
-      });
-    }
+    if (!p || !id) continue;
+    const day = r.contentUpdateDate.slice(0, 10);
+    const group = groups.get(p.id) || { day, ids: new Set<string>() };
+    if (day > group.day) group.day = day;
+    group.ids.add(id);
+    groups.set(p.id, group);
+  }
+  // Document identities are used only in memory to avoid counting the same link twice.
+  for (const [ref, group] of groups) {
+    admit(records, {
+      kind: "output",
+      ref,
+      links: group.ids.size,
+      day: group.day,
+      country: grants.get(ref)!.country,
+    });
   }
   return records.sort(recency).slice(0, 80);
 }

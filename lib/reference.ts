@@ -39,7 +39,7 @@ export const referenceSchema = z.discriminatedUnion("kind", [
     ...shared,
     kind: z.literal("output"),
     ref: id,
-    doc: z.string().regex(/^[a-fA-F0-9]{6,80}$/),
+    links: nonnegative.positive(),
   }),
   z.strictObject({
     ...shared,

@@ -147,7 +147,7 @@ const updatedBulk = unstable_cache(
     if (!rows.length) throw Error("Unexpected batch");
     return { rows, digest };
   },
-  ["dear-europe-file-v2", revision],
+  ["dear-europe-file-v3", revision],
   { revalidate: 86400 },
 );
 async function batchFeed(kind: Bulk) {
@@ -256,6 +256,11 @@ export function identify(r: Reference) {
     );
     if (i >= 0) return "fund-" + r.country + "-" + i;
   }
+  if (r.kind === "output") {
+    const frozen = lookup("output-" + r.ref);
+    if (frozen?.mission.country === r.country && frozen.key[0] === r.links)
+      return frozen.mission.id;
+  }
   if (r.kind === "grant" || r.kind === "notice") {
     const frozen = lookup(r.kind + "-" + r.ref);
     if (
@@ -281,7 +286,7 @@ function item(r: Reference) {
           : r.kind === "fund"
             ? r.country + " · " + r.ref
             : r.kind === "output"
-              ? r.ref + " · " + r.doc
+              ? r.ref
               : r.ref,
     reviewed: reviewed.has(id),
   };

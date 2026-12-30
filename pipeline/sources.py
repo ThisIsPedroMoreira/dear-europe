@@ -142,6 +142,7 @@ def projects():
                 fields["org"] = organisation
             result[pid] = fields
         MANIFEST["projects"]["coordinators"] = len(co)
+    linked = defaultdict(set)
     for source,file,col in [("deliverables","projectDeliverables","docs"),("publications","projectPublications","papers")]:
         with zipfile.ZipFile(fetch(source)) as z:
             count_rows = 0
@@ -155,10 +156,13 @@ def projects():
                 p[col] += 1
                 if col == "docs" and re.fullmatch(r"https://ec\.europa\.eu/research/participants/documents/downloadPublic\?documentIds=[0-9a-fA-F]+&appId=PPGMS",x["url"]):
                     doc = x["url"].split("=")[1].split("&")[0]
-                    p["doc"] = min(p.get("doc",doc),doc)
+                    linked[x["projectID"]].add(doc)
                 if col == "papers" and re.fullmatch(r"10\.\d{4,9}/[a-zA-Z0-9.()/;_:-]{1,140}",x["doi"]):
                     p["doi"] = min(p.get("doi",x["doi"]),x["doi"])
             MANIFEST[source]["rows"] = count_rows
+    # Retain counts only. A link in the public index does not establish access rights.
+    for pid,ids in linked.items():
+        result[pid]["links"] = len(ids)
     assert set(p["country"] for p in result.values()) == set(COUNTRIES)
     return result
 
